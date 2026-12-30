@@ -168,8 +168,8 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
           isDark ? 'border-slate-800 bg-slate-900/90' : 'border-slate-200 bg-slate-50'
         }`}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 flex items-center justify-center font-bold">
-              <Tag className="w-5 h-5 text-emerald-500" />
+            <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-600 border border-teal-600/40 flex items-center justify-center font-bold">
+              <Tag className="w-5 h-5 text-teal-600" />
             </div>
             <div>
               <h2 id="modal-title" className="text-base sm:text-lg font-bold">
@@ -205,7 +205,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
               onChange={(e) => setName(e.target.value)}
               aria-invalid={Boolean(errors.name)}
               placeholder="ex: Consultation Pédiatrique & Suivi Nourrisson"
-              className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                 errors.name 
                   ? 'border-rose-500 ring-1 ring-rose-500' 
                   : isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
@@ -223,7 +223,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                   isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
                 }`}
               >
@@ -238,7 +238,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
             <div>
               <label className="block text-xs font-semibold mb-1.5 flex items-center justify-between">
                 <span>Durée du créneau (minutes) <span className="text-rose-500">*</span></span>
-                <span className="font-mono text-emerald-500 font-bold">{durationMinutes} min</span>
+                <span className="font-mono text-teal-600 font-bold">{durationMinutes} min</span>
               </label>
               <div className="flex gap-2">
                 {[15, 20, 30, 45, 60].map((mins) => (
@@ -248,7 +248,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
                     onClick={() => setDurationMinutes(mins)}
                     className={`flex-1 py-2 text-xs font-mono font-bold rounded-xl border transition ${
                       durationMinutes === mins
-                        ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                        ? 'bg-teal-700 text-white border-teal-600/40 shadow-sm'
                         : isDark ? 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -270,7 +270,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Examen clinique approfondi, ordonnance, conseils de santé préventive et suivi personnalisé."
-              className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                 isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
               }`}
             />
@@ -281,8 +281,8 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
             isDark ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
           }`}>
             <div className="flex items-center gap-2">
-              <Banknote className="w-4 h-4 text-emerald-500" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-500">
+              <Banknote className="w-4 h-4 text-teal-600" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-teal-600">
                 Tarification en Francs CFA (XOF)
               </h3>
             </div>
@@ -299,7 +299,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
                     min="0"
                     value={priceXOF}
                     onChange={(e) => setPriceXOF(Number(e.target.value))}
-                    className={`w-full pl-3.5 pr-14 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                    className={`w-full pl-3.5 pr-14 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                       errors.priceXOF 
                         ? 'border-rose-500 ring-1 ring-rose-500' 
                         : isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
@@ -324,7 +324,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
                       onChange={(e) => setDepositRequired(e.target.checked)}
                       className="rounded accent-emerald-500 cursor-pointer h-4 w-4"
                     />
-                    <span className="text-[11px] font-medium text-emerald-500">Exiger</span>
+                    <span className="text-[11px] font-medium text-teal-600">Exiger</span>
                   </label>
                 </div>
                 <div className="relative">
@@ -335,7 +335,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
                     disabled={!depositRequired}
                     value={depositRequired ? depositAmountXOF : 0}
                     onChange={(e) => setDepositAmountXOF(Number(e.target.value))}
-                    className={`w-full pl-3.5 pr-14 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                    className={`w-full pl-3.5 pr-14 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                       !depositRequired
                         ? 'opacity-40 cursor-not-allowed bg-slate-800 border-slate-700'
                         : errors.depositAmountXOF
@@ -358,13 +358,13 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-xs font-semibold flex items-center gap-2">
-                <Users className="w-4 h-4 text-sky-500" />
+                <Users className="w-4 h-4 text-teal-600" />
                 <span>Praticiens habilités à dispenser cet acte (Relation Many-to-Many) <span className="text-rose-500">*</span></span>
               </label>
               <button
                 type="button"
                 onClick={handleSelectAllPractitioners}
-                className="text-[11px] font-semibold text-emerald-500 hover:underline"
+                className="text-[11px] font-semibold text-teal-600 hover:underline"
               >
                 {selectedPractitionerIds.length === practitioners.length ? 'Tout décocher' : 'Tout sélectionner'}
               </button>
@@ -387,8 +387,8 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
                       className={`p-2.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-3 text-left ${
                         isSelected
                           ? isDark
-                            ? 'bg-sky-950/50 border-sky-500 ring-1 ring-sky-500/30'
-                            : 'bg-sky-50 border-sky-400 ring-1 ring-sky-400/30'
+                            ? 'bg-teal-500/10 border-teal-600/40 ring-1 ring-teal-500/25'
+                            : 'bg-teal-50 border-teal-600/40 ring-1 ring-teal-500/25'
                           : isDark
                             ? 'bg-slate-950/40 border-slate-800 hover:border-slate-700'
                             : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
@@ -409,7 +409,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
                       </div>
                       <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition ${
                         isSelected
-                          ? 'bg-sky-600 border-sky-500 text-white'
+                          ? 'bg-teal-700 border-teal-600/40 text-white'
                           : isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-300 bg-white'
                       }`}>
                         {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -439,7 +439,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 transition"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs shadow-lg shadow-slate-900/10 flex items-center justify-center gap-2 transition"
             >
               <Check className="w-4 h-4" />
               <span>{serviceToEdit ? 'Mettre à jour la prestation' : 'Enregistrer la prestation'}</span>

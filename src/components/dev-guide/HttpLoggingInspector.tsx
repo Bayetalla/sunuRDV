@@ -431,12 +431,12 @@ class LoggingMiddleware
       {/* Top Banner Context */}
       <div className={`p-6 sm:p-7 rounded-2xl border shadow-xl relative overflow-hidden transition-all ${
         isDark 
-          ? 'bg-gradient-to-r from-purple-950/50 via-slate-900 to-indigo-950/40 border-purple-900/40' 
-          : 'bg-gradient-to-r from-purple-50 via-indigo-50/40 to-slate-50 border-purple-200'
+          ? 'bg-[#161c23] border-[#26303b]' 
+          : 'bg-white border-slate-200 shadow-xs'
       }`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-600/40">
               <Activity className="w-3.5 h-3.5" />
               <span>LoggingMiddleware • Traçabilité & Observabilité HTTP</span>
             </div>
@@ -455,7 +455,7 @@ class LoggingMiddleware
               onClick={() => setActiveSubTab('console')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                 activeSubTab === 'console'
-                  ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
+                  ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
                   : `${subBg} ${textSecondary} hover:${textPrimary}`
               }`}
             >
@@ -467,11 +467,11 @@ class LoggingMiddleware
               onClick={() => setActiveSubTab('code')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                 activeSubTab === 'code'
-                  ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
+                  ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
                   : `${subBg} ${textSecondary} hover:${textPrimary}`
               }`}
             >
-              <FileCode className="w-4 h-4 text-emerald-400" />
+              <FileCode className="w-4 h-4 text-teal-600" />
               <span>Code PHP du Middleware</span>
             </button>
 
@@ -479,7 +479,7 @@ class LoggingMiddleware
               onClick={() => setActiveSubTab('repair')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                 activeSubTab === 'repair'
-                  ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
+                  ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
                   : `${subBg} ${textSecondary} hover:${textPrimary}`
               }`}
             >
@@ -497,7 +497,7 @@ class LoggingMiddleware
           <div className={`p-5 rounded-2xl border shadow-md space-y-4 ${cardBg}`}>
             <div className="flex items-center justify-between border-b pb-3 border-slate-700/20">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+                <span className="p-1.5 rounded-lg bg-teal-500/10 text-teal-600">
                   <Play className="w-4 h-4" />
                 </span>
                 <div>
@@ -505,7 +505,7 @@ class LoggingMiddleware
                   <p className={`text-[11px] ${textSecondary}`}>Testez l'interception et le formatage JSON du LoggingMiddleware</p>
                 </div>
               </div>
-              <span className="text-[11px] font-mono text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
+              <span className="text-[11px] font-mono text-teal-600 bg-teal-500/10 px-2 py-0.5 rounded-full border border-teal-600/40">
                 bootstrap/app.php ➔ LoggingMiddleware::class
               </span>
             </div>
@@ -519,7 +519,7 @@ class LoggingMiddleware
                 <select
                   value={simMethod}
                   onChange={(e) => setSimMethod(e.target.value as any)}
-                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono font-bold focus:outline-none focus:ring-2 focus:ring-purple-500 ${theme.inputBg}`}
+                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono font-bold focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
                 >
                   <option value="GET">GET (Lecture)</option>
                   <option value="POST">POST (Action / Création)</option>
@@ -536,7 +536,7 @@ class LoggingMiddleware
                 <select
                   value={simTenant}
                   onChange={(e) => setSimTenant(e.target.value)}
-                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono focus:outline-none focus:ring-2 focus:ring-purple-500 ${theme.inputBg}`}
+                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
                 >
                   <option value="tenant-1">tenant-1 (Madeleine)</option>
                   <option value="tenant-2">tenant-2 (Almadies)</option>
@@ -553,7 +553,7 @@ class LoggingMiddleware
                 <select
                   value={simRole}
                   onChange={(e) => setSimRole(e.target.value as any)}
-                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono focus:outline-none focus:ring-2 focus:ring-purple-500 ${theme.inputBg}`}
+                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
                 >
                   <option value="guest">guest (Visiteur)</option>
                   <option value="client">client (Patient)</option>
@@ -572,7 +572,7 @@ class LoggingMiddleware
                 <select
                   value={simPath}
                   onChange={(e) => setSimPath(e.target.value)}
-                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono truncate focus:outline-none focus:ring-2 focus:ring-purple-500 ${theme.inputBg}`}
+                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono truncate focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
                 >
                   <option value="/e/clinique-de-la-madeleine/reserver">/e/madeleine/reserver</option>
                   <option value="/client/ticket/file-attente">/client/ticket/file-attente</option>
@@ -592,7 +592,7 @@ class LoggingMiddleware
                 <select
                   value={simStatus}
                   onChange={(e) => setSimStatus(Number(e.target.value))}
-                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono font-bold focus:outline-none focus:ring-2 focus:ring-purple-500 ${theme.inputBg}`}
+                  className={`w-full rounded-xl px-3 py-2 text-xs border font-mono font-bold focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
                 >
                   <option value={200}>200 OK (Succès)</option>
                   <option value={201}>201 Created (Ressource créée)</option>
@@ -611,7 +611,7 @@ class LoggingMiddleware
 
               <button
                 onClick={handleSimulateRequest}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-purple-950/30 transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-slate-900/10 transition cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Exécuter la Requête & Journaliser</span>
@@ -679,7 +679,7 @@ class LoggingMiddleware
                   placeholder="Filtrer par URL, IP, UUID..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className={`w-full rounded-xl pl-8 pr-3 py-1.5 text-xs border focus:outline-none focus:ring-1 focus:ring-purple-500 ${theme.inputBg}`}
+                  className={`w-full rounded-xl pl-8 pr-3 py-1.5 text-xs border focus:outline-none focus:ring-1 focus:ring-teal-500/25 ${theme.inputBg}`}
                 />
               </div>
 
@@ -699,10 +699,10 @@ class LoggingMiddleware
             <div className={`lg:col-span-7 rounded-2xl border overflow-hidden shadow-lg ${cardBg}`}>
               <div className={`p-3.5 border-b flex items-center justify-between text-xs font-bold ${subBg}`}>
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-purple-400" />
+                  <Terminal className="w-4 h-4 text-teal-600" />
                   <span className={textPrimary}>Flux des Requêtes Journalisées ({filteredLogs.length})</span>
                 </div>
-                <span className="text-[10px] text-emerald-400 font-mono">storage/logs/laravel.log</span>
+                <span className="text-[10px] text-teal-600 font-mono">storage/logs/laravel.log</span>
               </div>
 
               <div className="overflow-x-auto max-h-[580px] overflow-y-auto">
@@ -725,7 +725,7 @@ class LoggingMiddleware
                           onClick={() => setSelectedLog(log)}
                           className={`cursor-pointer transition-colors ${
                             isSelected 
-                              ? 'bg-purple-500/15 ring-1 ring-inset ring-purple-500/30' 
+                              ? 'bg-teal-500/10 ring-1 ring-inset ring-teal-500/25' 
                               : 'hover:bg-slate-500/5'
                           }`}
                         >
@@ -733,7 +733,7 @@ class LoggingMiddleware
                             <span className={`px-2 py-0.5 rounded text-[10px] ${
                               log.statusCode >= 500 ? 'bg-rose-500/20 text-rose-400' :
                               log.statusCode >= 400 ? 'bg-amber-500/20 text-amber-400' :
-                              'bg-emerald-500/20 text-emerald-400'
+                              'bg-teal-500/10 text-teal-600'
                             }`}>
                               {log.statusCode}
                             </span>
@@ -741,13 +741,13 @@ class LoggingMiddleware
                           <td className="p-3 min-w-[200px]">
                             <div className="flex items-center gap-1.5 font-mono">
                               <span className={`font-bold text-[10px] ${
-                                log.method === 'POST' ? 'text-indigo-400' :
+                                log.method === 'POST' ? 'text-teal-600' :
                                 log.method === 'DELETE' ? 'text-rose-400' :
-                                log.method === 'PUT' ? 'text-amber-400' : 'text-sky-400'
+                                log.method === 'PUT' ? 'text-amber-400' : 'text-teal-600'
                               }`}>
                                 {log.method}
                               </span>
-                              <span className={`truncate text-xs ${isSelected ? 'text-purple-300 font-bold' : textPrimary}`}>
+                              <span className={`truncate text-xs ${isSelected ? 'text-teal-300 font-bold' : textPrimary}`}>
                                 {log.path}
                               </span>
                             </div>
@@ -758,19 +758,19 @@ class LoggingMiddleware
                           <td className="p-3 whitespace-nowrap font-mono text-xs">
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               log.tenantId === 'global' ? 'bg-slate-500/20 text-slate-300' :
-                              log.tenantId.includes('tenant-1') ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                              'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
+                              log.tenantId.includes('tenant-1') ? 'bg-teal-500/10 text-teal-600 border border-teal-600/40' :
+                              'bg-teal-500/10 text-teal-600 border border-teal-600/40'
                             }`}>
                               {log.tenantId}
                             </span>
                           </td>
                           <td className="p-3 whitespace-nowrap font-mono text-[11px]">
                             <span className={`px-1.5 py-0.5 rounded text-[10px] ${
-                              log.userRole === 'doctor' ? 'bg-sky-500/20 text-sky-400' :
+                              log.userRole === 'doctor' ? 'bg-teal-500/10 text-teal-600' :
                               log.userRole === 'receptionist' ? 'bg-amber-500/20 text-amber-400' :
-                              log.userRole === 'clinic_admin' ? 'bg-indigo-500/20 text-indigo-400' :
-                              log.userRole === 'client' ? 'bg-emerald-500/20 text-emerald-400' :
-                              log.userRole === 'superadmin' ? 'bg-purple-500/20 text-purple-400' :
+                              log.userRole === 'clinic_admin' ? 'bg-teal-500/10 text-teal-600' :
+                              log.userRole === 'client' ? 'bg-teal-500/10 text-teal-600' :
+                              log.userRole === 'superadmin' ? 'bg-teal-500/10 text-teal-600' :
                               'bg-slate-500/20 text-slate-400'
                             }`}>
                               {log.userRole}
@@ -793,14 +793,14 @@ class LoggingMiddleware
                 <div className="space-y-0">
                   <div className={`p-3.5 border-b flex items-center justify-between text-xs ${subBg}`}>
                     <div className="flex items-center gap-2">
-                      <Eye className="w-4 h-4 text-purple-400" />
+                      <Eye className="w-4 h-4 text-teal-600" />
                       <span className={`font-bold ${textPrimary}`}>Détail Structuré du Log</span>
                     </div>
 
                     <button
                       onClick={() => handleCopyLogJson(selectedLog)}
                       className={`px-3 py-1 rounded-lg border text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                        copiedLogJson ? 'bg-emerald-600 text-white' : `${subBg} ${textPrimary} hover:border-purple-500`
+                        copiedLogJson ? 'bg-teal-700 text-white' : `${subBg} ${textPrimary} hover:border-teal-600/40`
                       }`}
                     >
                       {copiedLogJson ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -814,7 +814,7 @@ class LoggingMiddleware
                         <span className={`text-[10px] font-bold uppercase tracking-wider block ${textSecondary}`}>
                           Tenant Identifié
                         </span>
-                        <strong className="text-emerald-400 font-mono text-xs block mt-0.5">
+                        <strong className="text-teal-600 font-mono text-xs block mt-0.5">
                           {selectedLog.tenantId}
                         </strong>
                         <span className={`text-[10px] ${textSecondary}`}>
@@ -826,7 +826,7 @@ class LoggingMiddleware
                         <span className={`text-[10px] font-bold uppercase tracking-wider block ${textSecondary}`}>
                           Rôle Utilisateur
                         </span>
-                        <strong className="text-purple-400 font-mono text-xs block mt-0.5">
+                        <strong className="text-teal-600 font-mono text-xs block mt-0.5">
                           {selectedLog.userRole}
                         </strong>
                         <span className={`text-[10px] ${textSecondary}`}>
@@ -847,7 +847,7 @@ class LoggingMiddleware
                       <div className={`p-2 rounded-xl border text-center ${subBg}`}>
                         <span className={`text-[9px] font-bold block ${textSecondary}`}>HTTP Status</span>
                         <span className={`font-mono text-xs font-bold ${
-                          selectedLog.statusCode >= 400 ? 'text-amber-400' : 'text-emerald-400'
+                          selectedLog.statusCode >= 400 ? 'text-amber-400' : 'text-teal-600'
                         }`}>
                           {selectedLog.statusCode}
                         </span>
@@ -859,7 +859,7 @@ class LoggingMiddleware
                       <span className={`text-[10px] font-bold uppercase tracking-wider ${textSecondary}`}>
                         Payload JSON (Monolog / Graylog / Datadog)
                       </span>
-                      <pre className="p-3 rounded-xl bg-slate-950 text-purple-300 font-mono text-[11px] overflow-x-auto border border-slate-800 leading-relaxed max-h-[320px] overflow-y-auto">
+                      <pre className="p-3 rounded-xl bg-slate-950 text-teal-300 font-mono text-[11px] overflow-x-auto border border-slate-800 leading-relaxed max-h-[320px] overflow-y-auto">
                         {JSON.stringify({
                           request_id: selectedLog.requestId,
                           timestamp: selectedLog.timestamp,
@@ -879,9 +879,9 @@ class LoggingMiddleware
                       </pre>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300 space-y-1">
+                    <div className="p-2.5 rounded-xl bg-teal-500/10 border border-teal-600/40 text-xs text-teal-300 space-y-1">
                       <div className="flex items-center gap-1.5 font-bold">
-                        <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                        <Sparkles className="w-3.5 h-3.5 text-teal-600" />
                         <span>En-tête de réponse HTTP :</span>
                       </div>
                       <p className="font-mono text-[11px] text-slate-300">
@@ -909,7 +909,7 @@ class LoggingMiddleware
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4 border-slate-700/20">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-mono">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 border border-teal-600/40 font-mono">
                   app/Http/Middleware/LoggingMiddleware.php
                 </span>
                 <span className={`text-xs ${textSecondary}`}>Laravel 12 Native</span>
@@ -930,24 +930,24 @@ class LoggingMiddleware
                 });
                 setTimeout(() => setCopiedMiddlewareCode(false), 2000);
               }}
-              className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-purple-950/30 transition cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-slate-900/10 transition cursor-pointer"
             >
               {copiedMiddlewareCode ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{copiedMiddlewareCode ? 'Copié !' : 'Copier le Code PHP'}</span>
             </button>
           </div>
 
-          <pre className="p-5 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-xs overflow-x-auto border border-slate-800 leading-relaxed max-h-[580px] overflow-y-auto">
+          <pre className="p-5 rounded-2xl bg-slate-950 text-teal-300 font-mono text-xs overflow-x-auto border border-slate-800 leading-relaxed max-h-[580px] overflow-y-auto">
             {middlewareSourceCode}
           </pre>
 
           {/* Registration in bootstrap/app.php */}
-          <div className={`p-4 rounded-xl border space-y-3 ${subBg} border-purple-500/30`}>
-            <div className="flex items-center gap-2 font-bold text-purple-400 text-xs">
+          <div className={`p-4 rounded-xl border space-y-3 ${subBg} border-teal-600/40`}>
+            <div className="flex items-center gap-2 font-bold text-teal-600 text-xs">
               <Zap className="w-4 h-4" />
               <span>Comment l'enregistrer dans Laravel 12 (bootstrap/app.php) :</span>
             </div>
-            <pre className="p-3 rounded-lg bg-slate-950 text-purple-300 font-mono text-[11px] overflow-x-auto border border-slate-800">
+            <pre className="p-3 rounded-lg bg-slate-950 text-teal-300 font-mono text-[11px] overflow-x-auto border border-slate-800">
 {`->withMiddleware(function (Middleware $middleware) {
     // Enregistrement global automatique pour 100% des requêtes web & api :
     $middleware->append(\\App\\Http\\Middleware\\LoggingMiddleware::class);
@@ -978,13 +978,13 @@ class LoggingMiddleware
                   <h4 className={`text-xs font-bold ${textPrimary}`}>
                     L'ID du tenant apparaît vide (null) dans les logs
                   </h4>
-                  <span className="text-[10px] text-purple-400 font-mono">Cause : Ordre d'exécution des middlewares</span>
+                  <span className="text-[10px] text-teal-600 font-mono">Cause : Ordre d'exécution des middlewares</span>
                 </div>
               </div>
               <p className={`text-[11px] leading-relaxed ${textSecondary}`}>
                 Si le <code>LoggingMiddleware</code> tente de lire le tenant avant que <code>IdentifyTenant</code> ne soit exécuté, l'instance sera introuvable.
               </p>
-              <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 space-y-1">
+              <div className="p-2.5 rounded-lg bg-teal-500/10 border border-teal-600/40 text-xs text-teal-600 space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider block">Solution :</span>
                 <p className="font-mono text-[11px]">
                   Placez le code de journalisation après <code>$response = $next($request);</code>. À ce moment, le tenant a été injecté par les middlewares précédents.
@@ -1000,13 +1000,13 @@ class LoggingMiddleware
                   <h4 className={`text-xs font-bold ${textPrimary}`}>
                     Fuite de données médicales ou de codes OTP SMS dans les logs
                   </h4>
-                  <span className="text-[10px] text-purple-400 font-mono">Cause : $request-&gt;all() sans filtrage</span>
+                  <span className="text-[10px] text-teal-600 font-mono">Cause : $request-&gt;all() sans filtrage</span>
                 </div>
               </div>
               <p className={`text-[11px] leading-relaxed ${textSecondary}`}>
                 Enregistrez toujours les paramètres via <code>$request-&gt;except(['password', 'otp', 'token'])</code> pour respecter la confidentialité médicale et la conformité CDP Sénégal.
               </p>
-              <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 space-y-1">
+              <div className="p-2.5 rounded-lg bg-teal-500/10 border border-teal-600/40 text-xs text-teal-600 space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider block">Solution :</span>
                 <p className="font-mono text-[11px]">
                   Utiliser la méthode <code>collect($request-&gt;except([...]))</code> intégrée dans notre LoggingMiddleware.
@@ -1017,18 +1017,18 @@ class LoggingMiddleware
             {/* Issue 3 */}
             <div className={`p-4 rounded-xl border space-y-3 ${subBg}`}>
               <div className="flex items-start gap-2">
-                <Info className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                 <div>
                   <h4 className={`text-xs font-bold ${textPrimary}`}>
                     Traçabilité de bout en bout (Frontend &lt;=&gt; Backend)
                   </h4>
-                  <span className="text-[10px] text-purple-400 font-mono">Pratique : Header X-Request-Id</span>
+                  <span className="text-[10px] text-teal-600 font-mono">Pratique : Header X-Request-Id</span>
                 </div>
               </div>
               <p className={`text-[11px] leading-relaxed ${textSecondary}`}>
                 Chaque requête génère un UUID unique renvoyé dans l'en-tête <code>X-Request-Id</code>. En cas d'erreur côté client (Toast ou alerte), affichez cet identifiant au patient ou au médecin pour retrouver la ligne de log en 2 secondes.
               </p>
-              <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 space-y-1">
+              <div className="p-2.5 rounded-lg bg-teal-500/10 border border-teal-600/40 text-xs text-teal-600 space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider block">Recherche rapide CLI :</span>
                 <p className="font-mono text-[11px]">
                   grep '9a8b1c2d-...' storage/logs/laravel-*.log
@@ -1044,13 +1044,13 @@ class LoggingMiddleware
                   <h4 className={`text-xs font-bold ${textPrimary}`}>
                     Rotation automatique des logs pour éviter la saturation du disque VPS
                   </h4>
-                  <span className="text-[10px] text-purple-400 font-mono">Configuration : config/logging.php</span>
+                  <span className="text-[10px] text-teal-600 font-mono">Configuration : config/logging.php</span>
                 </div>
               </div>
               <p className={`text-[11px] leading-relaxed ${textSecondary}`}>
                 Utilisez le driver <code>daily</code> avec une rétention de 14 ou 30 jours pour que Laravel supprime automatiquement les anciens fichiers.
               </p>
-              <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 space-y-1">
+              <div className="p-2.5 rounded-lg bg-teal-500/10 border border-teal-600/40 text-xs text-teal-600 space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider block">Configuration :</span>
                 <p className="font-mono text-[11px]">
                   'channels' =&gt; ['daily' =&gt; ['driver' =&gt; 'daily', 'days' =&gt; 14]]

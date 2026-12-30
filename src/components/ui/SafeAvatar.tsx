@@ -16,7 +16,7 @@ export const SafeAvatar: React.FC<SafeAvatarProps> = ({
   src,
   alt,
   className = 'w-10 h-10 rounded-full object-cover',
-  fallbackClassName = 'bg-emerald-600/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-bold text-xs',
+  fallbackClassName = 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-600/40 font-bold text-xs',
 }) => {
   const safeSrc = getSafeImageUrl(src);
   const [hasError, setHasError] = useState(false);

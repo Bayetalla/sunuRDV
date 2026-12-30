@@ -233,7 +233,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
               </span>
             </div>
             <h2 className={`text-lg sm:text-xl font-black ${theme.textPrimary} mt-1 flex items-center gap-2`}>
-              <Smartphone className="w-5 h-5 text-indigo-500" />
+              <Smartphone className="w-5 h-5 text-teal-600" />
               <span>Modèles de Rappels de Rendez-vous (SMS & WhatsApp)</span>
             </h2>
             <p className={`text-xs ${theme.textSecondary}`}>
@@ -247,13 +247,13 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
               onClick={() => setActiveChannel('whatsapp')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
                 activeChannel === 'whatsapp'
-                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/40 scale-100'
+                  ? 'bg-teal-700 text-white shadow-lg shadow-slate-900/10 scale-100'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              <MessageCircle className="w-4 h-4 text-emerald-300" />
+              <MessageCircle className="w-4 h-4 text-teal-300" />
               <span>WhatsApp Cloud API</span>
-              <span className="text-[10px] bg-emerald-700/60 px-1.5 py-0.2 rounded text-emerald-200 font-mono">
+              <span className="text-[10px] bg-emerald-700/60 px-1.5 py-0.2 rounded text-teal-300 font-mono">
                 Recommandé
               </span>
             </button>
@@ -262,13 +262,13 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
               onClick={() => setActiveChannel('sms')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
                 activeChannel === 'sms'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-900/40 scale-100'
+                  ? 'bg-teal-700 text-white shadow-lg shadow-slate-900/10 scale-100'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              <MessageSquare className="w-4 h-4 text-indigo-300" />
+              <MessageSquare className="w-4 h-4 text-teal-300" />
               <span>SMS National Sénégal</span>
-              <span className="text-[10px] bg-indigo-700/60 px-1.5 py-0.2 rounded text-indigo-200 font-mono">
+              <span className="text-[10px] bg-indigo-700/60 px-1.5 py-0.2 rounded text-teal-300 font-mono">
                 GSM-7
               </span>
             </button>
@@ -284,13 +284,13 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
             </span>
             <span className="hidden sm:inline text-slate-500">•</span>
             <span className="text-slate-400 hidden sm:inline">
-              Expéditeur SMS agréé : <strong className="font-mono text-indigo-400 uppercase">{smsSenderId}</strong>
+              Expéditeur SMS agréé : <strong className="font-mono text-teal-600 uppercase">{smsSenderId}</strong>
             </span>
           </div>
 
           <div className="flex items-center gap-2 text-slate-400">
             <span>Coût estimé / rappel :</span>
-            <span className="font-bold font-mono text-emerald-400">
+            <span className="font-bold font-mono text-teal-600">
               {activeChannel === 'whatsapp' ? '2.5 FCFA (Conversation Utilité)' : `${estimatedCostXOF} FCFA / envoi`}
             </span>
           </div>
@@ -307,7 +307,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
           <div className={`p-4 rounded-2xl border ${theme.cardBg} space-y-3`}>
             <div className="flex items-center justify-between">
               <span className={`text-xs font-bold ${theme.textPrimary} flex items-center gap-1.5`}>
-                <Sliders className="w-3.5 h-3.5 text-indigo-400" />
+                <Sliders className="w-3.5 h-3.5 text-teal-600" />
                 <span>Sélectionner l'événement déclencheur :</span>
               </span>
               <span className={`text-[10px] ${theme.textSecondary}`}>
@@ -329,8 +329,8 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     className={`p-3 rounded-xl border text-left transition-all duration-200 relative overflow-hidden group ${
                       isSelected
                         ? activeChannel === 'whatsapp'
-                          ? 'border-emerald-500 bg-emerald-500/10 shadow-md ring-1 ring-emerald-500/30'
-                          : 'border-indigo-500 bg-indigo-500/10 shadow-md ring-1 ring-indigo-500/30'
+                          ? 'border-teal-600/40 bg-teal-500/10 shadow-md ring-1 ring-teal-500/25'
+                          : 'border-teal-600/40 bg-teal-500/10 shadow-md ring-1 ring-teal-500/25'
                         : `${theme.subBg} hover:border-slate-600`
                     }`}
                   >
@@ -338,7 +338,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                       <div className="flex items-center gap-2 min-w-0">
                         <div className={`p-1.5 rounded-lg shrink-0 ${
                           isSelected 
-                            ? activeChannel === 'whatsapp' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-indigo-500/20 text-indigo-400'
+                            ? activeChannel === 'whatsapp' ? 'bg-teal-500/10 text-teal-600' : 'bg-teal-500/10 text-teal-600'
                             : 'bg-slate-800 text-slate-400'
                         }`}>
                           <Icon className="w-4 h-4" />
@@ -389,7 +389,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                   type="button"
                   onClick={() => updateCurrentTemplate({ isActive: !currentTemplate.isActive })}
                   className={`w-11 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-200 ease-in-out ${
-                    currentTemplate.isActive ? 'bg-emerald-600' : 'bg-slate-700'
+                    currentTemplate.isActive ? 'bg-teal-700' : 'bg-slate-700'
                   }`}
                 >
                   <div
@@ -420,12 +420,12 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                   onClick={() => setActiveLangTab('wo')}
                   className={`px-3 py-1 rounded-md font-medium transition flex items-center gap-1 shrink-0 ${
                     activeLangTab === 'wo' 
-                      ? 'bg-slate-800 text-emerald-400 shadow font-bold' 
+                      ? 'bg-slate-800 text-teal-600 shadow font-bold' 
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   <span>Wolof</span>
-                  <span className="text-[9px] bg-emerald-950 text-emerald-400 border border-emerald-800/80 px-1 rounded">
+                  <span className="text-[9px] bg-teal-500/10 text-teal-600 border border-teal-700/35 px-1 rounded">
                     Populaire
                   </span>
                 </button>
@@ -452,7 +452,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     key={v.tag}
                     type="button"
                     onClick={() => handleInsertVariable(v.tag)}
-                    className="px-2 py-1 rounded-md text-[11px] font-mono bg-slate-800/80 hover:bg-indigo-600 hover:text-white text-slate-300 border border-slate-700 hover:border-indigo-500 transition-all active:scale-95 flex items-center gap-1"
+                    className="px-2 py-1 rounded-md text-[11px] font-mono bg-slate-800/80 hover:bg-teal-700 hover:text-white text-slate-300 border border-slate-700 hover:border-teal-600/40 transition-all active:scale-95 flex items-center gap-1"
                     title={`Exemple : ${v.sample}`}
                   >
                     <span>{v.tag}</span>
@@ -484,7 +484,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     }
                   }}
                   rows={activeChannel === 'whatsapp' ? 8 : 4}
-                  className={`w-full rounded-xl p-3.5 text-xs sm:text-sm font-sans border focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all ${theme.inputBg}`}
+                  className={`w-full rounded-xl p-3.5 text-xs sm:text-sm font-sans border focus:outline-none focus:ring-2 focus:ring-teal-500/25 transition-all ${theme.inputBg}`}
                   placeholder={
                     activeLangTab === 'fr' 
                       ? 'Rédigez le modèle en français...' 
@@ -504,7 +504,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                       <span>•</span>
                       <span>
                         Segments SMS :{' '}
-                        <strong className={smsSegments > 1 ? 'text-amber-400' : 'text-emerald-400'}>
+                        <strong className={smsSegments > 1 ? 'text-amber-400' : 'text-teal-600'}>
                           {smsSegments} SMS ({charCount <= 160 ? `${160 - charCount} restants` : `${smsSegments * 153 - charCount} restants sur segment ${smsSegments}`})
                         </strong>
                       </span>
@@ -529,7 +529,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     type="checkbox"
                     checked={currentTemplate.includeTicketLink}
                     onChange={(e) => updateCurrentTemplate({ includeTicketLink: e.target.checked })}
-                    className="rounded text-emerald-500 accent-emerald-500"
+                    className="rounded text-teal-600 accent-emerald-500"
                   />
                   <span>Lien vers Pass / Billet digital ({'{lien_billet}'})</span>
                 </label>
@@ -539,7 +539,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     type="checkbox"
                     checked={currentTemplate.includeCancelLink}
                     onChange={(e) => updateCurrentTemplate({ includeCancelLink: e.target.checked })}
-                    className="rounded text-emerald-500 accent-emerald-500"
+                    className="rounded text-teal-600 accent-emerald-500"
                   />
                   <span>Lien d'annulation autonome ({'{lien_annulation}'})</span>
                 </label>
@@ -549,7 +549,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     type="checkbox"
                     checked={currentTemplate.includeGpsLink ?? false}
                     onChange={(e) => updateCurrentTemplate({ includeGpsLink: e.target.checked })}
-                    className="rounded text-emerald-500 accent-emerald-500"
+                    className="rounded text-teal-600 accent-emerald-500"
                   />
                   <span>Localisation Google Maps Dakar</span>
                 </label>
@@ -559,7 +559,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     type="checkbox"
                     checked={currentTemplate.includeWaveDepositLink ?? false}
                     onChange={(e) => updateCurrentTemplate({ includeWaveDepositLink: e.target.checked })}
-                    className="rounded text-emerald-500 accent-emerald-500"
+                    className="rounded text-teal-600 accent-emerald-500"
                   />
                   <span>Lien direct paiement Wave QR</span>
                 </label>
@@ -595,14 +595,14 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
 
               <div className="flex items-center justify-end gap-2 w-full sm:w-auto">
                 {saveSuccess && (
-                  <span className="text-xs font-bold text-emerald-400 flex items-center gap-1 animate-fadeIn mr-auto sm:mr-0">
+                  <span className="text-xs font-bold text-teal-600 flex items-center gap-1 animate-fadeIn mr-auto sm:mr-0">
                     <Check className="w-4 h-4" /> Enregistré !
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={handleSaveAll}
-                  className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 transition hover:scale-[1.02] active:scale-95"
+                  className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-slate-900/10 transition hover:scale-[1.02] active:scale-95"
                 >
                   <Check className="w-4 h-4" />
                   <span>Sauvegarder ce modèle</span>
@@ -651,7 +651,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                         src={tenant.logo}
                         alt={tenant.name}
                         className="h-9 w-9 rounded-full object-cover border border-slate-700 shrink-0"
-                        fallbackClassName="bg-emerald-600/20 text-emerald-300 text-xs font-bold"
+                        fallbackClassName="bg-teal-500/10 text-teal-300 text-xs font-bold"
                       />
                       <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 bg-emerald-400 rounded-full border-2 border-[#1f2c34]" />
                     </div>
@@ -660,9 +660,9 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                         <span className="text-xs font-bold leading-tight truncate max-w-[140px]">
                           {tenant.name}
                         </span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 fill-emerald-400 shrink-0" />
                       </div>
-                      <span className="text-[10px] text-emerald-400 font-medium block">
+                      <span className="text-[10px] text-teal-600 font-medium block">
                         Compte Professionnel Vérifié
                       </span>
                     </div>
@@ -676,7 +676,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                 /* SMS Top Bar */
                 <div className="bg-slate-850 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-white z-10">
                   <div className="flex items-center gap-2">
-                    <div className="h-7 w-7 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">
+                    <div className="h-7 w-7 rounded-full bg-teal-700 text-white flex items-center justify-center text-xs font-bold">
                       {tenant.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -684,7 +684,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                       <span className="text-[9px] text-slate-400">SMS Officiel Certifié</span>
                     </div>
                   </div>
-                  <span className="text-[10px] text-indigo-400 font-mono">Orange SN</span>
+                  <span className="text-[10px] text-teal-600 font-mono">Orange SN</span>
                 </div>
               )}
 
@@ -702,7 +702,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                   <div className={`p-3 rounded-2xl shadow-md text-xs leading-relaxed whitespace-pre-line relative ${
                     activeChannel === 'whatsapp'
                       ? 'bg-[#005c4b] text-white rounded-tl-xs'
-                      : 'bg-indigo-600 text-white rounded-tl-xs shadow-indigo-950/40'
+                      : 'bg-teal-700 text-white rounded-tl-xs shadow-slate-900/10'
                   }`}>
                     {/* Message Text with bold markdown rendering */}
                     <div className="text-[11.5px] leading-relaxed break-words font-sans">
@@ -716,7 +716,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                                 return <strong key={pIdx} className="font-bold">{p.slice(1, -1)}</strong>;
                               }
                               if (p.startsWith('http')) {
-                                return <span key={pIdx} className="text-sky-300 underline font-mono text-[10px]">{p}</span>;
+                                return <span key={pIdx} className="text-teal-300 underline font-mono text-[10px]">{p}</span>;
                               }
                               return <span key={pIdx}>{p}</span>;
                             })}
@@ -726,10 +726,10 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                     </div>
 
                     {/* Meta info & delivery ticks */}
-                    <div className="flex items-center justify-end gap-1 mt-1.5 text-[9px] text-emerald-200/80">
+                    <div className="flex items-center justify-end gap-1 mt-1.5 text-[9px] text-teal-300/80">
                       <span>10:30</span>
                       {activeChannel === 'whatsapp' ? (
-                        <CheckCheck className="w-3.5 h-3.5 text-sky-300" />
+                        <CheckCheck className="w-3.5 h-3.5 text-teal-300" />
                       ) : (
                         <Check className="w-3 h-3 text-white/80" />
                       )}
@@ -739,7 +739,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                   {/* WhatsApp Quick Action Reply Buttons simulation */}
                   {activeChannel === 'whatsapp' && (
                     <div className="mt-2 space-y-1 w-full animate-fadeIn">
-                      <div className="bg-[#1f2c34] text-emerald-400 text-[10.5px] font-bold py-1.5 px-3 rounded-lg border border-[#2a3942] text-center shadow-xs flex items-center justify-center gap-1.5 hover:bg-[#26353d] transition cursor-pointer">
+                      <div className="bg-[#1f2c34] text-teal-600 text-[10.5px] font-bold py-1.5 px-3 rounded-lg border border-[#2a3942] text-center shadow-xs flex items-center justify-center gap-1.5 hover:bg-[#26353d] transition cursor-pointer">
                         <Check className="w-3 h-3" />
                         <span>Confirmer ma venue</span>
                       </div>
@@ -759,7 +759,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                 <div className="flex-1 bg-slate-900/80 rounded-full px-3 py-1.5 text-[11px] text-slate-400 border border-slate-700/60 truncate">
                   {activeChannel === 'whatsapp' ? 'Tapez un message...' : 'Message texte (SMS)'}
                 </div>
-                <div className="h-7 w-7 rounded-full bg-emerald-600 flex items-center justify-center text-white shrink-0">
+                <div className="h-7 w-7 rounded-full bg-teal-700 flex items-center justify-center text-white shrink-0">
                   <Send className="w-3.5 h-3.5" />
                 </div>
               </div>
@@ -785,7 +785,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                   value={testPhoneNumber}
                   onChange={(e) => setTestPhoneNumber(e.target.value)}
                   placeholder="+221 77 000 00 00"
-                  className={`w-full rounded-xl px-3 py-2 text-xs font-mono border focus:outline-none focus:border-indigo-500 transition ${theme.inputBg}`}
+                  className={`w-full rounded-xl px-3 py-2 text-xs font-mono border focus:outline-none focus:border-teal-600/40 transition ${theme.inputBg}`}
                 />
               </div>
 
@@ -793,7 +793,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                 type="button"
                 onClick={handleTestSend}
                 disabled={isSendingTest}
-                className="w-full xs:w-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 transition active:scale-95 shadow"
+                className="w-full xs:w-auto px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 transition active:scale-95 shadow"
               >
                 {isSendingTest ? (
                   <>
@@ -810,7 +810,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
             </div>
 
             {lastTestedAt && (
-              <p className="text-[11px] text-emerald-400 flex items-center gap-1">
+              <p className="text-[11px] text-teal-600 flex items-center gap-1">
                 <Check className="w-3 h-3" />
                 Dernier test exécuté avec succès à {lastTestedAt}
               </p>

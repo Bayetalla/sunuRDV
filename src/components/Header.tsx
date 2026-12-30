@@ -101,60 +101,58 @@ export const Header: React.FC<HeaderProps> = ({
     setSearchQuery('');
   };
 
-  const spacesList: { id: SpaceType; label: string; icon: React.ReactNode; color: string; badge: string }[] = [
-    { id: 'patient', label: 'Espace Patient (Public)', icon: <User className="w-3.5 h-3.5" />, color: 'bg-emerald-600', badge: 'Public' },
-    { id: 'reception', label: 'Espace Réception & Guichet', icon: <PhoneCall className="w-3.5 h-3.5" />, color: 'bg-amber-600', badge: 'Accueil' },
-    { id: 'doctor', label: 'Espace Médecin', icon: <Stethoscope className="w-3.5 h-3.5" />, color: 'bg-sky-600', badge: 'Consultation' },
-    { id: 'clinic_admin', label: 'Espace Admin Cabinet', icon: <ShieldCheck className="w-3.5 h-3.5" />, color: 'bg-indigo-600', badge: 'Direction' },
-    { id: 'saas_superadmin', label: 'Espace SuperAdmin SaaS', icon: <Layers className="w-3.5 h-3.5" />, color: 'bg-purple-600', badge: 'Plateforme' },
+  const spacesList: { id: SpaceType; label: string; icon: React.ReactNode; badge: string }[] = [
+    { id: 'patient', label: 'Espace Patient (Public)', icon: <User className="w-3.5 h-3.5" />, badge: 'Public' },
+    { id: 'reception', label: 'Espace Réception & Guichet', icon: <PhoneCall className="w-3.5 h-3.5" />, badge: 'Accueil' },
+    { id: 'doctor', label: 'Espace Médecin', icon: <Stethoscope className="w-3.5 h-3.5" />, badge: 'Consultation' },
+    { id: 'clinic_admin', label: 'Espace Admin Cabinet', icon: <ShieldCheck className="w-3.5 h-3.5" />, badge: 'Direction' },
+    { id: 'saas_superadmin', label: 'Espace SuperAdmin SaaS', icon: <Layers className="w-3.5 h-3.5" />, badge: 'Plateforme' },
   ];
 
   return (
     <header className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-200 ${
       isDark 
-        ? 'bg-slate-900/95 border-slate-800 text-white' 
-        : 'bg-white/95 border-slate-200 text-slate-900 shadow-sm'
+        ? 'bg-[#121820]/95 border-[#222b35] text-slate-100' 
+        : 'bg-white/95 border-slate-200 text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
     }`}>
       {/* Top Micro-Bar: Senegal Context, GMT, DarkMode Toggle */}
       <div className={`py-1.5 text-[clamp(0.6875rem,0.65rem+0.12vw,0.78rem)] border-b ${
         isDark 
-          ? 'bg-emerald-950/80 border-emerald-800/50 text-emerald-300' 
-          : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          ? 'bg-[#0c1116] border-[#222b35] text-slate-400' 
+          : 'bg-slate-50 border-slate-200 text-slate-600'
       }`}>
         <div className="fluid-container flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span className="font-semibold">SunuRDV • Sénégal SaaS</span>
-          <span className="text-emerald-500 hidden sm:inline">•</span>
+          <span className="inline-flex rounded-full h-2 w-2 bg-teal-600" />
+          <span className={`font-medium ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>SunuRDV • Sénégal SaaS</span>
+          <span className="opacity-40 hidden sm:inline">|</span>
           <span className="hidden sm:flex items-center gap-1 font-mono text-[11px]">
             <Clock className="w-3 h-3" /> Africa/Dakar (GMT+0)
           </span>
-          <span className="text-emerald-500 hidden sm:inline">•</span>
+          <span className="opacity-40 hidden sm:inline">|</span>
           <span className="font-medium text-[11px] hidden sm:inline">FCFA (XOF)</span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {/* Quick theme mode toggle */}
           <button
+            type="button"
             onClick={() => setThemeMode(isDark ? 'light' : 'dark')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition ${
               isDark 
-                ? 'bg-slate-800 text-amber-300 border-slate-700 hover:bg-slate-700' 
-                : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-100 shadow-xs'
+                ? 'bg-[#1a222c] text-slate-200 border-[#2b3744] hover:bg-[#222c38]' 
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
             }`}
-            title="Basculer entre Mode Sombre (Dark) et Mode Clair (Light)"
+            title="Basculer entre Mode Sombre et Mode Clair"
           >
             {isDark ? (
               <>
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <Sun className="w-3.5 h-3.5 text-slate-300" />
                 <span className="hidden xs:inline">Mode Clair</span>
               </>
             ) : (
               <>
-                <Moon className="w-3.5 h-3.5 text-slate-700" />
+                <Moon className="w-3.5 h-3.5 text-slate-600" />
                 <span className="hidden xs:inline">Mode Sombre</span>
               </>
             )}
@@ -163,18 +161,19 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Quick Modern Animation Mode toggle */}
           {setMotionMode && (
             <button
+              type="button"
               onClick={() => {
                 const nextMode = motionMode === 'fluid' ? 'reduced' : 'fluid';
                 setMotionMode(nextMode);
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition ${
                 motionMode === 'fluid'
                   ? isDark 
-                    ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/50 hover:bg-emerald-900/60 shadow-xs ring-1 ring-emerald-500/30' 
-                    : 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200 shadow-xs'
+                    ? 'bg-teal-500/12 text-teal-300 border-teal-500/30 hover:bg-teal-500/20' 
+                    : 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100'
                   : isDark
-                    ? 'bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700'
-                    : 'bg-slate-100 text-slate-600 border-slate-300 hover:bg-slate-200'
+                    ? 'bg-[#1a222c] text-slate-400 border-[#2b3744] hover:bg-[#222c38]'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
               }`}
               title={
                 motionMode === 'fluid'
@@ -184,13 +183,13 @@ export const Header: React.FC<HeaderProps> = ({
             >
               {motionMode === 'fluid' ? (
                 <>
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulseGlow" />
+                  <Sparkles className="w-3.5 h-3.5" />
                   <span className="hidden xs:inline">Animations Fluides</span>
                   <span className="xs:hidden">Fluide</span>
                 </>
               ) : (
                 <>
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
+                  <Zap className="w-3.5 h-3.5" />
                   <span className="hidden xs:inline">Mode Éco (Réduit)</span>
                   <span className="xs:hidden">Éco</span>
                 </>
@@ -198,11 +197,11 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           )}
 
-          <div className={`hidden md:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] ${
-            isDark ? 'bg-emerald-900/60 border-emerald-700/50 text-emerald-200' : 'bg-emerald-100 border-emerald-300 text-emerald-800'
+          <div className={`hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] ${
+            isDark ? 'bg-[#1a222c] border-[#2b3744] text-slate-300' : 'bg-white border-slate-200 text-slate-600'
           }`}>
-            <span className="font-bold uppercase tracking-wider text-[10px]">Étape :</span>
-            <span className="font-semibold">1 / 17 (Architecture Multi-tenant)</span>
+            <span className="font-semibold uppercase tracking-wider text-[10px]">Étape</span>
+            <span className="font-medium">1 / 17</span>
           </div>
         </div>
         </div>
@@ -222,15 +221,15 @@ export const Header: React.FC<HeaderProps> = ({
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-700 flex items-center justify-center shadow-md shadow-emerald-500/20 text-white font-black text-lg sm:text-xl tracking-tighter border border-emerald-400/30 shrink-0">
+          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-teal-700 flex items-center justify-center text-white font-bold text-base sm:text-lg tracking-tight shrink-0 shadow-xs">
             SR
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className={`text-[clamp(1rem,0.9rem+0.45vw,1.35rem)] font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <span className={`text-[clamp(1rem,0.9rem+0.45vw,1.35rem)] font-bold tracking-tight ${isDark ? 'text-slate-50' : 'text-slate-900'}`}>
                 SunuRDV
               </span>
-              <span className="text-[clamp(0.58rem,0.55rem+0.1vw,0.65rem)] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 shrink-0">
+              <span className={`text-[clamp(0.58rem,0.55rem+0.1vw,0.65rem)] font-semibold px-1.5 py-0.5 rounded border shrink-0 ${isDark ? 'bg-teal-500/12 text-teal-300 border-teal-500/25' : 'bg-teal-50 text-teal-800 border-teal-200'}`}>
                 Sénégal
               </span>
             </div>
@@ -241,55 +240,59 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Desktop View Navigation */}
-        <nav className={`hidden lg:flex items-center p-1 rounded-xl border shadow-inner ${
-          isDark ? 'bg-slate-800/90 border-slate-700/80' : 'bg-slate-100 border-slate-200'
+        <nav className={`hidden lg:flex items-center p-1 rounded-lg border ${
+          isDark ? 'bg-[#0f1419] border-[#26303b]' : 'bg-slate-100/90 border-slate-200'
         }`}>
           <button
+            type="button"
             onClick={() => setCurrentTab('demo')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs lg:text-sm font-medium transition-all ${
               currentTab === 'demo'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/40'
-                : isDark ? 'text-slate-300 hover:text-white hover:bg-slate-700/50' : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? isDark ? 'bg-teal-600 text-white shadow-xs' : 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200 font-semibold'
+                : isDark ? 'text-slate-400 hover:text-slate-100 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Sparkles className="w-4 h-4" />
-            <span>Démo Live Espaces</span>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Démo Live</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setCurrentTab('laravel-files')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs lg:text-sm font-medium transition-all ${
               currentTab === 'laravel-files'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/40'
-                : isDark ? 'text-slate-300 hover:text-white hover:bg-slate-700/50' : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? isDark ? 'bg-teal-600 text-white shadow-xs' : 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200 font-semibold'
+                : isDark ? 'text-slate-400 hover:text-slate-100 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <FolderTree className="w-4 h-4" />
+            <FolderTree className="w-3.5 h-3.5" />
             <span>Fichiers Laravel 12</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setCurrentTab('dev-guide')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs lg:text-sm font-medium transition-all ${
               currentTab === 'dev-guide'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-900/40'
-                : isDark ? 'text-slate-300 hover:text-white hover:bg-slate-700/50' : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? isDark ? 'bg-teal-600 text-white shadow-xs' : 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200 font-semibold'
+                : isDark ? 'text-slate-400 hover:text-slate-100 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Code2 className="w-4 h-4" />
+            <Code2 className="w-3.5 h-3.5" />
             <span>Guide Étape 1</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setCurrentTab('roadmap')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs lg:text-sm font-medium transition-all ${
               currentTab === 'roadmap'
-                ? 'bg-purple-600 text-white shadow-md shadow-purple-900/40'
-                : isDark ? 'text-slate-300 hover:text-white hover:bg-slate-700/50' : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? isDark ? 'bg-teal-600 text-white shadow-xs' : 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200 font-semibold'
+                : isDark ? 'text-slate-400 hover:text-slate-100 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <BookOpen className="w-4 h-4" />
-            <span>Roadmap (17 Étapes)</span>
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Roadmap (17)</span>
           </button>
         </nav>
 
@@ -310,8 +313,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onFocus={() => setIsSearchOpen(true)}
                   className={`rounded-lg pl-8 pr-7 py-1.5 text-xs focus:outline-none w-[clamp(6.75rem,24vw,14rem)] transition border shadow-inner ${
                     isDark 
-                      ? 'bg-slate-800/90 border-slate-700 text-white placeholder-slate-400 focus:border-emerald-500' 
-                      : 'bg-slate-100 border-slate-300 text-slate-900 placeholder-slate-500 focus:border-emerald-600'
+                      ? 'bg-slate-800/90 border-slate-700 text-white placeholder-slate-400 focus:border-teal-600/40' 
+                      : 'bg-slate-100 border-slate-300 text-slate-900 placeholder-slate-500 focus:border-teal-600/40'
                   }`}
                 />
                 {searchQuery ? (
@@ -354,7 +357,7 @@ export const Header: React.FC<HeaderProps> = ({
                   src={activeTenant.logo}
                   alt={activeTenant.name}
                   className="w-5 h-5 rounded object-cover shrink-0"
-                  fallbackClassName="bg-emerald-600/20 text-emerald-500 text-[9px] font-bold"
+                  fallbackClassName="bg-teal-500/10 text-teal-600 text-[9px] font-bold"
                 />
                 <span className="max-w-[120px] truncate font-medium">
                   {activeTenant.name}
@@ -372,7 +375,7 @@ export const Header: React.FC<HeaderProps> = ({
                     {filteredTenants.length} établissement{filteredTenants.length > 1 ? 's' : ''} trouvé{filteredTenants.length > 1 ? 's' : ''}
                   </span>
                   {searchQuery && (
-                    <span className="text-emerald-500 font-medium">Filtre: "{searchQuery}"</span>
+                    <span className="text-teal-600 font-medium">Filtre: "{searchQuery}"</span>
                   )}
                 </div>
 
@@ -386,7 +389,7 @@ export const Header: React.FC<HeaderProps> = ({
                           onClick={() => handleSelectTenant(t)}
                           className={`w-full text-left p-2.5 rounded-lg text-xs transition flex items-start gap-2.5 ${
                             isSelected
-                              ? 'bg-emerald-950/40 border border-emerald-500/50'
+                              ? 'bg-teal-500/10 border border-teal-600/40'
                               : isDark ? 'hover:bg-slate-800 text-slate-300 hover:text-white' : 'hover:bg-slate-100 text-slate-700 hover:text-slate-900'
                           }`}
                         >
@@ -394,13 +397,13 @@ export const Header: React.FC<HeaderProps> = ({
                             src={t.logo}
                             alt={t.name}
                             className={`w-8 h-8 rounded-lg object-cover border shrink-0 ${isDark ? 'border-slate-700' : 'border-slate-300'}`}
-                            fallbackClassName="bg-emerald-600/20 text-emerald-500 text-[10px] font-bold"
+                            fallbackClassName="bg-teal-500/10 text-teal-600 text-[10px] font-bold"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1">
                               <span className="font-bold truncate">{t.name}</span>
                               {isSelected && (
-                                <span className="text-[10px] bg-emerald-500/20 text-emerald-500 px-1.5 py-0.2 rounded font-semibold shrink-0">
+                                <span className="text-[10px] bg-teal-500/10 text-teal-600 px-1.5 py-0.2 rounded font-semibold shrink-0">
                                   Actif
                                 </span>
                               )}
@@ -408,10 +411,10 @@ export const Header: React.FC<HeaderProps> = ({
                             <p className={`text-[11px] truncate mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{t.tagline}</p>
                             <div className="flex items-center gap-2 mt-1 text-[10px]">
                               <span className="flex items-center gap-0.5">
-                                <MapPin className="w-2.5 h-2.5 text-emerald-500" /> {t.city}
+                                <MapPin className="w-2.5 h-2.5 text-teal-600" /> {t.city}
                               </span>
                               <span>•</span>
-                              <span className="font-mono text-emerald-500">/e/{t.slug}</span>
+                              <span className="font-mono text-teal-600">/e/{t.slug}</span>
                             </div>
                           </div>
                         </button>
@@ -422,7 +425,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <p>Aucun établissement trouvé.</p>
                       <button
                         onClick={() => setSearchQuery('')}
-                        className="text-emerald-500 hover:underline text-[11px] font-semibold"
+                        className="text-teal-600 hover:underline text-[11px] font-semibold"
                       >
                         Effacer la recherche
                       </button>
@@ -431,7 +434,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 <div className={`p-2 text-[10px] flex items-center justify-between ${isDark ? 'bg-slate-950/90 text-slate-400' : 'bg-slate-50 text-slate-500'}`}>
-                  <span>Routing: <code className="text-emerald-500">/e/{activeTenant.slug}</code></span>
+                  <span>Routing: <code className="text-teal-600">/e/{activeTenant.slug}</code></span>
                   <span>Sénégal (Dakar GMT+0)</span>
                 </div>
               </div>
@@ -441,26 +444,27 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Sub-Bar: Distinct Role/Space Switcher (Patient, Reception, Doctor, Clinic Admin, Superadmin) */}
-      <div className={`border-t py-2 overflow-x-auto no-scrollbar ${isDark ? 'bg-slate-950/90 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+      <div className={`border-t py-2 overflow-x-auto no-scrollbar ${isDark ? 'bg-[#0f1419] border-[#222b35]' : 'bg-slate-50/80 border-slate-200'}`}>
         <div className="fluid-container flex flex-wrap md:flex-nowrap items-center justify-between gap-3 text-[clamp(0.75rem,0.7rem+0.15vw,0.875rem)] w-full">
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-            <span className={`text-[11px] lg:text-xs font-bold uppercase tracking-wider shrink-0 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            <span className={`text-[11px] font-semibold uppercase tracking-wider shrink-0 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
               Espace actif :
             </span>
-            <div className={`flex items-center p-1 rounded-xl border flex-wrap sm:flex-nowrap gap-1 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'}`}>
+            <div className={`flex items-center p-1 rounded-lg border flex-wrap sm:flex-nowrap gap-1 ${isDark ? 'bg-[#161c23] border-[#26303b]' : 'bg-white border-slate-200'}`}>
               {spacesList.map((space) => {
                 const isActive = currentSpace === space.id;
                 return (
                   <button
                     key={space.id}
+                    type="button"
                     onClick={() => {
                       setCurrentSpace(space.id);
                       if (currentTab !== 'demo') setCurrentTab('demo');
                     }}
-                    className={`flex items-center gap-1.5 px-3 lg:px-4 py-1.5 lg:py-2 rounded-lg text-xs lg:text-sm font-semibold transition shrink-0 ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs lg:text-sm font-medium transition shrink-0 ${
                       isActive 
-                        ? `${space.color} text-white shadow-sm font-bold` 
-                        : isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800/60' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                        ? isDark ? 'bg-teal-600 text-white font-semibold' : 'bg-teal-700 text-white font-semibold'
+                        : isDark ? 'text-slate-400 hover:text-slate-100 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
                     {space.icon}
@@ -472,8 +476,8 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           <div className="flex items-center gap-2 text-[11px] lg:text-xs shrink-0">
-            <span className={isDark ? 'text-slate-400' : 'text-slate-500 font-medium'}>Routeur SaaS :</span>
-            <code className="bg-emerald-500/10 text-emerald-500 px-2.5 py-1 rounded-md font-mono font-bold border border-emerald-500/20 text-xs lg:text-sm tracking-tight">
+            <span className={isDark ? 'text-slate-500' : 'text-slate-500'}>Route :</span>
+            <code className={`px-2 py-0.5 rounded font-mono font-medium border text-xs ${isDark ? 'bg-[#161c23] text-teal-300 border-[#26303b]' : 'bg-white text-teal-800 border-slate-200'}`}>
               {currentSpace === 'patient' && `/e/${activeTenant.slug}`}
               {currentSpace === 'reception' && `/e/${activeTenant.slug}/reception`}
               {currentSpace === 'doctor' && `/e/${activeTenant.slug}/praticien`}
@@ -497,15 +501,16 @@ export const Header: React.FC<HeaderProps> = ({
               {spacesList.map((space) => (
                 <button
                   key={space.id}
+                  type="button"
                   onClick={() => {
                     setCurrentSpace(space.id);
                     setCurrentTab('demo');
                     setIsMobileMenuOpen(false);
                   }}
-                  className={`flex items-center justify-between p-2.5 rounded-xl border text-xs font-semibold ${
+                  className={`flex items-center justify-between p-2.5 rounded-xl border text-xs font-medium transition ${
                     currentSpace === space.id
-                      ? `${space.color} text-white border-transparent`
-                      : isDark ? 'bg-slate-900 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+                      ? 'bg-teal-700 text-white border-teal-700 font-semibold'
+                      : isDark ? 'bg-[#161c23] border-[#26303b] text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
                   }`}
                 >
                   <span className="flex items-center gap-2">
@@ -518,32 +523,36 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-700/50 flex flex-col gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="pt-2 border-t border-slate-200 dark:border-[#26303b] flex flex-col gap-2">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
               Navigation Générale :
             </span>
             <div className="grid grid-cols-2 gap-2">
               <button
+                type="button"
                 onClick={() => { setCurrentTab('demo'); setIsMobileMenuOpen(false); }}
-                className={`py-2 rounded-lg text-xs font-bold ${currentTab === 'demo' ? 'bg-emerald-600 text-white' : isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'}`}
+                className={`py-2 rounded-lg text-xs font-semibold ${currentTab === 'demo' ? 'bg-teal-700 text-white' : isDark ? 'bg-[#161c23] text-slate-300 border border-[#26303b]' : 'bg-slate-100 text-slate-700'}`}
               >
                 Démo Espaces
               </button>
               <button
+                type="button"
                 onClick={() => { setCurrentTab('laravel-files'); setIsMobileMenuOpen(false); }}
-                className={`py-2 rounded-lg text-xs font-bold ${currentTab === 'laravel-files' ? 'bg-emerald-600 text-white' : isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'}`}
+                className={`py-2 rounded-lg text-xs font-semibold ${currentTab === 'laravel-files' ? 'bg-teal-700 text-white' : isDark ? 'bg-[#161c23] text-slate-300 border border-[#26303b]' : 'bg-slate-100 text-slate-700'}`}
               >
-                Laravel 12 (3 Espaces)
+                Laravel 12
               </button>
               <button
+                type="button"
                 onClick={() => { setCurrentTab('dev-guide'); setIsMobileMenuOpen(false); }}
-                className={`py-2 rounded-lg text-xs font-bold ${currentTab === 'dev-guide' ? 'bg-blue-600 text-white' : isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'}`}
+                className={`py-2 rounded-lg text-xs font-semibold ${currentTab === 'dev-guide' ? 'bg-teal-700 text-white' : isDark ? 'bg-[#161c23] text-slate-300 border border-[#26303b]' : 'bg-slate-100 text-slate-700'}`}
               >
                 Guide Étape 1
               </button>
               <button
+                type="button"
                 onClick={() => { setCurrentTab('roadmap'); setIsMobileMenuOpen(false); }}
-                className={`py-2 rounded-lg text-xs font-bold ${currentTab === 'roadmap' ? 'bg-purple-600 text-white' : isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'}`}
+                className={`py-2 rounded-lg text-xs font-semibold ${currentTab === 'roadmap' ? 'bg-teal-700 text-white' : isDark ? 'bg-[#161c23] text-slate-300 border border-[#26303b]' : 'bg-slate-100 text-slate-700'}`}
               >
                 Roadmap
               </button>

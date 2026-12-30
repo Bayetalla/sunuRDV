@@ -2,10 +2,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-slate-850: #141c2e;
-  --color-slate-750: #243044;
+  --color-slate-850: #161e29;
+  --color-slate-750: #253141;
+  --color-brand-50: #f0f9f8;
+  --color-brand-100: #d5efec;
+  --color-brand-200: #addfd9;
+  --color-brand-500: #149188;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #0d5f59;
+  --color-brand-800: #0f4c48;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark .text-teal-600:not([class*="dark:text-"]),
+.dark .text-teal-700:not([class*="dark:text-"]) {
+  color: #5eead4;
+}
+
+.dark .bg-teal-50:not([class*="dark:bg-"]) {
+  background-color: rgba(20, 184, 166, 0.12);
+}
+
+.dark .border-teal-200:not([class*="dark:border-"]) {
+  border-color: rgba(45, 212, 191, 0.25);
 }
 
 @layer base {

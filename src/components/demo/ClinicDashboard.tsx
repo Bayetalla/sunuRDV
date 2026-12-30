@@ -405,7 +405,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
       case 'in_progress':
         return (
           <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1.5 ${theme.badgeInfo}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-700 animate-pulse" />
             En consultation
           </span>
         );
@@ -453,16 +453,16 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
         <div
           role="alert"
           aria-live="assertive"
-          className="rounded-2xl p-4 sm:p-5 border shadow-2xl relative overflow-hidden transition-all duration-300 animate-slideUp bg-gradient-to-r from-emerald-950/90 via-slate-900 to-emerald-900/80 text-white border-emerald-500/80 ring-2 ring-emerald-500/40"
+          className="rounded-2xl p-4 sm:p-5 border shadow-2xl relative overflow-hidden transition-all duration-300 animate-slideUp bg-slate-900 text-white border-teal-600/40 ring-2 ring-teal-500/25"
         >
           <div
-            className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-300 origin-left transition-transform duration-100 ease-linear"
+            className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-teal-400 origin-left transition-transform duration-100 ease-linear"
             style={{ transform: `scaleX(${alertProgress / 100})` }}
           />
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="p-2.5 rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 shrink-0">
+              <div className="p-2.5 rounded-xl bg-teal-700 text-white shadow-lg shadow-slate-900/10 shrink-0">
                 <Bell className="w-5 h-5" />
               </div>
 
@@ -471,7 +471,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-400 text-slate-950 tracking-wider">
                     Confirmation en temps réel
                   </span>
-                  <span className="text-xs font-mono text-emerald-300">
+                  <span className="text-xs font-mono text-teal-300">
                     Réf : {activeRealtimeAlert.appointment.reference}
                   </span>
                   <span className="text-[11px] text-slate-400">• Reçu à {activeRealtimeAlert.timestamp}</span>
@@ -479,9 +479,9 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
 
                 <div className="text-sm sm:text-base font-extrabold text-white flex flex-wrap items-center gap-2">
                   <span>{activeRealtimeAlert.appointment.patientName}</span>
-                  <span className="text-emerald-400 font-mono text-xs">({activeRealtimeAlert.appointment.patientPhone})</span>
+                  <span className="text-teal-600 font-mono text-xs">({activeRealtimeAlert.appointment.patientPhone})</span>
                   <span className="text-slate-400 font-normal text-xs">•</span>
-                  <span className="text-emerald-300 font-mono text-xs">
+                  <span className="text-teal-300 font-mono text-xs">
                     {activeRealtimeAlert.appointment.date} {activeRealtimeAlert.appointment.timeSlot}
                   </span>
                 </div>
@@ -491,7 +491,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                   <span>•</span>
                   <span>Praticien : <strong>{activeRealtimeAlert.practitionerName}</strong></span>
                   <span>•</span>
-                  <span className="text-emerald-400 font-semibold">
+                  <span className="text-teal-600 font-semibold">
                     {activeRealtimeAlert.appointment.depositPaidXOF > 0
                       ? `Acompte simulé : ${activeRealtimeAlert.appointment.depositPaidXOF.toLocaleString('fr-FR')} FCFA`
                       : 'Règlement au comptoir'}
@@ -504,7 +504,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => triggerManualWhatsAppReminder(activeRealtimeAlert.appointment)}
-                className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-sm"
+                className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-sm"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>
@@ -563,11 +563,11 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
         {/* Sub Navigation Tabs */}
         <div className={`flex items-center p-1.5 rounded-xl border text-xs lg:text-sm gap-1 overflow-x-auto no-scrollbar w-full md:w-auto ${subBg}`}>
           {[
-            { id: 'agenda', label: `Agenda (${appointments.length})`, icon: Calendar, active: 'bg-amber-600' },
-            { id: 'receptionist', label: 'Guichet & Appel', icon: PhoneCall, active: 'bg-amber-600' },
-            { id: 'queue', label: `Salle d'attente (${inQueueCount})`, icon: Users, active: 'bg-sky-600' },
-            { id: 'notifications', label: 'WhatsApp / SMS', icon: MessageSquare, active: 'bg-emerald-600' },
-            { id: 'holidays', label: 'Fêtes & Jours fériés', icon: CalendarCheck, active: 'bg-purple-600' },
+            { id: 'agenda', label: `Agenda (${appointments.length})`, icon: Calendar, active: 'bg-teal-700' },
+            { id: 'receptionist', label: 'Guichet & Appel', icon: PhoneCall, active: 'bg-teal-700' },
+            { id: 'queue', label: `Salle d'attente (${inQueueCount})`, icon: Users, active: 'bg-teal-700' },
+            { id: 'notifications', label: 'WhatsApp / SMS', icon: MessageSquare, active: 'bg-teal-700' },
+            { id: 'holidays', label: 'Fêtes & Jours fériés', icon: CalendarCheck, active: 'bg-teal-700' },
           ].map((tab) => {
             const Icon = tab.icon;
             return (
@@ -608,7 +608,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                   <span
                     className={`text-xs lg:text-sm px-2.5 py-0.5 rounded-full font-mono font-bold ${
                       searchQuery.trim()
-                        ? 'bg-amber-500 text-white'
+                        ? 'bg-teal-700 text-white'
                         : isDark
                         ? 'bg-slate-800 text-slate-300'
                         : 'bg-slate-100 text-slate-700'
@@ -631,7 +631,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                   onClick={() => setStatusFilter(st)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
                     statusFilter === st
-                      ? 'bg-amber-600 text-white shadow-xs font-bold'
+                      ? 'bg-teal-700 text-white shadow-xs font-bold'
                       : `${subBg} ${textSecondary} ${inactiveHover}`
                   }`}
                 >
@@ -655,7 +655,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
               placeholder="Tapez un nom (ex: Aminata, Mamadou...) ou un numéro (ex: 77 450, 78..., 76...)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`w-full rounded-xl pl-11 pr-24 py-3 lg:py-3.5 text-sm lg:text-base font-medium border focus:outline-none focus:ring-2 focus:ring-amber-500 transition shadow-inner ${inputBg}`}
+              className={`w-full rounded-xl pl-11 pr-24 py-3 lg:py-3.5 text-sm lg:text-base font-medium border focus:outline-none focus:ring-2 focus:ring-teal-500/35 transition shadow-inner ${inputBg}`}
             />
 
             <div className="absolute right-2.5 flex items-center gap-1.5">
@@ -707,7 +707,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                       }
                       setActiveSubTab('receptionist');
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-md transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md transition"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Créer un RDV guichet pour ce patient</span>
@@ -758,7 +758,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => handleAdvanceStatus(apt.id, apt.status)}
-                              className="flex-1 py-1.5 px-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] transition flex items-center justify-center gap-1 shadow-xs"
+                              className="flex-1 py-1.5 px-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold text-[11px] transition flex items-center justify-center gap-1 shadow-xs"
                             >
                               <UserCheck className="w-3 h-3" />
                               <span>
@@ -773,7 +773,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                           <button
                             type="button"
                             onClick={() => triggerManualWhatsAppReminder(apt)}
-                            className="p-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-500 border border-emerald-500/20 transition"
+                            className="p-1.5 rounded-lg bg-teal-500/10 hover:bg-teal-500/10 text-teal-600 border border-teal-600/40 transition"
                             aria-label="Envoyer un rappel WhatsApp"
                             title="Envoyer un rappel WhatsApp"
                           >
@@ -852,16 +852,16 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
               <button
                 type="button"
                 onClick={handleSimulateIncomingBooking}
-                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-emerald-950/20"
+                className="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-slate-900/10"
               >
-                <Radio className="w-3.5 h-3.5 text-emerald-200" />
+                <Radio className="w-3.5 h-3.5 text-teal-300" />
                 <span>Simuler RDV entrant</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveSubTab('receptionist')}
-                className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
+                className="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Nouveau RDV</span>
@@ -958,12 +958,12 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                             onClick={() => handleAdvanceStatus(apt.id, apt.status)}
                             className={`px-3 py-1.5 rounded-lg text-white text-[11px] font-semibold transition shadow-xs ${
                               apt.status === 'pending'
-                                ? 'bg-emerald-600 hover:bg-emerald-500'
+                                ? 'bg-teal-700 hover:bg-teal-700'
                                 : apt.status === 'confirmed'
-                                ? 'bg-amber-600 hover:bg-amber-500'
+                                ? 'bg-teal-700 hover:bg-teal-800'
                                 : apt.status === 'arrived'
-                                ? 'bg-sky-600 hover:bg-sky-500'
-                                : 'bg-emerald-600 hover:bg-emerald-500'
+                                ? 'bg-teal-700 hover:bg-teal-700'
+                                : 'bg-teal-700 hover:bg-teal-700'
                             }`}
                           >
                             {apt.status === 'pending' && 'Confirmer'}
@@ -1038,9 +1038,9 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
             <button
               type="button"
               onClick={handleSimulateIncomingBooking}
-              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition self-start sm:self-auto shadow-xs"
+              className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 transition self-start sm:self-auto shadow-xs"
             >
-              <Radio className="w-3.5 h-3.5 text-emerald-200" />
+              <Radio className="w-3.5 h-3.5 text-teal-300" />
               <span>Tester Alerte Temps Réel</span>
             </button>
           </div>
@@ -1062,7 +1062,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                   onClick={() => setSource('receptionist_phone')}
                   className={`flex-1 py-2.5 rounded-xl font-bold border transition flex items-center justify-center gap-1.5 ${
                     source === 'receptionist_phone'
-                      ? 'bg-amber-600 text-white border-amber-500 shadow-sm'
+                      ? 'bg-teal-700 text-white border-amber-500 shadow-sm'
                       : `${subBg} ${textSecondary}`
                   }`}
                 >
@@ -1075,7 +1075,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                   onClick={() => setSource('receptionist_walkin')}
                   className={`flex-1 py-2.5 rounded-xl font-bold border transition flex items-center justify-center gap-1.5 ${
                     source === 'receptionist_walkin'
-                      ? 'bg-purple-600 text-white border-purple-500 shadow-sm'
+                      ? 'bg-teal-700 text-white border-teal-600/40 shadow-sm'
                       : `${subBg} ${textSecondary}`
                   }`}
                 >
@@ -1096,7 +1096,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                 placeholder="Ex: Cheikh Tidiane Diallo"
                 value={patientName}
                 onChange={(e) => setPatientName(e.target.value)}
-                className={`w-full rounded-xl px-3.5 py-2.5 border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${inputBg}`}
+                className={`w-full rounded-xl px-3.5 py-2.5 border focus:outline-none focus:ring-2 focus:ring-teal-500/35 transition ${inputBg}`}
               />
             </div>
 
@@ -1111,7 +1111,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                 placeholder="77 450 12 34"
                 value={patientPhone}
                 onChange={(e) => setPatientPhone(e.target.value)}
-                className={`w-full rounded-xl px-3.5 py-2.5 font-mono border focus:outline-none focus:ring-2 focus:ring-amber-500 transition ${inputBg}`}
+                className={`w-full rounded-xl px-3.5 py-2.5 font-mono border focus:outline-none focus:ring-2 focus:ring-teal-500/35 transition ${inputBg}`}
               />
             </div>
 
@@ -1206,7 +1206,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
               <button
                 type="submit"
                 disabled={practitioners.length === 0 || services.length === 0}
-                className="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-amber-900/30 transition"
+                className="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-slate-900/10 transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>Enregistrer & Confirmer le RDV Guichet</span>
@@ -1221,7 +1221,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
         <div className={`rounded-2xl p-6 sm:p-7 border shadow-xl space-y-5 transition ${cardBg}`}>
           <div>
             <h2 className={`text-lg font-bold flex items-center gap-2 ${textPrimary}`}>
-              <Users className="w-5 h-5 text-sky-500" />
+              <Users className="w-5 h-5 text-teal-600" />
               <span>Gestion de la File d'attente en temps réel</span>
             </h2>
             <p className={`text-xs mt-1 ${textSecondary}`}>
@@ -1266,7 +1266,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => handleAdvanceStatus(a.id, a.status)}
-                        className="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold transition shadow-xs flex items-center justify-center gap-1.5"
+                        className="w-full py-2 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-[11px] font-bold transition shadow-xs flex items-center justify-center gap-1.5"
                       >
                         <Bell className="w-3.5 h-3.5" />
                         <span>Appeler en consultation</span>
@@ -1279,7 +1279,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
             {/* In Progress */}
             <div className={`rounded-xl p-4 border space-y-3 ${subBg}`}>
               <div className="flex items-center justify-between border-b pb-2 border-slate-700/20">
-                <span className="font-bold text-xs text-sky-500 uppercase">En Consultation</span>
+                <span className="font-bold text-xs text-teal-600 uppercase">En Consultation</span>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${theme.badgeInfo}`}>
                   {(searchQuery.trim() ? filteredAppointments : appointments).filter((a) => a.status === 'in_progress').length}
                 </span>
@@ -1289,7 +1289,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                 {(searchQuery.trim() ? filteredAppointments : appointments)
                   .filter((a) => a.status === 'in_progress')
                   .map((a) => (
-                    <div key={a.id} className={`p-3 rounded-xl border border-sky-500/40 space-y-2 ${cardBg}`}>
+                    <div key={a.id} className={`p-3 rounded-xl border border-teal-600/40 space-y-2 ${cardBg}`}>
                       <div className="flex justify-between items-start gap-2">
                         <span className={`font-bold text-xs ${textPrimary}`}>{a.patientName}</span>
                         <span className={`font-mono text-xs ${theme.accentSky}`}>En cours</span>
@@ -1297,7 +1297,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => handleAdvanceStatus(a.id, a.status)}
-                        className="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition shadow-xs flex items-center justify-center gap-1.5"
+                        className="w-full py-2 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-[11px] font-bold transition shadow-xs flex items-center justify-center gap-1.5"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Finaliser la consultation</span>
@@ -1310,7 +1310,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
             {/* Completed */}
             <div className={`rounded-xl p-4 border space-y-3 ${subBg}`}>
               <div className="flex items-center justify-between border-b pb-2 border-slate-700/20">
-                <span className="font-bold text-xs text-emerald-500 uppercase">Terminés</span>
+                <span className="font-bold text-xs text-teal-600 uppercase">Terminés</span>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${theme.badgeSuccess}`}>
                   {(searchQuery.trim() ? filteredAppointments : appointments).filter((a) => a.status === 'completed').length}
                 </span>
@@ -1340,7 +1340,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className={`text-lg font-bold flex items-center gap-2 ${textPrimary}`}>
-                <MessageSquare className="w-5 h-5 text-emerald-500" />
+                <MessageSquare className="w-5 h-5 text-teal-600" />
                 <span>Simulateur de Notifications WhatsApp & SMS (Sénégal)</span>
               </h2>
               <p className={`text-xs mt-1 ${textSecondary}`}>
@@ -1353,7 +1353,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                 type="button"
                 onClick={() => setWhatsappLang('fr')}
                 className={`px-3 py-1.5 rounded-lg font-semibold transition ${
-                  whatsappLang === 'fr' ? 'bg-emerald-600 text-white shadow-xs' : textSecondary
+                  whatsappLang === 'fr' ? 'bg-teal-700 text-white shadow-xs' : textSecondary
                 }`}
               >
                 Français
@@ -1362,7 +1362,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                 type="button"
                 onClick={() => setWhatsappLang('wo')}
                 className={`px-3 py-1.5 rounded-lg font-semibold transition ${
-                  whatsappLang === 'wo' ? 'bg-emerald-600 text-white shadow-xs' : textSecondary
+                  whatsappLang === 'wo' ? 'bg-teal-700 text-white shadow-xs' : textSecondary
                 }`}
               >
                 Wolof
@@ -1398,7 +1398,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                       message: `Modèle ${whatsappLang === 'fr' ? 'Français' : 'Wolof'} validé (aucun envoi réel en démo).`,
                     })
                   }
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition flex items-center gap-1 shadow-xs"
+                  className="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-[11px] font-bold transition flex items-center gap-1 shadow-xs"
                 >
                   <Send className="w-3 h-3" />
                   <span>Tester l'envoi</span>
@@ -1431,7 +1431,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                       message: 'Aperçu reçu SMS validé (aucun envoi réel en démo).',
                     })
                   }
-                  className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold transition flex items-center gap-1 shadow-xs"
+                  className="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-[11px] font-bold transition flex items-center gap-1 shadow-xs"
                 >
                   <Send className="w-3 h-3" />
                   <span>Tester l'envoi SMS</span>
@@ -1447,7 +1447,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
         <div className={`rounded-2xl p-6 sm:p-7 border shadow-xl space-y-5 transition ${cardBg}`}>
           <div>
             <h2 className={`text-lg font-bold flex items-center gap-2 ${textPrimary}`}>
-              <CalendarCheck className="w-5 h-5 text-purple-500" />
+              <CalendarCheck className="w-5 h-5 text-teal-600" />
               <span>Calendrier des Jours Fériés et Fermetures au Sénégal</span>
             </h2>
             <p className={`text-xs mt-1 ${textSecondary}`}>
@@ -1482,7 +1482,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                   {h.nameWolof && <p className={`text-[11px] italic ${textSecondary}`}>Wolof : {h.nameWolof}</p>}
                 </div>
 
-                <div className={`text-[11px] font-semibold flex items-center gap-1.5 ${h.isOpen ? 'text-emerald-500' : 'text-rose-500'}`}>
+                <div className={`text-[11px] font-semibold flex items-center gap-1.5 ${h.isOpen ? 'text-teal-600' : 'text-rose-500'}`}>
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                   <span>{h.isOpen ? 'Ouverture exceptionnelle' : 'Cabinet fermé aux réservations'}</span>
                 </div>

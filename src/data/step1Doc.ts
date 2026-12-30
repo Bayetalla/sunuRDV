@@ -27,10 +27,10 @@ export interface StepGuide {
 
 export const step1Data: StepGuide = {
   stepNumber: 1,
-  title: "Architecture du Projet SaaS & Multi-tenant (Laravel 11 / XAMPP)",
+  title: "Architecture du Projet SaaS & Multi-tenant (Laravel 12 / XAMPP)",
   subtitle: "Fondation solide, modulaire et adaptée aux réalités du Sénégal",
   whyThisChoice: [
-    "Pourquoi Laravel 11 ? C'est la dernière version stable de référence. Elle est ultra-légère (plus de Kernel.php lourd, configuration simplifiée dans bootstrap/app.php), robuste et idéale pour une maintenance aisée.",
+    "Pourquoi Laravel 12 ? C'est la version stable de référence du projet. Elle est ultra-légère (plus de Kernel.php lourd, configuration simplifiée dans bootstrap/app.php), robuste et idéale pour une maintenance aisée.",
     "Pourquoi le Multi-tenant par chemin d'URL (/e/{slug}) au départ ? Au Sénégal, les petites cliniques et salons n'ont pas tous leur propre nom de domaine configuré avec des DNS complexes (*.votredomaine.sn). Le routage par chemin évite les certificats SSL wildcard compliqués en dev et fonctionne immédiatement en local avec XAMPP.",
     "Architecture prête pour les sous-domaines : Le TenantMiddleware isole le contexte de la clinique dès l'entrée de la requête HTTP. Si demain on active les sous-domaines (ex: keurmadior.sunurdv.sn), seule une ligne dans la configuration change !",
     "Stack Blade + Livewire + Alpine.js + Tailwind : Pas d'API React/Vue découplée à maintenir avec des tokens JWT complexes. Tout reste dans l'écosystème Laravel, idéal pour un développeur junior.",
@@ -59,7 +59,7 @@ export const step1Data: StepGuide = {
 │           ├── NotificationChannelInterface.php # Interface WhatsApp / SMS
 │           └── WhatsAppChannel.php
 ├── bootstrap/
-│   └── app.php                                # Configuration Laravel 11 & Middleware
+│   └── app.php                                # Configuration Laravel 12 & Middleware
 ├── config/
 │   ├── app.php                                # Timezone: 'Africa/Dakar'
 │   └── sunurdv.php                            # Paramètres SaaS (devises, indicatif +221)
@@ -169,9 +169,9 @@ return [
       language: "php",
       code: `<?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\\Database\\Migrations\\Migration;
+use Illuminate\\Database\\Schema\\Blueprint;
+use Illuminate\\Support\\Facades\\Schema;
 
 return new class extends Migration
 {
@@ -181,17 +181,23 @@ return new class extends Migration
             $table->id();
             $table->string('name');                         // Ex: Clinique Keur Madior
             $table->string('slug')->unique();               // Ex: clinique-keur-madior
+            $table->string('subdomain')->unique();          // Ex: keurmadior.sunurdv.sn
+            $table->string('short_code', 11)->nullable();   // Sender ID SMS (ex: KEURMADIOR)
             $table->string('type')->default('medical');     // medical, dental, salon, auto
             $table->string('phone')->nullable();            // +221 33 820 12 34
+            $table->string('phone_support')->nullable();
             $table->string('email')->nullable();
             $table->string('address')->nullable();          // Almadies, Dakar
             $table->string('city')->default('Dakar');
             $table->string('timezone')->default('Africa/Dakar');
             $table->string('currency')->default('FCFA');
             $table->boolean('require_deposit')->default(false); // Acompte obligatoire ou non
-            $table->integer('default_deposit_amount')->default(0); // Montant acompte en FCFA
+            $table->unsignedInteger('default_deposit_amount')->default(0); // Montant acompte en FCFA
+            $table->string('wave_merchant_id')->nullable();
+            $table->string('orange_money_merchant_id')->nullable();
             $table->json('settings')->nullable();           // Horaires, couleurs, canaux actifs
             $table->boolean('is_active')->default(true);
+            $table->string('subscription_plan')->default('pro'); // starter, pro, hospital
             $table->timestamps();
         });
     }
@@ -223,8 +229,11 @@ class Tenant extends Model
     protected $fillable = [
         'name',
         'slug',
+        'subdomain',
+        'short_code',
         'type',
         'phone',
+        'phone_support',
         'email',
         'address',
         'city',
@@ -232,8 +241,11 @@ class Tenant extends Model
         'currency',
         'require_deposit',
         'default_deposit_amount',
+        'wave_merchant_id',
+        'orange_money_merchant_id',
         'settings',
         'is_active',
+        'subscription_plan',
     ];
 
     protected $casts = [
@@ -335,12 +347,12 @@ class Tenant extends Model
       language: "php",
       code: `<?php
 
-namespace App\Http\Middleware;
+namespace App\\Http\\Middleware;
 
-use App\Models\Tenant;
+use App\\Models\\Tenant;
 use Closure;
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\\Http\\Request;
+use Symfony\\Component\\HttpFoundation\\Response;
 
 class IdentifyTenant
 {
@@ -377,14 +389,14 @@ class IdentifyTenant
     },
     {
       path: "bootstrap/app.php",
-      description: "Point d'entrée Laravel 11 pour enregistrer notre middleware IdentifyTenant.",
+      description: "Point d'entrée Laravel 12 pour enregistrer notre middleware IdentifyTenant.",
       language: "php",
       code: `<?php
 
-use App\Http\Middleware\IdentifyTenant;
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
+use App\\Http\\Middleware\\IdentifyTenant;
+use Illuminate\\Foundation\\Application;
+use Illuminate\\Foundation\\Configuration\\Exceptions;
+use Illuminate\\Foundation\\Configuration\\Middleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -393,9 +405,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Enregistrement de l'alias de middleware
+        // Enregistrement de l'alias de middleware (aligné avec les autres fichiers SunuRDV)
         $middleware->alias([
-            'tenant' => IdentifyTenant::class,
+            'identify.tenant' => IdentifyTenant::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
@@ -409,8 +421,18 @@ return Application::configure(basePath: dirname(__DIR__))
       language: "php",
       code: `<?php
 
-use App\Models\Tenant;
-use Illuminate\Support\Facades\Route;
+use App\\Models\\Tenant;
+use Illuminate\\Support\\Facades\\Route;
+// Importer vos contrôleurs métier avant d'activer les routes ci-dessous :
+// use App\\Http\\Controllers\\SuperAdmin\\SuperAdminController;
+// use App\\Http\\Controllers\\SuperAdmin\\TenantManagementController;
+// use App\\Http\\Controllers\\SuperAdmin\\SubscriptionController;
+// use App\\Http\\Controllers\\BookingController;
+// use App\\Http\\Controllers\\ReceptionController;
+// use App\\Http\\Controllers\\DoctorController;
+// use App\\Http\\Controllers\\ClinicAdminController;
+// use App\\Http\\Controllers\\PractitionerController;
+// use App\\Http\\Controllers\\ServiceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -446,7 +468,7 @@ Route::prefix('superadmin')
 | Découpage distinct selon les rôles du personnel et les patients :
 */
 Route::prefix('e/{tenant:slug}')
-    ->middleware(['tenant'])
+    ->middleware(['identify.tenant'])
     ->name('tenant.')
     ->group(function () {
         
@@ -492,9 +514,9 @@ Route::prefix('e/{tenant:slug}')
   ],
   xamppCommands: [
     {
-      title: "1. Création du projet Laravel 11 sous Windows",
-      command: "cd C:\\xampp\\htdocs\ncomposer create-project laravel/laravel sunurdv \"11.*\"\ncd sunurdv",
-      explanation: "Télécharge un projet Laravel 11 propre dans votre dossier htdocs de XAMPP."
+      title: "1. Création du projet Laravel 12 sous Windows",
+      command: "cd C:\\xampp\\htdocs\ncomposer create-project laravel/laravel sunurdv \"^12.0\"\ncd sunurdv",
+      explanation: "Télécharge un projet Laravel 12 propre dans votre dossier htdocs de XAMPP."
     },
     {
       title: "2. Création de la base de données MySQL dans XAMPP",
@@ -550,7 +572,7 @@ Route::prefix('e/{tenant:slug}')
 };
 
 export const allStepsOverview = [
-  { step: 1, title: "Architecture du projet", status: "active", desc: "Laravel 11, routing /e/{slug}, XAMPP, structure modulaire" },
+  { step: 1, title: "Architecture du projet", status: "active", desc: "Laravel 12, routing /e/{slug}, XAMPP, structure modulaire" },
   { step: 2, title: "Authentification", status: "pending", desc: "Connexion OTP +221, session sécurisée, rôles" },
   { step: 3, title: "Multi-tenant", status: "pending", desc: "Isolation stricte des données et scoped queries par tenant" },
   { step: 4, title: "Entreprises & Cliniques", status: "pending", desc: "Gestion des fiches, branding, coordonnées Dakar" },

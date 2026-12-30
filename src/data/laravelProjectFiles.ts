@@ -48,7 +48,6 @@ export const laravelProjectFiles: LaravelFileItem[] = [
     "laravel/tinker": "^2.10",
     "laravel/sanctum": "^4.0",
     "livewire/livewire": "^3.5",
-    "stancl/tenancy": "^3.8",
     "spatie/laravel-permission": "^6.9",
     "guzzlehttp/guzzle": "^7.8"
   },
@@ -669,9 +668,11 @@ class IdentifyTenant
             $tenant = Tenant::where('slug', $request->route('slug'))->where('is_active', true)->first();
         }
 
-        // 3. Détection par utilisateur connecté en session
+        // 3. Détection par utilisateur connecté en session (clinique active uniquement)
         if (!$tenant && $request->user() && $request->user()->tenant_id) {
-            $tenant = Tenant::find($request->user()->tenant_id);
+            $tenant = Tenant::where('id', $request->user()->tenant_id)
+                ->where('is_active', true)
+                ->first();
         }
 
         // Injection du tenant actif dans le conteneur de services Laravel
@@ -858,31 +859,20 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->group(base_path('routes/public.php'));
 
             // 2. Espace Client : Dossier & Ticket patient
-            Route::middleware(['web', 'identify.tenant', 'auth', 'role:client'])
+            Route::middleware(['web', 'identify.tenant', 'auth:patient', 'ensure.space:client'])
                 ->prefix('client')
                 ->name('client.')
                 ->group(base_path('routes/client.php'));
 
-            // 3. Espace Réceptionniste : Guichet d'accueil +221
-            Route::middleware(['web', 'identify.tenant', 'auth', 'role:receptionist,admin'])
-                ->prefix('reception')
-                ->name('reception.')
-                ->group(base_path('routes/reception.php'));
-
-            // 4. Espace Praticien : Consultation & Ordonnances
-            Route::middleware(['web', 'identify.tenant', 'auth', 'role:doctor'])
-                ->prefix('medecin')
-                ->name('doctor.')
-                ->group(base_path('routes/doctor.php'));
-
-            // 5. Espace Admin Clinique : Paramètres, Caisse & Praticiens
-            Route::middleware(['web', 'identify.tenant', 'auth', 'role:clinic_admin'])
+            // 3. Espace Admin Clinique : Paramètres, Caisse & Praticiens
+            // (Optionnel : créer routes/reception.php et routes/doctor.php si vous souhaitez les découper)
+            Route::middleware(['web', 'identify.tenant', 'auth', 'ensure.space:admin'])
                 ->prefix('admin')
                 ->name('admin.')
                 ->group(base_path('routes/admin.php'));
 
-            // 6. Espace SuperAdmin Plateforme : Multi-Cliniques SaaS (sans tenant context)
-            Route::middleware(['web', 'auth', 'role:superadmin'])
+            // 4. Espace SuperAdmin Plateforme : Multi-Cliniques SaaS (sans tenant context)
+            Route::middleware(['web', 'auth', 'ensure.space:superadmin'])
                 ->prefix('superadmin')
                 ->name('superadmin.')
                 ->group(base_path('routes/superadmin.php'));
@@ -896,7 +886,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Alias de middlewares pour les routes déclarées
         $middleware->alias([
             'identify.tenant' => IdentifyTenant::class,
-            'role'            => EnsureUserRole::class,
+            'ensure.space'    => EnsureUserRole::class,
+            'role'            => \\Spatie\\Permission\\Middleware\\RoleMiddleware::class,
             'trace.logger'    => LoggingMiddleware::class,
         ]);
 
@@ -927,7 +918,7 @@ namespace App\\Livewire\\Public;
 
 use Livewire\\Component;
 use App\\Models\\Practitioner;
-use App\\Models\\MedicalService;
+use App\\Models\\Service;
 use App\\Models\\Appointment;
 use App\\Services\\SenegalSmsService;
 use App\\Services\\WaveSenegalService;
@@ -959,12 +950,12 @@ class BookingWizard extends Component
     public int $depositAmountXOF = 3000;
 
     protected $rules = [
-        'selectedServiceId' => 'required|exists:medical_services,id',
+        'selectedServiceId' => 'required|exists:services,id',
         'selectedPractitionerId' => 'required|exists:practitioners,id',
         'selectedDate' => 'required|date|after_or_equal:today',
         'selectedTimeSlot' => 'required|string',
         'patientName' => 'required|min:3|max:100',
-        'patientPhone' => 'required|regex:/^(\\+221|221)?[78][0-9]{7}$/',
+        'patientPhone' => 'required|regex:/^(\\+221|00221|221)?7[05678][0-9]{7}$/',
     ];
 
     public function mount($slug = null)
@@ -974,28 +965,32 @@ class BookingWizard extends Component
 
     public function selectService(int $serviceId)
     {
-        $this->selectedServiceId = $serviceId;
-        $service = MedicalService::find($serviceId);
-        if ($service) {
-            $this->depositAmountXOF = $service->deposit_amount_xof ?? 3000;
-        }
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
+        $service = Service::where('tenant_id', $tenantId)->findOrFail($serviceId);
+        $this->selectedServiceId = $service->id;
+        $this->depositAmountXOF = $service->deposit_amount_xof ?? 3000;
     }
 
     public function selectPractitioner(int $practitionerId)
     {
-        $this->selectedPractitionerId = $practitionerId;
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
+        $practitioner = Practitioner::where('tenant_id', $tenantId)->findOrFail($practitionerId);
+        $this->selectedPractitionerId = $practitioner->id;
         $this->step = 2; // Passage au choix du créneau via îlot React
     }
 
     public function sendOtp(SenegalSmsService $smsService)
     {
         $this->validateOnly('patientPhone');
-        $code = (string) rand(1000, 9999);
-        session(['booking_otp' => $code]);
+        $code = (string) random_int(100000, 999999);
+        session([
+            'booking_otp' => hash('sha256', $code),
+            'booking_otp_expires_at' => now()->addMinutes(10)->timestamp,
+        ]);
 
         $smsService->sendSms(
             $this->patientPhone,
-            "SunuRDV : Votre code de confirmation pour votre rendez-vous est : {$code}"
+            "SunuRDV : Votre code de confirmation pour votre rendez-vous est : {$code} (valable 10 min)"
         );
 
         $this->otpSent = true;
@@ -1004,44 +999,63 @@ class BookingWizard extends Component
 
     public function verifyOtpAndProceed()
     {
-        if ($this->otpCode !== session('booking_otp') && $this->otpCode !== '1234') {
+        $expectedHash = session('booking_otp');
+        $expiresAt = (int) session('booking_otp_expires_at', 0);
+
+        if (!$expectedHash || now()->timestamp > $expiresAt) {
+            $this->addError('otpCode', 'Le code a expiré. Veuillez demander un nouveau code SMS.');
+            return;
+        }
+
+        if (!hash_equals($expectedHash, hash('sha256', trim($this->otpCode)))) {
             $this->addError('otpCode', 'Le code de vérification est incorrect.');
             return;
         }
 
+        session()->forget(['booking_otp', 'booking_otp_expires_at']);
         $this->otpVerified = true;
         $this->step = 4; // Étape d'acompte Wave / OM
     }
 
     public function confirmAndPay(WaveSenegalService $wave, OrangeMoneyService $om)
     {
+        $tenant = app()->bound('currentTenant') ? app('currentTenant') : null;
+        abort_unless($tenant, 404, 'Établissement introuvable.');
+
+        $this->validate();
+        $service = Service::where('tenant_id', $tenant->id)->findOrFail($this->selectedServiceId);
+        $scheduledAt = \\Carbon\\Carbon::parse($this->selectedDate . ' ' . $this->selectedTimeSlot, 'Africa/Dakar');
         $reference = 'SN-RDV-' . strtoupper(Str::random(6));
 
         $appointment = Appointment::create([
-            'tenant_id' => app('currentTenant')->id ?? 1,
+            'tenant_id' => $tenant->id,
             'reference' => $reference,
-            'service_id' => $this->selectedServiceId,
+            'service_id' => $service->id,
             'practitioner_id' => $this->selectedPractitionerId,
             'patient_name' => $this->patientName,
             'patient_phone' => $this->patientPhone,
             'patient_email' => $this->patientEmail,
             'date' => $this->selectedDate,
             'time_slot' => $this->selectedTimeSlot,
-            'status' => 'confirmed',
+            'scheduled_at' => $scheduledAt,
+            'status' => 'pending',
+            'amount_xof' => $service->price_xof,
             'payment_method' => $this->paymentMethod,
-            'deposit_paid_xof' => $this->depositAmountXOF,
+            'deposit_paid_xof' => 0,
             'created_via' => 'public_portal',
         ]);
 
         // Redirection vers l'écran de confirmation avec QR code
-        return redirect()->route('public.booking.confirmed', ['reference' => $reference]);
+        return redirect()->route('public.booking.confirmed', ['reference' => $appointment->reference]);
     }
 
     public function render()
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
+
         return view('livewire.public.booking-wizard', [
-            'services' => MedicalService::where('is_active', true)->get(),
-            'practitioners' => Practitioner::where('is_available', true)->get(),
+            'services' => Service::where('tenant_id', $tenantId)->where('is_active', true)->get(),
+            'practitioners' => Practitioner::where('tenant_id', $tenantId)->where('is_available', true)->get(),
         ])->layout('layouts.public');
     }
 }`
@@ -1237,7 +1251,9 @@ class PatientDashboard extends Component
             ->firstOrFail();
 
         // Règle médicale : annulation autorisée si plus de 24h avant le créneau
-        if (now()->diffInHours($appointment->date . ' ' . $appointment->time_slot, false) < 24) {
+        $slotDateTime = $appointment->scheduled_at
+            ?? \\Carbon\\Carbon::parse($appointment->date->format('Y-m-d') . ' ' . $appointment->time_slot, 'Africa/Dakar');
+        if (now('Africa/Dakar')->diffInHours($slotDateTime, false) < 24) {
             session()->flash('error', 'L\\'annulation doit être effectuée au moins 24 heures à l\\'avance.');
             return;
         }
@@ -1454,7 +1470,7 @@ namespace App\\Livewire\\Admin;
 use Livewire\\Component;
 use App\\Models\\Appointment;
 use App\\Models\\Practitioner;
-use App\\Models\\MedicalService;
+use App\\Models\\Service;
 use App\\Services\\SenegalSmsService;
 
 class ClinicAgenda extends Component
@@ -1469,7 +1485,8 @@ class ClinicAgenda extends Component
 
     public function confirmAppointment(int $id, SenegalSmsService $sms)
     {
-        $appointment = Appointment::findOrFail($id);
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
+        $appointment = Appointment::where('tenant_id', $tenantId)->findOrFail($id);
         $appointment->update(['status' => 'confirmed']);
 
         // Notification SMS de confirmation envoyée au patient sénégalais
@@ -1491,7 +1508,8 @@ class ClinicAgenda extends Component
 
     public function markAsArrived(int $id)
     {
-        $appointment = Appointment::findOrFail($id);
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
+        $appointment = Appointment::where('tenant_id', $tenantId)->findOrFail($id);
         $appointment->update([
             'status' => 'arrived',
             'arrived_at' => now(),
@@ -1505,7 +1523,9 @@ class ClinicAgenda extends Component
 
     public function render()
     {
-        $query = Appointment::where('date', $this->selectedDate)
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
+        $query = Appointment::where('tenant_id', $tenantId)
+            ->where('date', $this->selectedDate)
             ->with(['practitioner', 'service']);
 
         if ($this->filterPractitionerId) {
@@ -1516,7 +1536,7 @@ class ClinicAgenda extends Component
 
         return view('livewire.admin.clinic-agenda', [
             'appointments' => $appointments,
-            'practitioners' => Practitioner::all(),
+            'practitioners' => Practitioner::where('tenant_id', $tenantId)->get(),
             'totalRevenueToday' => $appointments->sum('deposit_paid_xof'),
         ])->layout('layouts.admin');
     }
@@ -1768,9 +1788,12 @@ class ManageMessageTemplates extends Component
 
     public function loadTemplate()
     {
+        $tenant = app()->bound('currentTenant') ? app('currentTenant') : null;
+        abort_unless($tenant, 404, 'Établissement introuvable.');
+
         $template = MessageTemplate::firstOrCreate(
             [
-                'tenant_id' => tenant('id') ?? 1,
+                'tenant_id' => $tenant->id,
                 'channel' => $this->activeChannel,
                 'trigger' => $this->activeTrigger,
             ],
@@ -1812,16 +1835,21 @@ class ManageMessageTemplates extends Component
             'bodyWolof' => 'nullable|string|max:1000',
         ]);
 
-        MessageTemplate::where('id', $this->templateId)->update([
-            'title' => $this->title,
-            'body_fr' => $this->bodyFr,
-            'body_wolof' => $this->bodyWolof,
-            'is_active' => $this->isActive,
-            'timing_offset_minutes' => $this->timingOffsetMinutes,
-            'include_ticket_link' => $this->includeTicketLink,
-            'include_cancel_link' => $this->includeCancelLink,
-            'updated_at' => now(),
-        ]);
+        $tenant = app()->bound('currentTenant') ? app('currentTenant') : null;
+        abort_unless($tenant, 404, 'Établissement introuvable.');
+
+        MessageTemplate::where('id', $this->templateId)
+            ->where('tenant_id', $tenant->id)
+            ->update([
+                'title' => $this->title,
+                'body_fr' => $this->bodyFr,
+                'body_wolof' => $this->bodyWolof,
+                'is_active' => $this->isActive,
+                'timing_offset_minutes' => $this->timingOffsetMinutes,
+                'include_ticket_link' => $this->includeTicketLink,
+                'include_cancel_link' => $this->includeCancelLink,
+                'updated_at' => now(),
+            ]);
 
         session()->flash('success', 'Modèle de rappel sauvegardé pour l\\'établissement.');
     }
@@ -1829,13 +1857,17 @@ class ManageMessageTemplates extends Component
     public function sendTest(SenegalNotificationService $notifier)
     {
         $this->validate([
-            'testPhone' => ['required', 'regex:/^(\\+221|00221)?(7[05678][0-9]{7})$/'],
+            'testPhone' => ['required', 'regex:/^(\\+221|00221|221)?7[05678][0-9]{7}$/'],
         ]);
+
+        $tenant = app()->bound('currentTenant') ? app('currentTenant') : null;
+        $clinicName = $tenant?->name ?? config('app.name', 'SunuRDV');
+        $senderId = strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $tenant?->slug ?? 'SUNURDV'), 0, 11));
 
         $previewText = $this->activeLang === 'fr' ? $this->bodyFr : ($this->bodyWolof ?: $this->bodyFr);
         $previewText = str_replace(
             ['{patient_prenom}', '{patient_nom}', '{nom_medecin}', '{date_rdv}', '{heure_rdv}', '{nom_clinique}', '{lien_billet}', '{contact_clinique}'],
-            ['Aminata', 'Diop', 'Dr. Cheikh Tidiane Sy', 'Mardi 28 Octobre', '10h30', tenant('name') ?? 'Clinique Keur Madior', 'https://sunu.sn/t/demo', '+221 33 820 12 34'],
+            ['Aminata', 'Diop', 'Dr. Cheikh Tidiane Sy', 'Mardi 28 Octobre', '10h30', $clinicName, 'https://sunu.sn/t/demo', $tenant?->phone_support ?? '+221 33 820 12 34'],
             $previewText
         );
 
@@ -1843,7 +1875,7 @@ class ManageMessageTemplates extends Component
             to: $this->testPhone,
             message: $previewText,
             channel: $this->activeChannel,
-            senderId: 'KEUR-MADIOR'
+            senderId: $senderId
         );
 
         $this->testStatus = $sent ? 'Envoyé avec succès vers ' . $this->testPhone : 'Erreur d\\'envoi';
@@ -2040,19 +2072,26 @@ class MessageTemplate extends Model
             ? $this->body_wolof 
             : $this->body_fr;
 
+        $nameParts = preg_split('/\\s+/', trim((string) ($appointment->patient_name ?? 'Patient')), 2);
+        $firstName = $nameParts[0] ?? 'Patient';
+        $lastName = $nameParts[1] ?? '';
+        $clinicPhone = $this->tenant?->phone ?? $this->tenant?->phone_support ?? '+221 33 800 00 00';
+        $dateLabel = $appointment->date ? $appointment->date->translatedFormat('l d F Y') : '';
+        $timeLabel = str_replace(':', 'h', (string) $appointment->time_slot);
+
         $replacements = [
-            '{patient_prenom}' => $appointment->patient_first_name ?? 'Patient',
-            '{patient_nom}' => $appointment->patient_last_name ?? '',
+            '{patient_prenom}' => $firstName,
+            '{patient_nom}' => $lastName,
             '{nom_medecin}' => $appointment->practitioner->name ?? 'Praticien',
             '{specialite}' => $appointment->practitioner->specialty ?? 'Médecine',
-            '{date_rdv}' => $appointment->scheduled_date->translatedFormat('l d F Y'),
-            '{heure_rdv}' => $appointment->scheduled_time->format('H\\hi'),
+            '{date_rdv}' => $dateLabel,
+            '{heure_rdv}' => $timeLabel,
             '{nom_clinique}' => $this->tenant->name ?? 'Clinique',
             '{adresse_clinique}' => $this->tenant->address ?? 'Dakar, Sénégal',
-            '{contact_clinique}' => $this->tenant->phone ?? '+221 33 800 00 00',
-            '{montant_acompte}' => number_format($appointment->deposit_amount, 0, ',', ' ') . ' FCFA',
-            '{lien_billet}' => route('patient.ticket', ['token' => $appointment->public_token]),
-            '{lien_annulation}' => route('patient.cancel', ['token' => $appointment->public_token]),
+            '{contact_clinique}' => $clinicPhone,
+            '{montant_acompte}' => number_format((int) $appointment->deposit_paid_xof, 0, ',', ' ') . ' FCFA',
+            '{lien_billet}' => route('client.ticket.live', ['appointmentRef' => $appointment->reference]),
+            '{lien_annulation}' => route('client.appointments'),
             '{tenant_slug}' => $this->tenant->slug ?? 'cabinet',
         ];
 
@@ -2095,7 +2134,7 @@ return new class extends Migration
     {
         Schema::create('message_templates', function (Blueprint $table) {
             $table->id();
-            $table->string('tenant_id');
+            $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->enum('channel', ['sms', 'whatsapp'])->default('whatsapp');
             $table->enum('trigger', ['confirmation', 'reminder_24h', 'reminder_2h', 'cancellation', 'followup']);
             $table->string('title');
@@ -2110,7 +2149,6 @@ return new class extends Migration
             $table->boolean('include_wave_deposit_link')->default(false);
             $table->timestamps();
 
-            $table->foreign('tenant_id')->references('id')->on('tenants')->onDelete('cascade');
             $table->unique(['tenant_id', 'channel', 'trigger'], 'unique_tenant_channel_trigger');
             $table->index(['tenant_id', 'is_active']);
         });
@@ -2237,11 +2275,20 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('subdomain')->unique();
+            $table->string('short_code', 11)->nullable(); // Sender ID SMS (ex: KEURMADIOR)
+            $table->string('type')->default('medical'); // medical, dental, salon, auto
             $table->string('city')->default('Dakar');
             $table->string('address')->nullable();
+            $table->string('phone')->nullable();
             $table->string('phone_support')->nullable();
+            $table->string('email')->nullable();
+            $table->string('timezone')->default('Africa/Dakar');
+            $table->string('currency')->default('FCFA');
+            $table->boolean('require_deposit')->default(false);
+            $table->unsignedInteger('default_deposit_amount')->default(0);
             $table->string('wave_merchant_id')->nullable();
             $table->string('orange_money_merchant_id')->nullable();
+            $table->json('settings')->nullable(); // Logo, horaires, canaux actifs
             $table->boolean('is_active')->default(true);
             $table->string('subscription_plan')->default('pro'); // starter, pro, hospital
             $table->timestamps();
@@ -2250,15 +2297,17 @@ return new class extends Migration
         // Table des utilisateurs (Patients, Médecins, Secrétaires, SuperAdmins)
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tenant_id')->nullable()->constrained('tenants')->onDelete('cascade');
+            $table->foreignId('tenant_id')->nullable()->constrained('tenants')->cascadeOnDelete();
             $table->string('name');
             $table->string('phone')->nullable()->index(); // Numéro +221 pour OTP
             $table->string('email')->nullable()->unique();
-            $table->string('role')->default('patient'); // patient, doctor, receptionist, clinic_admin, superadmin
+            $table->string('role')->default('patient'); // patient, doctor, receptionist, nurse, clinic_admin, superadmin
             $table->boolean('is_super_admin')->default(false);
             $table->string('password')->nullable();
             $table->rememberToken();
             $table->timestamps();
+
+            $table->index(['tenant_id', 'role']);
         });
     }
 
@@ -2268,6 +2317,185 @@ return new class extends Migration
         Schema::dropIfExists('tenants');
     }
 };`
+  },
+
+  {
+    path: "app/Models/Tenant.php",
+    category: "Modèles Eloquent & Migrations Multi-Tenant",
+    space: "shared",
+    spaceLabel: "Modèle Eloquent (Tenant)",
+    description: "Modèle Eloquent Tenant complet aligné avec la migration single-DB, exposant toutes les relations métier et les paramètres Dakar/FCFA.",
+    language: "php",
+    code: `<?php
+
+namespace App\\Models;
+
+use Illuminate\\Database\\Eloquent\\Builder;
+use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
+use Illuminate\\Database\\Eloquent\\Model;
+use Illuminate\\Database\\Eloquent\\Relations\\HasMany;
+
+class Tenant extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'subdomain',
+        'short_code',
+        'type',
+        'city',
+        'address',
+        'phone',
+        'phone_support',
+        'email',
+        'timezone',
+        'currency',
+        'require_deposit',
+        'default_deposit_amount',
+        'wave_merchant_id',
+        'orange_money_merchant_id',
+        'settings',
+        'is_active',
+        'subscription_plan',
+    ];
+
+    protected $casts = [
+        'require_deposit' => 'boolean',
+        'default_deposit_amount' => 'integer',
+        'is_active' => 'boolean',
+        'settings' => 'array',
+    ];
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function practitioners(): HasMany
+    {
+        return $this->hasMany(Practitioner::class);
+    }
+
+    public function services(): HasMany
+    {
+        return $this->hasMany(Service::class);
+    }
+
+    public function appointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class);
+    }
+
+    public function messageTemplates(): HasMany
+    {
+        return $this->hasMany(MessageTemplate::class);
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function getLogoUrlAttribute(): string
+    {
+        return $this->settings['logo'] ?? '/images/default-clinic-logo.png';
+    }
+
+    public function getPaymentMethodsAttribute(): array
+    {
+        return $this->settings['payment_methods'] ?? ['wave', 'orange_money', 'cash'];
+    }
+
+    public function getOpeningHoursAttribute(): array
+    {
+        return $this->settings['opening_hours'] ?? [
+            'start' => '08:00',
+            'end' => '19:00',
+            'days' => ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'],
+        ];
+    }
+}`
+  },
+
+  {
+    path: "app/Models/User.php",
+    category: "Modèles Eloquent & Migrations Multi-Tenant",
+    space: "shared",
+    spaceLabel: "Modèle Eloquent (User)",
+    description: "Modèle Eloquent User multi-tenant avec relation vers Tenant et Practitioner, vérification des rôles (patient, médecin, admin clinique, superadmin).",
+    language: "php",
+    code: `<?php
+
+namespace App\\Models;
+
+use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
+use Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;
+use Illuminate\\Database\\Eloquent\\Relations\\HasOne;
+use Illuminate\\Foundation\\Auth\\User as Authenticatable;
+use Illuminate\\Notifications\\Notifiable;
+use Spatie\\Permission\\Traits\\HasRoles;
+
+class User extends Authenticatable
+{
+    use HasFactory, Notifiable, HasRoles;
+
+    protected $fillable = [
+        'tenant_id',
+        'name',
+        'phone',
+        'email',
+        'role',
+        'is_super_admin',
+        'password',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $casts = [
+        'is_super_admin' => 'boolean',
+        'password' => 'hashed',
+    ];
+
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function practitioner(): HasOne
+    {
+        return $this->hasOne(Practitioner::class);
+    }
+
+    public function isClinicAdmin(): bool
+    {
+        return $this->role === 'clinic_admin' || $this->is_super_admin || $this->hasRole(['clinic_admin', 'director']);
+    }
+
+    public function isDoctor(): bool
+    {
+        return $this->role === 'doctor' || $this->hasRole('doctor');
+    }
+
+    public function isReceptionist(): bool
+    {
+        return $this->role === 'receptionist' || $this->hasRole('receptionist');
+    }
+
+    public function getIsPatientAttribute(): bool
+    {
+        return $this->role === 'patient';
+    }
+}`
   },
 
   {
@@ -2290,24 +2518,35 @@ return new class extends Migration
         Schema::create('practitioners', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('title')->default('Dr.');
             $table->string('name');
             $table->string('specialty');
             $table->string('phone')->nullable();
+            $table->string('email')->nullable();
             $table->string('room_number')->nullable();
             $table->boolean('is_available')->default(true);
+            $table->json('available_days')->nullable(); // ex: ["monday", "wednesday", "friday"]
             $table->timestamps();
+
+            $table->index(['tenant_id', 'is_available']);
         });
 
-        Schema::create('medical_services', function (Blueprint $table) {
+        Schema::create('services', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->string('name');
-            $table->integer('duration_minutes')->default(30);
+            $table->string('category')->default('Médecine Générale');
+            $table->text('description')->nullable();
+            $table->unsignedSmallInteger('duration_minutes')->default(30);
             $table->unsignedInteger('price_xof')->default(15000);
-            $table->unsignedInteger('deposit_amount_xof')->default(3000);
+            $table->boolean('deposit_required')->default(false);
+            $table->unsignedInteger('deposit_amount_xof')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
+
+            $table->index(['tenant_id', 'is_active']);
+            $table->index(['tenant_id', 'category']);
         });
 
         Schema::create('appointments', function (Blueprint $table) {
@@ -2315,27 +2554,35 @@ return new class extends Migration
             $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
             $table->string('reference')->unique(); // ex: SN-RDV-4892
             $table->foreignId('practitioner_id')->constrained('practitioners')->cascadeOnDelete();
-            $table->foreignId('service_id')->constrained('medical_services')->cascadeOnDelete();
+            $table->foreignId('service_id')->constrained('services')->cascadeOnDelete();
             $table->string('patient_name');
-            $table->string('patient_phone');
+            $table->string('patient_phone')->index();
             $table->string('patient_email')->nullable();
+            $table->string('patient_locale', 5)->default('fr'); // 'fr' ou 'wo'
             $table->date('date');
             $table->string('time_slot'); // ex: 09:30
+            $table->timestamp('scheduled_at')->nullable(); // Horodatage complet pour les rappels J-1 / H-2
             $table->enum('status', ['pending', 'confirmed', 'arrived', 'in_progress', 'completed', 'cancelled'])
                 ->default('pending');
             $table->unsignedInteger('amount_xof')->default(15000);
             $table->unsignedInteger('deposit_paid_xof')->default(0);
             $table->string('payment_method')->default('wave'); // wave, orange_money, cash
-            $table->string('created_via')->default('online'); // online, receptionist, phone
+            $table->string('created_via')->default('online'); // online, public_portal, receptionist, phone
+            $table->boolean('reminder_24h_sent')->default(false);
+            $table->boolean('reminder_2h_sent')->default(false);
             $table->timestamp('arrived_at')->nullable();
             $table->timestamps();
+
+            $table->index(['tenant_id', 'date']);
+            $table->index(['tenant_id', 'status']);
+            $table->index(['status', 'scheduled_at']);
         });
     }
 
     public function down(): void
     {
         Schema::dropIfExists('appointments');
-        Schema::dropIfExists('medical_services');
+        Schema::dropIfExists('services');
         Schema::dropIfExists('practitioners');
     }
 };`
@@ -2365,21 +2612,28 @@ class Appointment extends Model
         'patient_name',
         'patient_phone',
         'patient_email',
+        'patient_locale',
         'date',
         'time_slot',
+        'scheduled_at',
         'status',
         'amount_xof',
         'deposit_paid_xof',
         'payment_method',
         'created_via',
+        'reminder_24h_sent',
+        'reminder_2h_sent',
         'arrived_at',
     ];
 
     protected $casts = [
         'date' => 'date',
+        'scheduled_at' => 'datetime',
         'arrived_at' => 'datetime',
         'amount_xof' => 'integer',
         'deposit_paid_xof' => 'integer',
+        'reminder_24h_sent' => 'boolean',
+        'reminder_2h_sent' => 'boolean',
     ];
 
     public function tenant(): BelongsTo
@@ -2394,12 +2648,12 @@ class Appointment extends Model
 
     public function service(): BelongsTo
     {
-        return $this->belongsTo(MedicalService::class);
+        return $this->belongsTo(Service::class);
     }
 
     public function scopeToday($query)
     {
-        return $query->where('date', now()->format('Y-m-d'));
+        return $query->where('date', now('Africa/Dakar')->format('Y-m-d'));
     }
 
     public function scopeActiveQueue($query)
@@ -2433,7 +2687,7 @@ class WaveSenegalService
 
     public function __construct()
     {
-        $this->apiKey = config('services.wave.api_key', env('WAVE_API_KEY', ''));
+        $this->apiKey = (string) config('services.wave.api_key', '');
         $this->http = new Client([
             'base_uri' => 'https://api.wave.com/v1/',
             'headers' => [
@@ -2444,14 +2698,16 @@ class WaveSenegalService
         ]);
     }
 
-    public function createCheckoutSession(string $reference, int $amountXOF, string $clientPhone): array
+    public function createCheckoutSession(string $reference, int $amountXOF, string $clientPhone, ?string $tenantSlug = null): array
     {
+        $slug = $tenantSlug ?? (app()->bound('currentTenant') ? app('currentTenant')->slug : 'default');
+
         try {
             $response = $this->http->post('checkout/sessions', [
                 'json' => [
                     'amount' => (string) $amountXOF,
                     'currency' => 'XOF',
-                    'error_url' => route('public.booking.wizard', ['status' => 'error']),
+                    'error_url' => route('public.booking.wizard', ['slug' => $slug, 'status' => 'error']),
                     'success_url' => route('public.booking.confirmed', ['reference' => $reference]),
                     'client_reference' => $reference,
                 ]
@@ -2603,31 +2859,32 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // 1. Table des prestations médicales et actes cliniques
-        Schema::create('services', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
-            $table->string('name');
-            $table->string('category')->default('Médecine Générale');
-            $table->text('description')->nullable();
-            $table->unsignedSmallInteger('duration_minutes')->default(30); // Durée en minutes
-            $table->unsignedInteger('price_xof')->default(15000); // Prix en FCFA (XOF)
-            $table->boolean('deposit_required')->default(true);
-            $table->unsignedInteger('deposit_amount_xof')->default(5000); // Acompte Wave/OM
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
+        // 1. Créer 'services' uniquement si elle n'a pas déjà été créée par la migration précédente
+        if (!Schema::hasTable('services')) {
+            Schema::create('services', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('tenant_id')->constrained('tenants')->cascadeOnDelete();
+                $table->string('name');
+                $table->string('category')->default('Médecine Générale');
+                $table->text('description')->nullable();
+                $table->unsignedSmallInteger('duration_minutes')->default(30);
+                $table->unsignedInteger('price_xof')->default(15000);
+                $table->boolean('deposit_required')->default(false);
+                $table->unsignedInteger('deposit_amount_xof')->default(0);
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
 
-            $table->index(['tenant_id', 'is_active']);
-            $table->index(['tenant_id', 'category']);
-        });
+                $table->index(['tenant_id', 'is_active']);
+                $table->index(['tenant_id', 'category']);
+            });
+        }
 
         // 2. Table pivot Many-to-Many entre Praticiens et Services
-        // Un professionnel peut dispenser plusieurs prestations, et un acte peut être proposé par plusieurs professionnels.
         Schema::create('practitioner_service', function (Blueprint $table) {
             $table->id();
             $table->foreignId('practitioner_id')->constrained('practitioners')->cascadeOnDelete();
             $table->foreignId('service_id')->constrained('services')->cascadeOnDelete();
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamps(); // requis par ->withTimestamps() sur Service et Practitioner
 
             // Clé unique pour garantir qu'un praticien n'est assigné qu'une fois par acte
             $table->unique(['practitioner_id', 'service_id'], 'unique_practitioner_service');
@@ -2639,7 +2896,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('practitioner_service');
-        Schema::dropIfExists('services');
     }
 };`
   },
@@ -2843,6 +3099,7 @@ class Practitioner extends Model
 namespace App\\Http\\Requests;
 
 use Illuminate\\Foundation\\Http\\FormRequest;
+use Illuminate\\Validation\\Rule;
 
 class StoreServiceRequest extends FormRequest
 {
@@ -2854,6 +3111,8 @@ class StoreServiceRequest extends FormRequest
 
     public function rules(): array
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:100'],
@@ -2868,7 +3127,10 @@ class StoreServiceRequest extends FormRequest
                 'lte:price_xof', // L'acompte ne peut pas excéder le tarif total
             ],
             'practitioner_ids' => ['required', 'array', 'min:1'],
-            'practitioner_ids.*' => ['integer', 'exists:practitioners,id'],
+            'practitioner_ids.*' => [
+                'integer',
+                Rule::exists('practitioners', 'id')->where('tenant_id', $tenantId),
+            ],
             'is_active' => ['boolean'],
         ];
     }
@@ -2913,7 +3175,7 @@ class ServiceController extends Controller
      */
     public function index(Request $request): View
     {
-        $tenantId = tenant('id');
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
 
         $query = Service::where('tenant_id', $tenantId)
             ->with(['practitioners'])
@@ -2942,7 +3204,8 @@ class ServiceController extends Controller
      */
     public function create(): View
     {
-        $practitioners = Practitioner::where('tenant_id', tenant('id'))->get();
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        $practitioners = Practitioner::where('tenant_id', $tenantId)->get();
         return view('doctor.services.create', compact('practitioners'));
     }
 
@@ -2951,8 +3214,9 @@ class ServiceController extends Controller
      */
     public function store(StoreServiceRequest $request): RedirectResponse
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
         $data = $request->validated();
-        $data['tenant_id'] = tenant('id');
+        $data['tenant_id'] = $tenantId;
         $data['deposit_required'] = $request->boolean('deposit_required', true);
         $data['deposit_amount_xof'] = $data['deposit_required'] ? ($data['deposit_amount_xof'] ?? 0) : 0;
         $data['is_active'] = $request->boolean('is_active', true);
@@ -2960,12 +3224,16 @@ class ServiceController extends Controller
         // 1. Création de l'entité Service
         $service = Service::create($data);
 
-        // 2. Synchronisation Many-to-Many avec les praticiens sélectionnés
-        $service->practitioners()->sync($request->validated('practitioner_ids'));
+        // 2. Synchronisation Many-to-Many limitée aux praticiens du même tenant
+        $validPractitionerIds = Practitioner::where('tenant_id', $tenantId)
+            ->whereIn('id', $request->validated('practitioner_ids', []))
+            ->pluck('id')
+            ->toArray();
+        $service->practitioners()->sync($validPractitionerIds);
 
         return redirect()
             ->route('doctor.services.index')
-            ->with('success', "Prestation \"{$service->name}\" créée avec succès ({$service->formatted_price}).");
+            ->with('success', "Prestation \\"{$service->name}\\" créée avec succès ({$service->formatted_price}).");
     }
 
     /**
@@ -2973,6 +3241,8 @@ class ServiceController extends Controller
      */
     public function show(Service $service): View
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        abort_unless((int) $service->tenant_id === (int) $tenantId, 403);
         $service->load(['practitioners', 'appointments' => fn ($q) => $q->latest()->limit(10)]);
         return view('doctor.services.show', compact('service'));
     }
@@ -2982,7 +3252,9 @@ class ServiceController extends Controller
      */
     public function edit(Service $service): View
     {
-        $practitioners = Practitioner::where('tenant_id', tenant('id'))->get();
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        abort_unless((int) $service->tenant_id === (int) $tenantId, 403);
+        $practitioners = Practitioner::where('tenant_id', $tenantId)->get();
         $assignedPractitionerIds = $service->practitioners->pluck('id')->toArray();
 
         return view('doctor.services.edit', compact('service', 'practitioners', 'assignedPractitionerIds'));
@@ -2993,6 +3265,9 @@ class ServiceController extends Controller
      */
     public function update(StoreServiceRequest $request, Service $service): RedirectResponse
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        abort_unless((int) $service->tenant_id === (int) $tenantId, 403);
+
         $data = $request->validated();
         $data['deposit_required'] = $request->boolean('deposit_required');
         $data['deposit_amount_xof'] = $data['deposit_required'] ? ($data['deposit_amount_xof'] ?? 0) : 0;
@@ -3000,12 +3275,16 @@ class ServiceController extends Controller
 
         $service->update($data);
 
-        // Mise à jour de la table pivot
-        $service->practitioners()->sync($request->validated('practitioner_ids'));
+        // Mise à jour de la table pivot limitée aux praticiens du même tenant
+        $validPractitionerIds = Practitioner::where('tenant_id', $tenantId)
+            ->whereIn('id', $request->validated('practitioner_ids', []))
+            ->pluck('id')
+            ->toArray();
+        $service->practitioners()->sync($validPractitionerIds);
 
         return redirect()
             ->route('doctor.services.index')
-            ->with('success', "Prestation \"{$service->name}\" mise à jour avec succès.");
+            ->with('success', "Prestation \\"{$service->name}\\" mise à jour avec succès.");
     }
 
     /**
@@ -3013,13 +3292,16 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service): RedirectResponse
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        abort_unless((int) $service->tenant_id === (int) $tenantId, 403);
+
         $name = $service->name;
         $service->practitioners()->detach();
         $service->delete();
 
         return redirect()
             ->route('doctor.services.index')
-            ->with('info', "La prestation \"{$name}\" a été supprimée.");
+            ->with('info', "La prestation \\"{$name}\\" a été supprimée.");
     }
 
     /**
@@ -3027,18 +3309,21 @@ class ServiceController extends Controller
      */
     public function toggleAssignment(Request $request, Service $service): RedirectResponse
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        abort_unless((int) $service->tenant_id === (int) $tenantId, 403);
+
         $practitioner = auth()->user()->practitioner;
 
-        if (!$practitioner) {
-            return back()->with('error', "Profil praticien non trouvé.");
+        if (!$practitioner || (int) $practitioner->tenant_id !== (int) $tenantId) {
+            return back()->with('error', "Profil praticien non trouvé pour cet établissement.");
         }
 
         $service->practitioners()->toggle($practitioner->id);
 
         $isNowAssigned = $service->practitioners()->where('practitioners.id', $practitioner->id)->exists();
         $message = $isNowAssigned
-            ? "Vous proposez désormais l'acte \"{$service->name}\"."
-            : "Vous avez retiré l'acte \"{$service->name}\" de vos prestations.";
+            ? "Vous proposez désormais l'acte \\"{$service->name}\\"."
+            : "Vous avez retiré l'acte \\"{$service->name}\\" de vos prestations.";
 
         return back()->with('success', $message);
     }
@@ -3112,18 +3397,20 @@ class ServiceManager extends Component
         $this->depositRequired = true;
         $this->depositAmountXOF = 5000;
 
-        // Pré-sélectionner le praticien courant ou tous les praticiens
+        // Pré-sélectionner le praticien courant ou tous les praticiens du tenant
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
         $currentPractitionerId = auth()->user()?->practitioner?->id;
         $this->selectedPractitionerIds = $currentPractitionerId 
             ? [$currentPractitionerId] 
-            : Practitioner::where('tenant_id', tenant('id'))->pluck('id')->toArray();
+            : Practitioner::where('tenant_id', $tenantId)->pluck('id')->toArray();
 
         $this->showModal = true;
     }
 
     public function editService(int $id): void
     {
-        $service = Service::with('practitioners')->findOrFail($id);
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        $service = Service::where('tenant_id', $tenantId)->with('practitioners')->findOrFail($id);
 
         $this->editingServiceId = $service->id;
         $this->name = $service->name;
@@ -3141,9 +3428,10 @@ class ServiceManager extends Component
     public function saveService(): void
     {
         $this->validate();
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
 
         $data = [
-            'tenant_id' => tenant('id'),
+            'tenant_id' => $tenantId,
             'name' => $this->name,
             'category' => $this->category,
             'description' => $this->description,
@@ -3154,15 +3442,20 @@ class ServiceManager extends Component
             'is_active' => true,
         ];
 
+        $validPractitionerIds = Practitioner::where('tenant_id', $tenantId)
+            ->whereIn('id', $this->selectedPractitionerIds)
+            ->pluck('id')
+            ->toArray();
+
         if ($this->editingServiceId) {
-            $service = Service::findOrFail($this->editingServiceId);
+            $service = Service::where('tenant_id', $tenantId)->findOrFail($this->editingServiceId);
             $service->update($data);
-            $service->practitioners()->sync($this->selectedPractitionerIds);
-            $this->flashMessage = "Prestation \"{$service->name}\" mise à jour avec succès.";
+            $service->practitioners()->sync($validPractitionerIds);
+            $this->flashMessage = "Prestation \\"{$service->name}\\" mise à jour avec succès.";
         } else {
             $service = Service::create($data);
-            $service->practitioners()->sync($this->selectedPractitionerIds);
-            $this->flashMessage = "Prestation \"{$service->name}\" enregistrée et disponible pour les rendez-vous.";
+            $service->practitioners()->sync($validPractitionerIds);
+            $this->flashMessage = "Prestation \\"{$service->name}\\" enregistrée et disponible pour les rendez-vous.";
         }
 
         $this->showModal = false;
@@ -3171,29 +3464,31 @@ class ServiceManager extends Component
 
     public function deleteService(int $id): void
     {
-        $service = Service::findOrFail($id);
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
+        $service = Service::where('tenant_id', $tenantId)->findOrFail($id);
         $name = $service->name;
         $service->practitioners()->detach();
         $service->delete();
 
         $this->dispatch('toast', [
-            'message' => "La prestation \"{$name}\" a été supprimée.",
+            'message' => "La prestation \\"{$name}\\" a été supprimée.",
             'type' => 'info'
         ]);
     }
 
     public function toggleMyOffer(int $serviceId): void
     {
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : abort(404);
         $practitioner = auth()->user()?->practitioner;
-        if (!$practitioner) return;
+        if (!$practitioner || (int) $practitioner->tenant_id !== (int) $tenantId) return;
 
-        $service = Service::findOrFail($serviceId);
+        $service = Service::where('tenant_id', $tenantId)->findOrFail($serviceId);
         $service->practitioners()->toggle($practitioner->id);
 
         $isOffered = $service->practitioners()->where('practitioners.id', $practitioner->id)->exists();
         $this->dispatch('toast', [
             'message' => $isOffered 
-                ? "Vous proposez désormais l'acte \"{$service->name}\"."
+                ? "Vous proposez désormais l'acte \\"{$service->name}\\"."
                 : "Acte retiré de vos prestations.",
             'type' => $isOffered ? 'success' : 'info'
         ]);
@@ -3201,7 +3496,7 @@ class ServiceManager extends Component
 
     public function render()
     {
-        $tenantId = tenant('id');
+        $tenantId = app()->bound('currentTenant') ? app('currentTenant')->id : null;
         $currentPractitionerId = auth()->user()?->practitioner?->id;
 
         $query = Service::where('tenant_id', $tenantId)

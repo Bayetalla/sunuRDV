@@ -64,19 +64,18 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
       {/* Banner / Title Header */}
       <div className={`border rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden transition-colors ${
         isDark 
-          ? 'bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 border-blue-800/40 text-white' 
-          : 'bg-gradient-to-r from-blue-50 via-indigo-50/50 to-emerald-50 border-blue-200/90 text-slate-900'
+          ? 'bg-[#161c23] border-[#26303b] text-slate-100' 
+          : 'bg-white border-slate-200 text-slate-900 shadow-xs'
       }`}>
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-3">
             <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border ${
               isDark 
-                ? 'bg-blue-500/20 text-blue-300 border-blue-400/30' 
-                : 'bg-blue-100 text-blue-800 border-blue-300'
+                ? 'bg-teal-500/10 text-teal-300 border-teal-600/40' 
+                : 'bg-teal-50 text-teal-700 border-teal-200'
             }`}>
-              <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-teal-700 animate-pulse" />
               Étape 1 sur 17 • Architecture & Multi-tenant
             </div>
             <h1 className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
@@ -94,11 +93,11 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
             <div className={`text-xs font-semibold ${theme.textSecondary}`}>Progression Étape 1 :</div>
             <div className="flex items-center justify-between text-sm">
               <span className={`font-bold ${theme.textPrimary}`}>{completedCount} / {totalCount} validés</span>
-              <span className="text-xs text-blue-500 font-mono font-bold">{Math.round((completedCount / totalCount) * 100)}%</span>
+              <span className="text-xs text-teal-600 font-mono font-bold">{Math.round((completedCount / totalCount) * 100)}%</span>
             </div>
             <div className={`w-full h-2 rounded-full overflow-hidden ${isDark ? 'bg-slate-800' : 'bg-slate-200'}`}>
               <div 
-                className="bg-blue-500 h-full rounded-full transition-all duration-500" 
+                className="bg-teal-700 h-full rounded-full transition-all duration-500" 
                 style={{ width: `${(completedCount / totalCount) * 100}%` }}
               />
             </div>
@@ -157,7 +156,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-blue-500/20 text-blue-500 flex items-center justify-center border border-blue-500/30 font-bold">
+            <div className="h-8 w-8 rounded-lg bg-teal-500/10 text-teal-600 flex items-center justify-center border border-teal-600/40 font-bold">
               <FileCode className="w-4 h-4" />
             </div>
             <div>
@@ -168,7 +167,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
 
           <button
             onClick={() => handleCopyCode(activeFile.code)}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition hover:scale-[1.02]"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition hover:scale-[1.02]"
           >
             {copiedFile ? (
               <>
@@ -194,7 +193,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
                 onClick={() => setActiveFileIndex(idx)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono transition shrink-0 ${
                   activeFileIndex === idx
-                    ? 'bg-blue-600 text-white font-bold shadow-xs'
+                    ? 'bg-teal-700 text-white font-bold shadow-xs'
                     : `${theme.textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'}`
                 }`}
               >
@@ -206,7 +205,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           {/* File explanation description */}
           <div className={`px-4 py-2.5 border-b flex items-center justify-between text-xs ${theme.subBg}`}>
             <span className={`italic ${theme.textSecondary}`}>{activeFile.description}</span>
-            <span className="font-mono text-[11px] text-blue-500 uppercase font-bold">{activeFile.language}</span>
+            <span className="font-mono text-[11px] text-teal-600 uppercase font-bold">{activeFile.language}</span>
           </div>
 
           {/* Syntax code area */}
@@ -221,7 +220,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
       {/* 4. Commandes Windows / XAMPP */}
       <section className="space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-500/30 font-bold">
+          <div className="h-8 w-8 rounded-lg bg-teal-500/10 text-teal-600 flex items-center justify-center border border-teal-600/40 font-bold">
             <Terminal className="w-4 h-4" />
           </div>
           <div>
@@ -237,8 +236,8 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
               className={`rounded-xl p-4 border space-y-2 transition ${theme.cardBg}`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-emerald-500 flex items-center gap-2">
-                  <span className="h-5 w-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-[11px]">
+                <span className="text-xs font-bold text-teal-600 flex items-center gap-2">
+                  <span className="h-5 w-5 rounded-full bg-teal-500/10 flex items-center justify-center text-[11px]">
                     {idx + 1}
                   </span>
                   {cmd.title}
@@ -251,8 +250,8 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
                 >
                   {copiedCmdIndex === idx ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-500">Copié</span>
+                      <Check className="w-3.5 h-3.5 text-teal-600" />
+                      <span className="text-teal-600">Copié</span>
                     </>
                   ) : (
                     <>
@@ -263,7 +262,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
                 </button>
               </div>
 
-              <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-xs text-emerald-300 overflow-x-auto">
+              <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-xs text-teal-300 overflow-x-auto">
                 <pre>{cmd.command}</pre>
               </div>
 
@@ -276,7 +275,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
       {/* 5. Comment tester localement ? */}
       <section className="space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-purple-500/20 text-purple-500 flex items-center justify-center border border-purple-500/30 font-bold">
+          <div className="h-8 w-8 rounded-lg bg-teal-500/10 text-teal-600 flex items-center justify-center border border-teal-600/40 font-bold">
             <Laptop className="w-4 h-4" />
           </div>
           <div>
@@ -292,7 +291,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
               className={`rounded-xl p-4 border space-y-2 ${theme.cardBg}`}
             >
               <div className="flex items-center gap-2">
-                <span className="h-6 w-6 rounded-lg bg-purple-500/20 text-purple-500 flex items-center justify-center text-xs font-bold shrink-0">
+                <span className="h-6 w-6 rounded-lg bg-teal-500/10 text-teal-600 flex items-center justify-center text-xs font-bold shrink-0">
                   {idx + 1}
                 </span>
                 <h4 className={`text-xs font-semibold leading-relaxed ${theme.textPrimary}`}>{instruction}</h4>
@@ -333,8 +332,8 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
                 <span className={`font-semibold ${theme.textPrimary}`}>Cause :</span> {err.cause}
               </div>
 
-              <div className="text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-emerald-300 space-y-1 font-mono">
-                <span className="font-semibold text-emerald-400">Solution :</span> {err.solution}
+              <div className="text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-teal-300 space-y-1 font-mono">
+                <span className="font-semibold text-teal-600">Solution :</span> {err.solution}
               </div>
             </div>
           ))}
@@ -342,9 +341,9 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
       </section>
 
       {/* 7. Checklist d'autodiagnostic & Validation */}
-      <section className={`border-2 border-emerald-500/40 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl transition-colors ${theme.cardBg}`}>
+      <section className={`border-2 border-teal-600/40 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl transition-colors ${theme.cardBg}`}>
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center border border-emerald-500/30">
+          <div className="h-10 w-10 rounded-xl bg-teal-500/10 text-teal-600 flex items-center justify-center border border-teal-600/40">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -360,7 +359,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
             onClick={() => toggleCheck('xampp_started')}
             className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${
               checklist.xampp_started 
-                ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-600 dark:text-emerald-300 font-semibold' 
+                ? 'bg-teal-500/10 border-teal-600/40 text-teal-700 dark:text-teal-300 font-semibold' 
                 : `${theme.subBg} hover:border-slate-400`
             }`}
           >
@@ -377,7 +376,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
             onClick={() => toggleCheck('db_created')}
             className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${
               checklist.db_created 
-                ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-600 dark:text-emerald-300 font-semibold' 
+                ? 'bg-teal-500/10 border-teal-600/40 text-teal-700 dark:text-teal-300 font-semibold' 
                 : `${theme.subBg} hover:border-slate-400`
             }`}
           >
@@ -394,7 +393,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
             onClick={() => toggleCheck('laravel_installed')}
             className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${
               checklist.laravel_installed 
-                ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-600 dark:text-emerald-300 font-semibold' 
+                ? 'bg-teal-500/10 border-teal-600/40 text-teal-700 dark:text-teal-300 font-semibold' 
                 : `${theme.subBg} hover:border-slate-400`
             }`}
           >
@@ -411,7 +410,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
             onClick={() => toggleCheck('env_configured')}
             className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${
               checklist.env_configured 
-                ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-600 dark:text-emerald-300 font-semibold' 
+                ? 'bg-teal-500/10 border-teal-600/40 text-teal-700 dark:text-teal-300 font-semibold' 
                 : `${theme.subBg} hover:border-slate-400`
             }`}
           >
@@ -428,7 +427,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
             onClick={() => toggleCheck('migrations_run')}
             className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${
               checklist.migrations_run 
-                ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-600 dark:text-emerald-300 font-semibold' 
+                ? 'bg-teal-500/10 border-teal-600/40 text-teal-700 dark:text-teal-300 font-semibold' 
                 : `${theme.subBg} hover:border-slate-400`
             }`}
           >
@@ -445,7 +444,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
             onClick={() => toggleCheck('url_tested')}
             className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${
               checklist.url_tested 
-                ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-600 dark:text-emerald-300 font-semibold' 
+                ? 'bg-teal-500/10 border-teal-600/40 text-teal-700 dark:text-teal-300 font-semibold' 
                 : `${theme.subBg} hover:border-slate-400`
             }`}
           >
@@ -464,7 +463,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           <div>
             <div className={`font-semibold text-sm ${theme.textPrimary}`}>
               {completedCount === totalCount ? (
-                <span className="text-emerald-500 font-bold">Tout est en place pour valider l'Étape 1 !</span>
+                <span className="text-teal-600 font-bold">Tout est en place pour valider l'Étape 1 !</span>
               ) : (
                 <span>Complétez les tests pour vous assurer que tout fonctionne en local.</span>
               )}
@@ -481,7 +480,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
               readyConfirmed 
                 ? 'bg-emerald-700 text-white cursor-default'
                 : completedCount >= 4
-                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/30 cursor-pointer hover:scale-[1.02]'
+                  ? 'bg-teal-700 hover:bg-teal-700 text-white shadow-lg shadow-slate-900/10 cursor-pointer hover:scale-[1.02]'
                   : 'bg-slate-700/50 text-slate-400 cursor-not-allowed border border-slate-600/40'
             }`}
           >

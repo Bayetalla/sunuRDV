@@ -76,7 +76,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
           onClick={() => setActiveTab('roadmap')}
           className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
             activeTab === 'roadmap'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
+              ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
               : `${textSecondary} hover:${textPrimary}`
           }`}
         >
@@ -88,11 +88,11 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
           onClick={() => setActiveTab('matrix')}
           className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
             activeTab === 'matrix'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
+              ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
               : `${textSecondary} hover:${textPrimary}`
           }`}
         >
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <ShieldCheck className="w-4 h-4 text-teal-600" />
           <span>Matrice Séparation Routes ➔ Middlewares ➔ Contrôleurs</span>
         </button>
       </div>
@@ -106,7 +106,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
               ? 'bg-slate-900 border-slate-800 text-white shadow-xl shadow-black/20' 
               : 'bg-white border-slate-200/90 text-slate-900 shadow-sm'
           }`}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-600/40 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               Architecture SaaS Sénégal • 17 Étapes Validées
             </div>
@@ -127,7 +127,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap transition ${
                       selectedCategory === cat
-                        ? 'bg-purple-600 text-white shadow-xs'
+                        ? 'bg-teal-700 text-white shadow-xs'
                         : `${subBg} ${textSecondary} hover:${textPrimary}`
                     }`}
                   >
@@ -143,7 +143,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                   placeholder="Filtrer par mot-clé, route, middleware..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className={`w-full rounded-xl pl-8 pr-3 py-1.5 text-xs border focus:outline-none focus:ring-1 focus:ring-purple-500 transition ${theme.inputBg}`}
+                  className={`w-full rounded-xl pl-8 pr-3 py-1.5 text-xs border focus:outline-none focus:ring-1 focus:ring-teal-500/25 transition ${theme.inputBg}`}
                 />
               </div>
             </div>
@@ -160,15 +160,15 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                   className={`rounded-2xl p-5 border transition-all flex flex-col justify-between relative overflow-hidden cursor-pointer group hover:-translate-y-1 hover:shadow-lg ${
                     isActive
                       ? isDark
-                        ? 'bg-blue-950/40 border-blue-500/70 shadow-lg shadow-blue-950/50'
-                        : 'bg-blue-50/70 border-blue-300 shadow-sm'
+                        ? 'bg-teal-500/10 border-teal-600/40 shadow-lg shadow-slate-900/10'
+                        : 'bg-teal-50/70 border-teal-200 shadow-sm'
                       : isDark
-                        ? 'bg-slate-900/90 border-slate-800 hover:border-purple-500/60'
-                        : 'bg-white border-slate-200/90 hover:border-purple-400 shadow-xs'
+                        ? 'bg-slate-900/90 border-slate-800 hover:border-teal-600/40'
+                        : 'bg-white border-slate-200/90 hover:border-teal-600/40 shadow-xs'
                   }`}
                 >
                   {isActive && (
-                    <div className="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold px-3 py-0.5 rounded-bl-lg">
+                    <div className="absolute top-0 right-0 bg-teal-700 text-white text-[10px] font-bold px-3 py-0.5 rounded-bl-lg">
                       ÉTAPE ACTIVE
                     </div>
                   )}
@@ -179,31 +179,31 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                         <span
                           className={`h-7 w-7 rounded-lg flex items-center justify-center text-xs font-bold ${
                             isActive
-                              ? 'bg-blue-600 text-white'
+                              ? 'bg-teal-700 text-white'
                               : isDark
-                                ? 'bg-slate-800 text-purple-400 border border-purple-500/30'
-                                : 'bg-purple-100 text-purple-700 border border-purple-200'
+                                ? 'bg-slate-800 text-teal-600 border border-teal-600/40'
+                                : 'bg-teal-50 text-teal-700 border border-teal-200'
                           }`}
                         >
                           {item.step}
                         </span>
                         <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-md ${
-                          item.category === 'Fondations' ? 'bg-blue-500/10 text-blue-400' :
-                          item.category === 'Espaces Métier' ? 'bg-emerald-500/10 text-emerald-400' :
+                          item.category === 'Fondations' ? 'bg-teal-500/10 text-teal-600' :
+                          item.category === 'Espaces Métier' ? 'bg-teal-500/10 text-teal-600' :
                           item.category === 'Intégrations Sénégal' ? 'bg-amber-500/10 text-amber-400' :
-                          'bg-purple-500/10 text-purple-400'
+                          'bg-teal-500/10 text-teal-600'
                         }`}>
                           {item.category}
                         </span>
                       </div>
 
-                      <span className="text-[11px] font-medium flex items-center gap-1 text-emerald-400">
+                      <span className="text-[11px] font-medium flex items-center gap-1 text-teal-600">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Prêt
                       </span>
                     </div>
 
                     <div>
-                      <h3 className={`text-base font-bold tracking-tight group-hover:text-purple-400 transition-colors ${textPrimary}`}>
+                      <h3 className={`text-base font-bold tracking-tight group-hover:text-teal-600 transition-colors ${textPrimary}`}>
                         {item.title}
                       </h3>
                       <p className={`text-xs mt-1 leading-relaxed ${textSecondary} line-clamp-2`}>
@@ -215,16 +215,16 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                     <div className="pt-2 border-t border-slate-700/20 space-y-1.5">
                       <div className="flex items-center gap-1.5 text-[10px] font-mono truncate text-slate-400">
                         <span className="font-bold text-slate-500">Route :</span>
-                        <span className="truncate text-emerald-400">{item.routes[0]}</span>
+                        <span className="truncate text-teal-600">{item.routes[0]}</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-[10px] font-mono truncate text-slate-400">
                         <span className="font-bold text-slate-500">Middleware :</span>
-                        <span className="truncate text-purple-400">{item.middlewares[0] || 'web'}</span>
+                        <span className="truncate text-teal-600">{item.middlewares[0] || 'web'}</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-4 flex items-center justify-between text-xs font-bold text-purple-400 group-hover:translate-x-1 transition-transform">
+                  <div className="pt-4 flex items-center justify-between text-xs font-bold text-teal-600 group-hover:translate-x-1 transition-transform">
                     <span>Inspecter les détails & fichiers</span>
                     <ArrowRight className="w-4 h-4" />
                   </div>
@@ -252,10 +252,10 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
             <div className="flex items-start justify-between border-b pb-4 border-slate-700/20">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-purple-600 text-white">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-teal-700 text-white">
                     Étape {selectedStepModal.step} / 17
                   </span>
-                  <span className="text-xs font-mono text-purple-400">{selectedStepModal.category}</span>
+                  <span className="text-xs font-mono text-teal-600">{selectedStepModal.category}</span>
                 </div>
                 <h2 className={`text-lg sm:text-xl font-black ${textPrimary}`}>
                   {selectedStepModal.title}
@@ -275,27 +275,27 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
             {/* Architecture Separation Breakdown for this step */}
             <div className={`p-4 rounded-xl border space-y-3 ${subBg}`}>
               <h3 className={`text-xs font-bold uppercase tracking-wider ${textPrimary} flex items-center gap-1.5`}>
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-teal-600" />
                 <span>Séparation des Responsabilités (Cette Étape)</span>
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
-                <div className="p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 space-y-1">
-                  <span className="text-[10px] font-bold uppercase text-emerald-400 block">Fichier(s) Route</span>
+                <div className="p-2.5 rounded-lg border border-teal-600/40 bg-emerald-500/5 space-y-1">
+                  <span className="text-[10px] font-bold uppercase text-teal-600 block">Fichier(s) Route</span>
                   <ul className="text-[11px] text-slate-300 space-y-0.5">
                     {selectedStepModal.routes.map((r, i) => <li key={i}>• {r}</li>)}
                   </ul>
                 </div>
 
-                <div className="p-2.5 rounded-lg border border-purple-500/30 bg-purple-500/5 space-y-1">
-                  <span className="text-[10px] font-bold uppercase text-purple-400 block">Middleware Sentinelle</span>
+                <div className="p-2.5 rounded-lg border border-teal-600/40 bg-purple-500/5 space-y-1">
+                  <span className="text-[10px] font-bold uppercase text-teal-600 block">Middleware Sentinelle</span>
                   <ul className="text-[11px] text-slate-300 space-y-0.5">
                     {selectedStepModal.middlewares.map((m, i) => <li key={i}>• {m.split('\\').pop()}</li>)}
                   </ul>
                 </div>
 
-                <div className="p-2.5 rounded-lg border border-sky-500/30 bg-sky-500/5 space-y-1">
-                  <span className="text-[10px] font-bold uppercase text-sky-400 block">Contrôleur(s)</span>
+                <div className="p-2.5 rounded-lg border border-teal-600/40 bg-sky-500/5 space-y-1">
+                  <span className="text-[10px] font-bold uppercase text-teal-600 block">Contrôleur(s)</span>
                   <ul className="text-[11px] text-slate-300 space-y-0.5">
                     {selectedStepModal.controllers.map((c, i) => <li key={i}>• {c.split('\\').pop()}</li>)}
                   </ul>
@@ -329,11 +329,11 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                         onClick={() => handleCopy(cmd.command, cmd.command)}
                         className="hover:text-white transition flex items-center gap-1"
                       >
-                        {copiedCmd === cmd.command ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedCmd === cmd.command ? <Check className="w-3.5 h-3.5 text-teal-600" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedCmd === cmd.command ? 'Copié' : 'Copier'}</span>
                       </button>
                     </div>
-                    <code className="text-emerald-300 block select-all">{cmd.command}</code>
+                    <code className="text-teal-300 block select-all">{cmd.command}</code>
                   </div>
                 ))}
               </div>
@@ -364,7 +364,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                     setSelectedStepModal(null);
                     onGoToStep1();
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition"
+                  className="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition"
                 >
                   <span>Accéder au guide complet Étape 1</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -376,7 +376,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
                     setSelectedStepModal(null);
                     setActiveTab('matrix');
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition"
+                  className="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Inspecter les Middlewares de cette étape dans la Matrice</span>

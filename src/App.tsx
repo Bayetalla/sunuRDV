@@ -40,7 +40,7 @@ const STORAGE_KEYS = {
   practitioners: 'sunurdv_practitioners_v1',
   services: 'sunurdv_services_v1',
   appointments: 'sunurdv_appointments_v1',
-  theme: 'sunurdv_theme_mode',
+  theme: 'sunurdv_theme_mode_v2',
   motion: 'sunu_motion_mode',
 } as const;
 
@@ -62,7 +62,7 @@ export default function App() {
   const [currentSpace, setCurrentSpace] = useState<SpaceType>('patient');
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
     const stored = readStoredJson<string | null>(STORAGE_KEYS.theme, null);
-    return stored === 'light' || stored === 'dark' ? stored : 'dark';
+    return stored === 'light' || stored === 'dark' ? stored : 'light';
   });
   const [motionMode, setMotionMode] = useState<MotionMode>(() => {
     try {
@@ -121,12 +121,12 @@ export default function App() {
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add('dark');
-      document.body.classList.remove('bg-slate-50', 'text-slate-900');
-      document.body.classList.add('bg-slate-950', 'text-slate-100');
+      document.body.classList.remove('bg-[#f8fafc]', 'bg-slate-50', 'text-slate-900');
+      document.body.classList.add('bg-[#0f1419]', 'text-slate-100');
     } else {
       document.documentElement.classList.remove('dark');
-      document.body.classList.remove('bg-slate-950', 'text-slate-100');
-      document.body.classList.add('bg-slate-50', 'text-slate-900');
+      document.body.classList.remove('bg-[#0f1419]', 'bg-slate-950', 'text-slate-100');
+      document.body.classList.add('bg-[#f8fafc]', 'text-slate-900');
     }
   }, [isDark]);
 
@@ -227,7 +227,7 @@ export default function App() {
       <ToastProvider>
         <div
           className={`min-h-dvh w-full max-w-full overflow-x-clip flex flex-col font-sans transition-colors duration-200 ${
-            isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
+            isDark ? 'bg-[#0f1419] text-slate-100' : 'bg-[#f8fafc] text-slate-900'
           }`}
         >
           <Header
@@ -262,43 +262,19 @@ export default function App() {
                 {/* Space banner reminder */}
                 <div
                   className={`border-b py-2 text-xs transition-colors ${
-                    isDark ? 'bg-slate-950/80 border-slate-800' : 'bg-white border-slate-200'
+                    isDark ? 'bg-[#121820] border-[#222b35]' : 'bg-white border-slate-200'
                   }`}
                 >
                   <div className="fluid-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto">
-                      <span
-                        className={`h-2 w-2 rounded-full shrink-0 ${
-                          currentSpace === 'patient'
-                            ? 'bg-emerald-400'
-                            : currentSpace === 'reception'
-                            ? 'bg-amber-400'
-                            : currentSpace === 'doctor'
-                            ? 'bg-sky-400'
-                            : currentSpace === 'clinic_admin'
-                            ? 'bg-indigo-400'
-                            : 'bg-purple-400'
-                        }`}
-                      />
+                      <span className="h-2 w-2 rounded-full shrink-0 bg-teal-600" />
                       <span
                         className={`break-words min-w-0 text-[11px] sm:text-xs ${
                           isDark ? 'text-slate-400' : 'text-slate-600'
                         }`}
                       >
                         Vue :{' '}
-                        <strong
-                          className={
-                            currentSpace === 'patient'
-                              ? 'text-emerald-500'
-                              : currentSpace === 'reception'
-                              ? 'text-amber-500'
-                              : currentSpace === 'doctor'
-                              ? 'text-sky-500'
-                              : currentSpace === 'clinic_admin'
-                              ? 'text-indigo-500'
-                              : 'text-purple-500'
-                          }
-                        >
+                        <strong className={isDark ? 'text-slate-100' : 'text-slate-900'}>
                           {currentSpace === 'patient' && `Espace Patient (/e/${activeTenant.slug})`}
                           {currentSpace === 'reception' && `Espace Réceptionniste (Guichet +221)`}
                           {currentSpace === 'doctor' && `Espace Praticien (Consultations)`}
@@ -311,11 +287,11 @@ export default function App() {
                     <div className="hidden sm:flex items-center gap-1" role="tablist" aria-label="Changer d'espace">
                       {(
                         [
-                          { id: 'patient', label: 'Patient', activeClass: 'bg-emerald-600 text-white' },
-                          { id: 'reception', label: 'Guichet', activeClass: 'bg-amber-600 text-white' },
-                          { id: 'doctor', label: 'Médecin', activeClass: 'bg-sky-600 text-white' },
-                          { id: 'clinic_admin', label: 'Admin', activeClass: 'bg-indigo-600 text-white' },
-                          { id: 'saas_superadmin', label: 'SuperAdmin', activeClass: 'bg-purple-600 text-white' },
+                          { id: 'patient', label: 'Patient' },
+                          { id: 'reception', label: 'Guichet' },
+                          { id: 'doctor', label: 'Médecin' },
+                          { id: 'clinic_admin', label: 'Admin' },
+                          { id: 'saas_superadmin', label: 'SuperAdmin' },
                         ] as const
                       ).map((space) => (
                         <button
@@ -324,12 +300,14 @@ export default function App() {
                           role="tab"
                           aria-selected={currentSpace === space.id}
                           onClick={() => setCurrentSpace(space.id)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap transition ${
+                          className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition ${
                             currentSpace === space.id
-                              ? space.activeClass
+                              ? isDark
+                                ? 'bg-teal-600 text-white font-semibold'
+                                : 'bg-teal-700 text-white font-semibold'
                               : isDark
-                              ? 'text-slate-400 hover:text-white'
-                              : 'text-slate-600 hover:text-slate-900'
+                              ? 'text-slate-400 hover:text-slate-100 hover:bg-white/5'
+                              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                           }`}
                         >
                           {space.label}
@@ -381,10 +359,10 @@ export default function App() {
                     <div className="max-w-3xl mx-auto px-4 py-16 text-center">
                       <div
                         className={`rounded-2xl border p-8 space-y-4 ${
-                          isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
+                          isDark ? 'bg-[#161c23] border-[#26303b]' : 'bg-white border-slate-200 shadow-sm'
                         }`}
                       >
-                        <div className="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-500 border border-sky-500/20 flex items-center justify-center mx-auto">
+                        <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center mx-auto ${isDark ? 'bg-teal-500/10 text-teal-400 border-teal-500/20' : 'bg-teal-50 text-teal-700 border-teal-200'}`}>
                           <Building2 className="w-6 h-6" />
                         </div>
                         <h2 className="text-lg font-bold">Aucun praticien rattaché à {activeTenant.name}</h2>
@@ -394,7 +372,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setCurrentSpace('clinic_admin')}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           <span>Ouvrir l'Admin Cabinet</span>
@@ -439,10 +417,10 @@ export default function App() {
           {currentTab === 'demo' && (
             <nav
               aria-label="Navigation mobile des espaces"
-              className={`sm:hidden fixed safe-bottom-nav z-40 rounded-2xl p-1 shadow-2xl backdrop-blur-lg border transition-all ${
+              className={`sm:hidden fixed safe-bottom-nav z-40 rounded-2xl p-1 shadow-lg backdrop-blur-lg border transition-all ${
                 isDark
-                  ? 'bg-slate-900/95 border-slate-700/80 shadow-black/50'
-                  : 'bg-white/95 border-slate-200/90 shadow-slate-300/50'
+                  ? 'bg-[#161c23]/95 border-[#2a3542] shadow-black/40'
+                  : 'bg-white/95 border-slate-200 shadow-slate-900/10'
               }`}
             >
               <div className="grid grid-cols-5 gap-0.5 text-[clamp(0.58rem,2.4vw,0.68rem)] font-semibold">
@@ -452,9 +430,9 @@ export default function App() {
                   aria-current={currentSpace === 'patient' ? 'page' : undefined}
                   className={`py-1.5 px-0.5 rounded-xl flex flex-col items-center gap-0.5 transition min-w-0 ${
                     currentSpace === 'patient'
-                      ? 'bg-emerald-600 text-white font-bold shadow-sm'
+                      ? 'bg-teal-700 text-white font-semibold shadow-sm'
                       : isDark
-                      ? 'text-slate-400 hover:text-white'
+                      ? 'text-slate-400 hover:text-slate-100'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -468,9 +446,9 @@ export default function App() {
                   aria-current={currentSpace === 'reception' ? 'page' : undefined}
                   className={`py-1.5 px-0.5 rounded-xl flex flex-col items-center gap-0.5 transition min-w-0 ${
                     currentSpace === 'reception'
-                      ? 'bg-amber-600 text-white font-bold shadow-sm'
+                      ? 'bg-teal-700 text-white font-semibold shadow-sm'
                       : isDark
-                      ? 'text-slate-400 hover:text-white'
+                      ? 'text-slate-400 hover:text-slate-100'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -484,9 +462,9 @@ export default function App() {
                   aria-current={currentSpace === 'doctor' ? 'page' : undefined}
                   className={`py-1.5 px-0.5 rounded-xl flex flex-col items-center gap-0.5 transition min-w-0 ${
                     currentSpace === 'doctor'
-                      ? 'bg-sky-600 text-white font-bold shadow-sm'
+                      ? 'bg-teal-700 text-white font-semibold shadow-sm'
                       : isDark
-                      ? 'text-slate-400 hover:text-white'
+                      ? 'text-slate-400 hover:text-slate-100'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -500,9 +478,9 @@ export default function App() {
                   aria-current={currentSpace === 'clinic_admin' ? 'page' : undefined}
                   className={`py-1.5 px-0.5 rounded-xl flex flex-col items-center gap-0.5 transition min-w-0 ${
                     currentSpace === 'clinic_admin'
-                      ? 'bg-indigo-600 text-white font-bold shadow-sm'
+                      ? 'bg-teal-700 text-white font-semibold shadow-sm'
                       : isDark
-                      ? 'text-slate-400 hover:text-white'
+                      ? 'text-slate-400 hover:text-slate-100'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -516,9 +494,9 @@ export default function App() {
                   aria-current={currentSpace === 'saas_superadmin' ? 'page' : undefined}
                   className={`py-1.5 px-0.5 rounded-xl flex flex-col items-center gap-0.5 transition min-w-0 ${
                     currentSpace === 'saas_superadmin'
-                      ? 'bg-purple-600 text-white font-bold shadow-sm'
+                      ? 'bg-teal-700 text-white font-semibold shadow-sm'
                       : isDark
-                      ? 'text-slate-400 hover:text-white'
+                      ? 'text-slate-400 hover:text-slate-100'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -532,18 +510,18 @@ export default function App() {
           {/* Footer */}
           <footer
             className={`border-t py-6 text-xs transition-colors ${
-              isDark ? 'bg-slate-950 border-slate-800/80 text-slate-500' : 'bg-white border-slate-200 text-slate-500'
+              isDark ? 'bg-[#0d1217] border-[#222b35] text-slate-400' : 'bg-white border-slate-200 text-slate-500'
             }`}
           >
             <div className="fluid-container flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
               <div className="flex items-center gap-2">
-                <span className={`font-bold ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>SunuRDV</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>SunuRDV</span>
                 <span>— SaaS de prise de RDV au Sénégal (Mobile-First, Mode Clair/Sombre & Espaces Multi-rôles).</span>
               </div>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 <span>Dakar • FCFA • Wave • Orange Money</span>
                 <span>•</span>
-                <span className="text-emerald-500 font-mono">Laravel 12 Multi-tenant</span>
+                <span className={`font-mono font-medium ${isDark ? 'text-teal-400' : 'text-teal-700'}`}>Laravel 12 Multi-tenant</span>
               </div>
             </div>
           </footer>

@@ -190,8 +190,8 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
           <SafeAvatar
             src={tenant.logo}
             alt={tenant.name}
-            className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover border border-indigo-500/30 shadow-md shrink-0"
-            fallbackClassName="bg-indigo-500/15 text-indigo-500 text-sm font-bold"
+            className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover border border-teal-600/40 shadow-md shrink-0"
+            fallbackClassName="bg-teal-500/10 text-teal-600 text-sm font-bold"
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -215,7 +215,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('overview')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'overview' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
+              activeTab === 'overview' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Vue d'ensemble
@@ -224,7 +224,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('practitioners')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'practitioners' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
+              activeTab === 'practitioners' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Médecins ({practitioners.length})
@@ -233,7 +233,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('services')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'services' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
+              activeTab === 'services' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Actes & Tarifs ({services.length})
@@ -242,7 +242,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('payments')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'payments' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
+              activeTab === 'payments' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Acomptes & Wave
@@ -251,11 +251,11 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('messages')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'messages' ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-900/30' : `${textSecondary} ${inactiveHover}`
+              activeTab === 'messages' ? 'bg-teal-700 text-white font-bold shadow-md shadow-slate-900/10' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             <span>Rappels SMS/WhatsApp</span>
-            <span className="text-[10px] lg:text-xs px-2 py-0.5 rounded-full bg-emerald-500 text-white font-bold font-mono">
+            <span className="text-[10px] lg:text-xs px-2 py-0.5 rounded-full bg-teal-700 text-white font-bold font-mono">
               Auto
             </span>
           </button>
@@ -263,7 +263,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('laravel_code')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'laravel_code' ? 'bg-emerald-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
+              activeTab === 'laravel_code' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Code Laravel 12
@@ -275,10 +275,10 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
       {activeTab === 'overview' && (
         <div className="space-y-6">
           {/* Action Bar with CSV Export */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/20 p-4 rounded-2xl">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-teal-500/10 border border-teal-600/40 p-4 rounded-2xl">
             <div>
               <h3 className={`text-xs sm:text-sm font-bold ${textPrimary} flex items-center gap-2`}>
-                <Building2 className="w-4 h-4 text-indigo-500" />
+                <Building2 className="w-4 h-4 text-teal-600" />
                 <span>Registre & Journal Quotidien du Cabinet</span>
               </h3>
               <p className={`text-[11px] ${textSecondary}`}>
@@ -287,7 +287,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             </div>
             <button
               onClick={handleExportCSV}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-indigo-950/40 transition hover:scale-[1.02]"
+              className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-slate-900/10 transition hover:scale-[1.02]"
               title="Exporter le registre complet au format Excel CSV UTF-8"
             >
               <FileSpreadsheet className="w-4 h-4" />
@@ -322,7 +322,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             <div className={`p-4 rounded-xl border ${cardBg}`}>
               <span className={`text-[11px] font-medium ${textSecondary}`}>Équipe Médicale & Accueil</span>
               <div className={`text-2xl font-black mt-1 ${textPrimary}`}>{practitioners.length + 2} pers.</div>
-              <span className="text-[10px] text-indigo-500 font-medium">Médecins + Réceptionnistes</span>
+              <span className="text-[10px] text-teal-600 font-medium">Médecins + Réceptionnistes</span>
             </div>
           </div>
 
@@ -330,7 +330,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
           <div className="fluid-grid-split">
             <div className={`p-6 rounded-2xl border ${cardBg} space-y-4`}>
               <h3 className={`font-bold text-sm ${textPrimary} flex items-center gap-2`}>
-                <Building2 className="w-4 h-4 text-indigo-500" />
+                <Building2 className="w-4 h-4 text-teal-600" />
                 <span>Paramètres de la Structure</span>
               </h3>
               <div className="space-y-3 text-xs">
@@ -400,7 +400,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                 setPractitionerToEdit(null);
                 setIsPractitionerModalOpen(true);
               }}
-              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-indigo-950/40 transition hover:scale-[1.02]"
+              className="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-slate-900/10 transition hover:scale-[1.02]"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>+ Ajouter un praticien</span>
@@ -420,7 +420,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                     src={doc.avatar}
                     alt={doc.name}
                     className="h-14 w-14 rounded-xl object-cover border border-slate-700 shrink-0"
-                    fallbackClassName="bg-indigo-500/20 text-indigo-400 text-sm font-bold"
+                    fallbackClassName="bg-teal-500/10 text-teal-600 text-sm font-bold"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
@@ -429,13 +429,13 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                         Actif
                       </span>
                     </div>
-                    <p className="text-xs text-indigo-500 font-medium">{doc.specialty}</p>
+                    <p className="text-xs text-teal-600 font-medium">{doc.specialty}</p>
                     <p className={`text-xs ${textSecondary} mt-1 flex items-center gap-1 flex-wrap`}>
                       <span>{doc.room}</span>
                       <span>•</span>
                       <span className="font-mono">{doc.phone}</span>
                     </p>
-                    <p className="text-[10px] text-emerald-500 font-medium mt-1">
+                    <p className="text-[10px] text-teal-600 font-medium mt-1">
                       Vacations : {activeDaysText}
                     </p>
                     <div className="mt-3 flex items-center justify-between gap-2">
@@ -448,7 +448,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                               message: `Consultations ouvertes les ${activeDaysText} de ${tenant.openingHours.start} à ${tenant.openingHours.end} (Pause Vendredi 13h-15h incluse).`
                             });
                           }}
-                          className={`text-[11px] px-2.5 py-1 rounded border transition ${cardBg} ${textPrimary} hover:border-indigo-500`}
+                          className={`text-[11px] px-2.5 py-1 rounded border transition ${cardBg} ${textPrimary} hover:border-teal-600/40`}
                         >
                           Gérer créneaux
                         </button>
@@ -457,7 +457,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                             setPractitionerToEdit(doc);
                             setIsPractitionerModalOpen(true);
                           }}
-                          className={`text-[11px] px-2.5 py-1 rounded border transition ${cardBg} ${textPrimary} hover:border-indigo-500`}
+                          className={`text-[11px] px-2.5 py-1 rounded border transition ${cardBg} ${textPrimary} hover:border-teal-600/40`}
                         >
                           Modifier fiche
                         </button>
@@ -503,7 +503,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                 setServiceToEdit(null);
                 setIsServiceModalOpen(true);
               }}
-              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-950/30 self-start sm:self-auto"
+              className="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg shadow-slate-900/10 self-start sm:self-auto"
             >
               <Plus className="w-4 h-4" />
               <span>+ Nouvel Acte</span>
@@ -519,14 +519,14 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                 value={serviceSearch}
                 onChange={(e) => setServiceSearch(e.target.value)}
                 placeholder="Rechercher un acte médical, une spécialité..."
-                className={`w-full pl-9 pr-3 py-2 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${theme.inputBg}`}
+                className={`w-full pl-9 pr-3 py-2 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
               />
             </div>
             <div className="sm:col-span-4">
               <select
                 value={serviceCategoryFilter}
                 onChange={(e) => setServiceCategoryFilter(e.target.value)}
-                className={`w-full px-3 py-2 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${theme.inputBg}`}
+                className={`w-full px-3 py-2 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
               >
                 <option value="all">Toutes les catégories</option>
                 {Array.from(new Set(services.map((s) => s.category))).map((cat) => (
@@ -584,13 +584,13 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                             </span>
                           </td>
                           <td className="py-3">
-                            <span className="text-[11px] px-2 py-0.5 rounded font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            <span className="text-[11px] px-2 py-0.5 rounded font-medium bg-teal-500/10 text-teal-600 border border-teal-600/40">
                               {svc.category}
                             </span>
                           </td>
                           <td className="py-3 font-mono font-bold whitespace-nowrap">
                             <span className="flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-sky-400" />
+                              <Clock className="w-3.5 h-3.5 text-teal-600" />
                               {svc.durationMinutes} min
                             </span>
                           </td>
@@ -609,7 +609,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                                       src={doc.avatar}
                                       alt={doc.name}
                                       className="w-3.5 h-3.5 rounded-full object-cover"
-                                      fallbackClassName="bg-indigo-500/20 text-indigo-300 text-[8px] font-bold"
+                                      fallbackClassName="bg-teal-500/10 text-teal-300 text-[8px] font-bold"
                                     />
                                     <span className="truncate max-w-[80px]">{doc.name.split(' ').slice(-1)}</span>
                                   </span>
@@ -632,7 +632,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                                   setServiceToEdit(svc);
                                   setIsServiceModalOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-indigo-400 hover:text-indigo-300 transition"
+                                className="p-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-teal-600 hover:text-teal-300 transition"
                                 title="Modifier"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
@@ -696,7 +696,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                     value={defaultDeposit}
                     onChange={(e) => setDefaultDeposit(Math.max(0, Number(e.target.value)))}
                     step={1000}
-                    className={`w-full rounded-xl px-4 py-2 text-sm font-mono border focus:outline-none focus:border-emerald-500 transition ${inputBg}`}
+                    className={`w-full rounded-xl px-4 py-2 text-sm font-mono border focus:outline-none focus:border-teal-600/40 transition ${inputBg}`}
                   />
                   <p className={`text-[11px] ${textSecondary} mt-1`}>
                     Recommandé pour Dakar : 3 000 à 5 000 FCFA selon la spécialité.
@@ -710,7 +710,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
 
               <div className={`flex items-center justify-between p-2 rounded-lg border ${theme.borderSubtle}`}>
                 <span className={`text-xs font-semibold ${textPrimary} flex items-center gap-2`}>
-                  <Smartphone className="w-4 h-4 text-sky-500" />
+                  <Smartphone className="w-4 h-4 text-teal-600" />
                   <span>Wave Sénégal</span>
                 </span>
                 <input
@@ -749,7 +749,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
 
               <div className={`flex items-center justify-between p-2 rounded-lg border ${theme.borderSubtle} opacity-70`}>
                 <span className={`text-xs ${textSecondary} flex items-center gap-2`}>
-                  <Banknote className="w-4 h-4 text-emerald-500" />
+                  <Banknote className="w-4 h-4 text-teal-600" />
                   <span>Paiement sur place au comptoir</span>
                 </span>
                 <span className={`text-[10px] font-bold ${theme.accentGreen}`}>Toujours Actif</span>
@@ -767,7 +767,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             )}
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-900/30 transition hover:scale-[1.02]"
+              className="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-slate-900/10 transition hover:scale-[1.02]"
             >
               <Save className="w-4 h-4" />
               <span>Enregistrer les modifications</span>
@@ -793,7 +793,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-950 p-4 rounded-xl font-mono text-xs text-emerald-300 overflow-x-auto border border-slate-800">
+          <div className="bg-slate-950 p-4 rounded-xl font-mono text-xs text-teal-300 overflow-x-auto border border-slate-800">
             <pre>{`// routes/web.php
 Route::prefix('e/{tenant:slug}/admin')
     ->middleware(['identify.tenant', 'auth', 'role:clinic_admin,manager'])

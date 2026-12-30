@@ -65,7 +65,7 @@ export const architectureDomains: ArchitectureDomain[] = [
     name: "Espace Public (Réservation en Ligne)",
     role: "Patients anonymes, visiteurs de clinique",
     badge: "Sans compte requis",
-    badgeColor: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    badgeColor: "bg-teal-500/10 text-teal-600 border-teal-600/40",
     icon: Globe,
     routeFile: "routes/public.php",
     routePrefix: "/clinique/{slug} ou /e/{slug}",
@@ -238,7 +238,7 @@ Route::prefix('guichet')->middleware(['web', 'auth', 'identify.tenant', 'role:re
     name: "Espace Médecin (Consultations & Ordonnances)",
     role: "Médecin spécialiste, chirurgien, praticien",
     badge: "Secret Médical Garanti",
-    badgeColor: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+    badgeColor: "bg-teal-500/10 text-teal-600 border-teal-600/40",
     icon: Stethoscope,
     routeFile: "routes/doctor.php (ou routes/admin.php)",
     routePrefix: "/e/{slug}/medecin",
@@ -300,7 +300,7 @@ Route::prefix('medecin')->middleware(['web', 'auth', 'identify.tenant', 'role:do
     name: "Espace Admin Cabinet (Direction & Comptabilité)",
     role: "Directeur de clinique, gérant de cabinet",
     badge: "Gestion & Tarifs FCFA",
-    badgeColor: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
+    badgeColor: "bg-teal-500/10 text-teal-600 border-teal-600/40",
     icon: Building2,
     routeFile: "routes/admin.php",
     routePrefix: "/e/{slug}/admin",
@@ -375,7 +375,7 @@ Route::prefix('admin')->middleware(['web', 'auth', 'identify.tenant', 'role:clin
     name: "Espace SuperAdmin Plateforme (Multi-Tenant SaaS)",
     role: "Fondateur & Ingénieur Plateforme SunuRDV",
     badge: "Master Central",
-    badgeColor: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+    badgeColor: "bg-teal-500/10 text-teal-600 border-teal-600/40",
     icon: Layers,
     routeFile: "routes/superadmin.php",
     routePrefix: "/superadmin",
@@ -522,11 +522,11 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
           onClick={() => setActiveViewMode('matrix')}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
             activeViewMode === 'matrix'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
+              ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
               : `${textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'}`
           }`}
         >
-          <ShieldCheck className="w-4 h-4 text-emerald-300" />
+          <ShieldCheck className="w-4 h-4 text-teal-300" />
           <span>Matrice & Diagnostic par Espace (7 Domaines)</span>
         </button>
 
@@ -534,13 +534,13 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
           onClick={() => setActiveViewMode('logger')}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
             activeViewMode === 'logger'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
+              ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
               : `${textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'}`
           }`}
         >
-          <Activity className="w-4 h-4 text-emerald-400" />
+          <Activity className="w-4 h-4 text-teal-600" />
           <span>Console Traçabilité HTTP (LoggingMiddleware)</span>
-          <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400 font-mono font-bold">
+          <span className="px-2 py-0.5 rounded-full text-[10px] bg-teal-500/10 text-teal-600 font-mono font-bold">
             NOUVEAU
           </span>
         </button>
@@ -555,11 +555,11 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-purple-500/10 text-purple-500 border border-purple-500/20">
-                <ShieldCheck className="w-5 h-5 text-purple-500" />
+              <span className="p-2 rounded-xl bg-teal-500/10 text-teal-600 border border-teal-600/40">
+                <ShieldCheck className="w-5 h-5 text-teal-600" />
               </span>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 border border-teal-600/40">
                   Séparation Stricte des Responsabilités • Laravel 12
                 </span>
                 <h1 className={`text-xl sm:text-2xl font-black ${textPrimary} mt-0.5`}>
@@ -574,7 +574,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+            <span className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-teal-500/10 text-teal-600 border border-teal-600/40 shrink-0">
               7 Espaces Sécurisés
             </span>
           </div>
@@ -588,7 +588,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
             placeholder="Rechercher une route (ex: routes/public.php), un middleware (ex: IdentifyTenant), ou un contrôleur..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full rounded-xl pl-10 pr-4 py-2.5 text-xs border focus:outline-none focus:ring-2 focus:ring-purple-500 transition ${theme.inputBg}`}
+            className={`w-full rounded-xl pl-10 pr-4 py-2.5 text-xs border focus:outline-none focus:ring-2 focus:ring-teal-500/25 transition ${theme.inputBg}`}
           />
         </div>
       </div>
@@ -604,7 +604,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
               onClick={() => setSelectedDomainId(dom.id)}
               className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 border ${
                 isSelected
-                  ? 'bg-purple-600 text-white border-purple-500 shadow-md shadow-purple-950/40'
+                  ? 'bg-teal-700 text-white border-teal-600/40 shadow-md shadow-slate-900/10'
                   : `${subBg} ${textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'} border-transparent`
               }`}
             >
@@ -636,7 +636,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
             <button
               onClick={() => handleCopyCode(activeDomain.codeSnippet)}
               className={`p-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${
-                copiedCode ? 'bg-emerald-600 text-white' : `${subBg} ${textPrimary} hover:border-purple-500`
+                copiedCode ? 'bg-teal-700 text-white' : `${subBg} ${textPrimary} hover:border-teal-600/40`
               }`}
               title="Copier la configuration de route"
             >
@@ -654,13 +654,13 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
             <div className={`p-4 rounded-xl border space-y-4 ${subBg}`}>
               {/* Step 1: Route Entry */}
               <div className="flex items-start gap-3">
-                <div className="h-7 w-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                <div className="h-7 w-7 rounded-lg bg-teal-500/10 text-teal-600 font-mono font-bold text-xs flex items-center justify-center shrink-0">
                   1
                 </div>
                 <div className="space-y-0.5 flex-1">
                   <div className="flex items-center justify-between">
                     <span className={`text-xs font-bold ${textPrimary}`}>Fichier de Route Dédié</span>
-                    <span className="font-mono text-[11px] text-emerald-400">{activeDomain.routeFile}</span>
+                    <span className="font-mono text-[11px] text-teal-600">{activeDomain.routeFile}</span>
                   </div>
                   <p className={`text-[11px] ${textSecondary}`}>
                     Exemple d'URL : <code className="font-mono text-[10px] text-slate-300">{activeDomain.urlExample}</code>
@@ -674,49 +674,49 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
 
               {/* Step 2: Middlewares (Gatekeepers) */}
               <div className="flex items-start gap-3">
-                <div className="h-7 w-7 rounded-lg bg-purple-500/20 text-purple-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                <div className="h-7 w-7 rounded-lg bg-teal-500/10 text-teal-600 font-mono font-bold text-xs flex items-center justify-center shrink-0">
                   2
                 </div>
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center justify-between">
                     <span className={`text-xs font-bold ${textPrimary}`}>Sentinelles Middleware (Pipeline Laravel 12)</span>
-                    <span className="text-[10px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded font-mono">
+                    <span className="text-[10px] bg-teal-500/10 text-teal-300 px-1.5 py-0.5 rounded font-mono">
                       1 Global + {activeDomain.middlewares.length} Espace
                     </span>
                   </div>
                   
                   <div className="space-y-2">
                     {/* Middleware 0: Global LoggingMiddleware */}
-                    <div className={`p-2.5 rounded-lg border text-xs space-y-1 ${cardBg} border-emerald-500/40 bg-emerald-950/10`}>
+                    <div className={`p-2.5 rounded-lg border text-xs space-y-1 ${cardBg} border-teal-600/40 bg-teal-500/10`}>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 uppercase font-mono">
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-teal-500/10 text-teal-600 uppercase font-mono">
                             Global • 100% Requêtes
                           </span>
-                          <strong className="text-emerald-400 font-mono text-xs">LoggingMiddleware</strong>
+                          <strong className="text-teal-600 font-mono text-xs">LoggingMiddleware</strong>
                         </div>
                         <span className="text-[10px] text-slate-400 font-mono truncate max-w-[200px]">
                           app/Http/Middleware/LoggingMiddleware.php
                         </span>
                       </div>
                       <p className={`text-[11px] leading-relaxed ${textSecondary}`}>
-                        <strong>Rôle :</strong> Démarre le chronomètre microsecondes, génère l'UUID <code className="text-emerald-300">X-Request-Id</code>, 
-                        trace l'<strong>ID du Tenant</strong>, le <strong>rôle utilisateur</strong>, l'IP cliente et journalise la latence vers <code className="text-emerald-300">storage/logs/laravel.log</code>.
+                        <strong>Rôle :</strong> Démarre le chronomètre microsecondes, génère l'UUID <code className="text-teal-300">X-Request-Id</code>, 
+                        trace l'<strong>ID du Tenant</strong>, le <strong>rôle utilisateur</strong>, l'IP cliente et journalise la latence vers <code className="text-teal-300">storage/logs/laravel.log</code>.
                       </p>
-                      <p className="text-[10px] text-purple-400 font-medium">
+                      <p className="text-[10px] text-teal-600 font-medium">
                         Enregistré dans <code>bootstrap/app.php</code> via <code>$middleware-&gt;append(LoggingMiddleware::class)</code>.
                       </p>
                     </div>
 
                     {/* Domain-specific middlewares */}
                     {activeDomain.middlewares.map((mw, idx) => (
-                      <div key={idx} className={`p-2.5 rounded-lg border text-xs space-y-1 ${cardBg} border-purple-500/30`}>
+                      <div key={idx} className={`p-2.5 rounded-lg border text-xs space-y-1 ${cardBg} border-teal-600/40`}>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 uppercase font-mono">
+                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-teal-500/10 text-teal-300 uppercase font-mono">
                               Espace
                             </span>
-                            <strong className="text-purple-400 font-mono text-xs">{mw.name}</strong>
+                            <strong className="text-teal-600 font-mono text-xs">{mw.name}</strong>
                           </div>
                           <span className="text-[10px] text-slate-400 font-mono truncate max-w-[200px]">{mw.file}</span>
                         </div>
@@ -738,28 +738,28 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
 
               {/* Step 3: Controller Execution */}
               <div className="flex items-start gap-3">
-                <div className="h-7 w-7 rounded-lg bg-sky-500/20 text-sky-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                <div className="h-7 w-7 rounded-lg bg-teal-500/10 text-teal-600 font-mono font-bold text-xs flex items-center justify-center shrink-0">
                   3
                 </div>
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center justify-between">
                     <span className={`text-xs font-bold ${textPrimary}`}>Contrôleurs & Actions Spécifiques</span>
-                    <span className="text-[10px] bg-sky-500/20 text-sky-300 px-1.5 py-0.5 rounded font-mono">
+                    <span className="text-[10px] bg-teal-500/10 text-teal-300 px-1.5 py-0.5 rounded font-mono">
                       Métier Isolé
                     </span>
                   </div>
 
                   <div className="space-y-2">
                     {activeDomain.controllers.map((ctrl, idx) => (
-                      <div key={idx} className={`p-2.5 rounded-lg border text-xs space-y-1 ${cardBg} border-sky-500/30`}>
+                      <div key={idx} className={`p-2.5 rounded-lg border text-xs space-y-1 ${cardBg} border-teal-600/40`}>
                         <div className="flex items-center justify-between">
-                          <strong className="text-sky-400 font-mono text-xs">{ctrl.name}</strong>
+                          <strong className="text-teal-600 font-mono text-xs">{ctrl.name}</strong>
                           <span className="text-[10px] text-slate-400 font-mono truncate max-w-[200px]">{ctrl.file}</span>
                         </div>
                         <p className={`text-[11px] ${textSecondary}`}>{ctrl.description}</p>
                         <div className="flex flex-wrap gap-1 pt-1">
                           {ctrl.methods.map((m, mIdx) => (
-                            <span key={mIdx} className="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 font-mono text-[10px]">
+                            <span key={mIdx} className="px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-300 font-mono text-[10px]">
                               {m}
                             </span>
                           ))}
@@ -777,7 +777,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
             <span className={`text-xs font-bold uppercase tracking-wider ${textSecondary}`}>
               Extrait PHP de la Route Dédiée
             </span>
-            <pre className="p-4 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs overflow-x-auto border border-slate-800 leading-relaxed">
+            <pre className="p-4 rounded-xl bg-slate-950 text-teal-300 font-mono text-xs overflow-x-auto border border-slate-800 leading-relaxed">
               {activeDomain.codeSnippet}
             </pre>
           </div>
@@ -802,7 +802,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
                   <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                   <div>
                     <h4 className={`text-xs font-bold ${textPrimary}`}>{repair.symptom}</h4>
-                    <span className="text-[10px] font-mono text-purple-400">
+                    <span className="text-[10px] font-mono text-teal-600">
                       Sentinelle incriminée : <strong>{repair.suspectMiddleware}</strong>
                     </span>
                   </div>
@@ -817,7 +817,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
                   </ul>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 space-y-0.5">
+                <div className="p-2.5 rounded-lg bg-teal-500/10 border border-teal-600/40 text-xs text-teal-600 space-y-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider block">Solution Rapide (QuickFix) :</span>
                   <p className="font-mono text-[11px] leading-relaxed">{repair.quickFix}</p>
                 </div>
@@ -825,8 +825,8 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
             ))}
           </div>
 
-          <div className={`p-4 rounded-xl border text-xs space-y-2 ${subBg} border-indigo-500/30`}>
-            <div className="flex items-center gap-2 font-bold text-indigo-400">
+          <div className={`p-4 rounded-xl border text-xs space-y-2 ${subBg} border-teal-600/40`}>
+            <div className="flex items-center gap-2 font-bold text-teal-600">
               <Sparkles className="w-4 h-4" />
               <span>Règle d'or de maintenance SunuRDV :</span>
             </div>

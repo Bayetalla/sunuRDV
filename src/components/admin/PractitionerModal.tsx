@@ -167,8 +167,8 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/30 flex items-center justify-center font-bold">
-              <Stethoscope className="w-5 h-5 text-indigo-500" />
+            <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-600 border border-teal-600/40 flex items-center justify-center font-bold">
+              <Stethoscope className="w-5 h-5 text-teal-600" />
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-bold">
@@ -199,7 +199,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
               <select
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                   isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
                 }`}
               >
@@ -219,7 +219,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
                 placeholder="Ex: Cheikh Oumar Sylla"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                   errors.name
                     ? 'border-rose-500'
                     : isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
@@ -235,7 +235,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
             <select
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+              className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                 isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
               }`}
             >
@@ -258,7 +258,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 aria-invalid={Boolean(errors.phone)}
-                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border font-mono transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border font-mono transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                   errors.phone
                     ? 'border-rose-500'
                     : isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
@@ -275,7 +275,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
                 placeholder="Ex: Bureau 204 - 2ème étage"
                 value={room}
                 onChange={(e) => setRoom(e.target.value)}
-                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${
                   errors.room
                     ? 'border-rose-500'
                     : isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
@@ -289,7 +289,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
           <div>
             <label className="block text-xs font-semibold mb-1.5 flex items-center justify-between">
               <span>Jours de vacation / consultation disponibles</span>
-              <span className="text-[10px] text-indigo-500 font-bold">{availableDays.length} jours actifs</span>
+              <span className="text-[10px] text-teal-600 font-bold">{availableDays.length} jours actifs</span>
             </label>
             <div className="flex gap-1.5">
               {DAYS_OF_WEEK.map((d) => {
@@ -301,7 +301,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
                     onClick={() => toggleDay(d.id)}
                     className={`flex-1 py-2 text-xs font-bold rounded-xl border transition ${
                       isActive
-                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+                        ? 'bg-teal-700 text-white border-teal-600/40 shadow-sm'
                         : isDark ? 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700' : 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -325,7 +325,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
                   aria-pressed={avatar === imgUrl}
                   onClick={() => setAvatar(imgUrl)}
                   className={`rounded-xl border-2 transition overflow-hidden ${
-                    avatar === imgUrl ? 'border-indigo-500 ring-2 ring-indigo-500/40 scale-105' : 'border-slate-700 opacity-60 hover:opacity-100'
+                    avatar === imgUrl ? 'border-teal-600/40 ring-2 ring-teal-500/25 scale-105' : 'border-slate-700 opacity-60 hover:opacity-100'
                   }`}
                 >
                   <SafeAvatar
@@ -355,7 +355,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-950/40 flex items-center justify-center gap-2 transition"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs shadow-lg shadow-slate-900/10 flex items-center justify-center gap-2 transition"
             >
               <Check className="w-4 h-4" />
               <span>{practitionerToEdit ? 'Mettre à jour' : 'Ajouter le praticien'}</span>

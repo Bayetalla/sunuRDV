@@ -247,7 +247,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
           <SafeAvatar
             src={activeDoctor.avatar}
             alt={activeDoctor.name}
-            className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover border-2 border-sky-500/40 shadow-lg shrink-0"
+            className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover border-2 border-teal-600/40 shadow-lg shrink-0"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -292,7 +292,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
             onClick={() => setActiveTab('consultations')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-bold transition flex items-center gap-2 ${
               activeTab === 'consultations'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-teal-700 text-white shadow-xs'
                 : `${textSecondary} ${inactiveHover}`
             }`}
           >
@@ -304,7 +304,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
             onClick={() => setActiveTab('services')}
             className={`px-3.5 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
               activeTab === 'services'
-                ? 'bg-emerald-600 text-white shadow'
+                ? 'bg-teal-700 text-white shadow'
                 : `${textSecondary} ${inactiveHover}`
             }`}
           >
@@ -323,7 +323,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
           <div className={`lg:col-span-5 min-w-0 p-4 sm:p-5 rounded-2xl border ${cardBg} space-y-4`}>
             <div className={`flex items-center justify-between border-b pb-3 ${theme.borderSubtle}`}>
               <h2 className={`font-bold text-sm ${textPrimary} flex items-center gap-2`}>
-                <Calendar className="w-4 h-4 text-sky-500" />
+                <Calendar className="w-4 h-4 text-teal-600" />
                 <span>File d'attente & Rendez-vous du jour</span>
               </h2>
               <span className={`text-xs font-medium ${theme.accentSky}`}>{myAppointments.length} prévus</span>
@@ -342,8 +342,8 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                       className={`p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between ${
                         isSelected
                           ? isDark
-                            ? 'bg-sky-950/60 border-sky-500 shadow-md ring-1 ring-sky-500/30'
-                            : 'bg-sky-50/90 border-sky-400 shadow-md ring-1 ring-sky-400/30'
+                            ? 'bg-teal-500/10 border-teal-600/40 shadow-md ring-1 ring-teal-500/25'
+                            : 'bg-teal-50/90 border-teal-600/40 shadow-md ring-1 ring-teal-500/25'
                           : `${subBg} hover:border-slate-400/50`
                       }`}
                     >
@@ -409,7 +409,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                   {currentApt.status !== 'in_progress' && currentApt.status !== 'completed' && (
                     <button
                       onClick={() => onUpdateStatus(currentApt.id, 'in_progress')}
-                      className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition"
+                      className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow transition"
                     >
                       <Play className="w-3.5 h-3.5" />
                       <span>Faire entrer</span>
@@ -418,7 +418,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                   {currentApt.status === 'in_progress' && (
                     <button
                       onClick={() => onUpdateStatus(currentApt.id, 'completed')}
-                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition"
+                      className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow transition"
                     >
                       <Check className="w-3.5 h-3.5" />
                       <span>Terminer la consultation</span>
@@ -449,7 +449,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className={`text-xs font-bold ${textPrimary} flex items-center gap-1.5`}>
-                    <FileText className="w-4 h-4 text-sky-500" />
+                    <FileText className="w-4 h-4 text-teal-600" />
                     <span>Observations Cliniques & Diagnostic</span>
                   </label>
                   {noteSaved && (
@@ -463,12 +463,12 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                   value={currentRecord.note}
                   onChange={(e) => handleUpdateRecordNote(e.target.value)}
                   placeholder="Antécédents, constantes (TA, pouls, glycémie), symptômes rapportés et diagnostic retenu..."
-                  className={`w-full p-3 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-sky-500 ${theme.inputBg}`}
+                  className={`w-full p-3 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
                 />
                 <div className="flex justify-end">
                   <button
                     onClick={handleSaveMedicalNote}
-                    className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow"
+                    className="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow"
                   >
                     <span>Consigner au dossier patient</span>
                   </button>
@@ -479,14 +479,14 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className={`text-xs font-bold ${textPrimary} flex items-center gap-1.5`}>
-                    <Pencil className="w-4 h-4 text-emerald-500" />
+                    <Pencil className="w-4 h-4 text-teal-600" />
                     <span>Prescription / Ordonnance numérique ({currentRecord.prescriptions.length} lignes)</span>
                   </h4>
                   {currentRecord.prescriptions.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setShowPrescriptionModal(true)}
-                      className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition"
+                      className="px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow transition"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Imprimer l'Ordonnance Officielle</span>
@@ -500,11 +500,11 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                     value={prescriptionItem}
                     onChange={(e) => setPrescriptionItem(e.target.value)}
                     placeholder="ex: Ciprofloxacine 500mg : 1 cp matin et soir pendant 5 jours..."
-                    className={`flex-1 p-2.5 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${theme.inputBg}`}
+                    className={`flex-1 p-2.5 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition"
+                    className="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition"
                   >
                     Ajouter
                   </button>
@@ -532,7 +532,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
             </div>
           ) : (
             <div className={`lg:col-span-7 p-12 rounded-2xl border ${cardBg} text-center space-y-3`}>
-              <Stethoscope className="w-12 h-12 text-sky-500 mx-auto opacity-50" />
+              <Stethoscope className="w-12 h-12 text-teal-600 mx-auto opacity-50" />
               <p className={`text-sm font-semibold ${textPrimary}`}>Sélectionnez un patient dans la file pour ouvrir son dossier.</p>
             </div>
           )}
@@ -565,7 +565,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
 
             <button
               onClick={handleOpenCreateModal}
-              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 transition self-start sm:self-auto"
+              className="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold shadow-lg shadow-slate-900/10 flex items-center justify-center gap-2 transition self-start sm:self-auto"
             >
               <Plus className="w-4 h-4" />
               <span>+ Proposer un nouvel acte</span>
@@ -582,7 +582,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                 value={serviceSearch}
                 onChange={(e) => setServiceSearch(e.target.value)}
                 placeholder="Rechercher par acte, mot-clé ou description..."
-                className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${theme.inputBg}`}
+                className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
               />
             </div>
 
@@ -593,7 +593,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                 onClick={() => setServiceFilter('my_services')}
                 className={`flex-1 py-1.5 rounded-lg font-bold transition text-center ${
                   serviceFilter === 'my_services'
-                    ? 'bg-emerald-600 text-white shadow'
+                    ? 'bg-teal-700 text-white shadow'
                     : `${textSecondary} hover:${textPrimary}`
                 }`}
               >
@@ -604,7 +604,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                 onClick={() => setServiceFilter('all')}
                 className={`flex-1 py-1.5 rounded-lg font-bold transition text-center ${
                   serviceFilter === 'all'
-                    ? 'bg-emerald-600 text-white shadow'
+                    ? 'bg-teal-700 text-white shadow'
                     : `${textSecondary} hover:${textPrimary}`
                 }`}
               >
@@ -617,7 +617,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className={`w-full px-3 py-2.5 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${theme.inputBg}`}
+                className={`w-full px-3 py-2.5 rounded-xl text-xs border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${theme.inputBg}`}
               >
                 <option value="all">Toutes les spécialités</option>
                 {uniqueCategories.map((cat) => (
@@ -659,7 +659,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                         </span>
                         <div className="flex items-center gap-1.5 text-xs font-mono">
                           <span className="flex items-center gap-1 text-slate-400">
-                            <Clock className="w-3.5 h-3.5 text-sky-400" />
+                            <Clock className="w-3.5 h-3.5 text-teal-600" />
                             <strong>{service.durationMinutes} min</strong>
                           </span>
                         </div>
@@ -697,11 +697,11 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                       <div className="mt-3 pt-3 border-t border-slate-800/40">
                         <div className="flex items-center justify-between mb-1.5">
                           <span className={`text-[11px] font-bold ${textSecondary} flex items-center gap-1`}>
-                            <Users className="w-3.5 h-3.5 text-sky-400" />
+                            <Users className="w-3.5 h-3.5 text-teal-600" />
                             <span>Praticiens habilités ({assignedPractitioners.length})</span>
                           </span>
                           {isOfferedByMe ? (
-                            <span className="text-[10px] font-bold text-emerald-500 flex items-center gap-1">
+                            <span className="text-[10px] font-bold text-teal-600 flex items-center gap-1">
                               <Check className="w-3 h-3 stroke-[3]" /> Actif dans mon offre
                             </span>
                           ) : (
@@ -716,7 +716,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                               key={prat.id}
                               className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] border ${
                                 prat.id === activeDoctor.id
-                                  ? isDark ? 'bg-sky-950/80 border-sky-500 text-sky-200' : 'bg-sky-100 border-sky-400 text-sky-800'
+                                  ? isDark ? 'bg-teal-500/10 border-teal-600/40 text-teal-300' : 'bg-teal-50 border-teal-600/40 text-teal-700'
                                   : isDark ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-200 border-slate-300 text-slate-700'
                               }`}
                             >
@@ -724,7 +724,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                                 src={prat.avatar}
                                 alt={prat.name}
                                 className="w-3.5 h-3.5 rounded-full object-cover"
-                                fallbackClassName="bg-sky-500/20 text-sky-500 text-[8px] font-bold"
+                                fallbackClassName="bg-teal-500/10 text-teal-600 text-[8px] font-bold"
                               />
                               <span className="font-semibold truncate max-w-[110px]">{prat.title} {prat.name.split(' ').slice(-1)}</span>
                             </div>
@@ -744,8 +744,8 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                               ? 'bg-rose-950/40 text-rose-300 border border-rose-800/60 hover:bg-rose-900/60'
                               : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
                             : isDark
-                              ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/80 hover:bg-emerald-900/80'
-                              : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                              ? 'bg-teal-500/10 text-teal-300 border border-teal-700/35 hover:bg-teal-500/12'
+                              : 'bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-50'
                         }`}
                       >
                         {isOfferedByMe ? (
@@ -800,7 +800,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                 </p>
                 <button
                   onClick={handleOpenCreateModal}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Créer une prestation</span>
@@ -881,15 +881,15 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
         >
           <div className="bg-white text-slate-900 fluid-modal-shell rounded-2xl max-w-xl w-full p-[var(--space-card)] shadow-2xl space-y-6 border border-slate-200 my-auto">
             {/* Header with clinic & doctor credentials */}
-            <div className="border-b-2 border-emerald-600 pb-4 flex items-start justify-between">
+            <div className="border-b-2 border-teal-600/40 pb-4 flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded border border-teal-200">
                   RÉPUBLIQUE DU SÉNÉGAL • ORDRE NATIONAL DES MÉDECINS
                 </span>
                 <h2 className="text-lg sm:text-xl font-black text-slate-900 mt-1">
                   {activeDoctor.title} {activeDoctor.name}
                 </h2>
-                <p className="text-xs font-semibold text-emerald-800">{activeDoctor.specialty}</p>
+                <p className="text-xs font-semibold text-teal-700">{activeDoctor.specialty}</p>
                 <p className="text-[11px] text-slate-500 mt-0.5">
                   Cabinet médical • Salle : {activeDoctor.room} • Tél : {activeDoctor.phone}
                 </p>
@@ -919,7 +919,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
 
             {/* Prescription Body (Rx) */}
             <div className="space-y-3 min-h-[140px]">
-              <div className="flex items-center gap-2 text-emerald-800 font-serif font-black text-xl italic border-b pb-1">
+              <div className="flex items-center gap-2 text-teal-700 font-serif font-black text-xl italic border-b pb-1">
                 <span>℞ Ordonnance Médicale</span>
               </div>
               <div className="space-y-3 pl-2">
@@ -938,8 +938,8 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                 <p>Valable dans toutes les pharmacies du Sénégal.</p>
               </div>
               <div className="text-center">
-                <div className="w-32 h-16 border border-dashed border-emerald-600/40 rounded-xl flex flex-col items-center justify-center p-1 bg-emerald-50/50">
-                  <span className="text-[9px] font-bold text-emerald-800 uppercase">Cachet & Signature</span>
+                <div className="w-32 h-16 border border-dashed border-teal-600/40 rounded-xl flex flex-col items-center justify-center p-1 bg-teal-50/50">
+                  <span className="text-[9px] font-bold text-teal-700 uppercase">Cachet & Signature</span>
                   <span className="text-[10px] font-serif italic text-emerald-900 mt-1">{activeDoctor.name}</span>
                 </div>
               </div>
@@ -956,7 +956,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                     message: `L'ordonnance officielle a été envoyée au patient (${currentApt.patientPhone}).`
                   });
                 }}
-                className="px-3.5 py-2 rounded-xl border border-emerald-300 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold transition flex items-center gap-1.5"
+                className="px-3.5 py-2 rounded-xl border border-teal-200 text-teal-700 bg-teal-50 hover:bg-teal-50 text-xs font-bold transition flex items-center gap-1.5"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Envoyer par WhatsApp</span>
@@ -971,7 +971,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                     message: `Ordonnance de ${currentApt.patientName} envoyée vers l'imprimante.`
                   });
                 }}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-950/40 transition flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs shadow-lg shadow-slate-900/10 transition flex items-center gap-1.5"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Imprimer l'ordonnance</span>

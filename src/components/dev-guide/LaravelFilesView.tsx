@@ -183,7 +183,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           onClick={() => setActiveViewMode('files')}
           className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
             activeViewMode === 'files'
-              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-950/40'
+              ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
               : `${textSecondary} hover:${textPrimary}`
           }`}
         >
@@ -195,11 +195,11 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           onClick={() => setActiveViewMode('matrix')}
           className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
             activeViewMode === 'matrix'
-              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-950/40'
+              ? 'bg-teal-700 text-white shadow-md shadow-slate-900/10'
               : `${textSecondary} hover:${textPrimary}`
           }`}
         >
-          <ShieldCheck className="w-4 h-4 text-emerald-300" />
+          <ShieldCheck className="w-4 h-4 text-teal-300" />
           <span>Matrice Séparation Routes ➔ Middlewares ➔ Contrôleurs</span>
         </button>
       </div>
@@ -211,12 +211,12 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           {/* Top Banner Context */}
           <div className={`border rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden transition ${
             isDark 
-              ? 'bg-gradient-to-r from-emerald-950/60 via-slate-900 to-teal-950/50 border-emerald-900/40 text-white' 
-              : 'bg-gradient-to-r from-emerald-50 via-teal-50/40 to-slate-50 border-emerald-200 text-slate-900 shadow-md'
+              ? 'bg-[#161c23] border-[#26303b] text-slate-100' 
+              : 'bg-white border-slate-200 text-slate-900 shadow-xs'
           }`}>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-600/40">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Architecture Laravel 12 • Livewire 3 • Tailwind CSS • React 18/19</span>
                 </div>
@@ -236,7 +236,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
                 <button
                   onClick={handleDownloadFullProjectZip}
                   disabled={isDownloadingZip}
-                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/30 transition cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-700 active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-slate-900/10 transition cursor-pointer"
                 >
                   <FileArchive className="w-4 h-4" />
                   <span>{isDownloadingZip ? 'Génération de l\'archive ZIP...' : 'Télécharger Projet Complet (.zip)'}</span>
@@ -246,7 +246,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
                   onClick={handleDownloadFullProjectBundleText}
                   className={`px-5 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition hover:scale-[1.02] cursor-pointer ${subBg} ${textPrimary}`}
                 >
-                  <FileText className="w-4 h-4 text-emerald-500" />
+                  <FileText className="w-4 h-4 text-teal-600" />
                   <span>Télécharger Fichier Unique (.txt)</span>
                 </button>
               </div>
@@ -260,15 +260,15 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           onClick={() => { setSelectedSpace('public'); setSelectedFileIndex(0); }}
           className={`p-5 rounded-2xl border transition cursor-pointer hover:shadow-lg ${
             selectedSpace === 'public'
-              ? 'border-emerald-500 ring-2 ring-emerald-500/30 ' + (isDark ? 'bg-emerald-950/30' : 'bg-emerald-50/70')
-              : cardBg + ' hover:border-emerald-400/40'
+              ? 'border-teal-600/40 ring-2 ring-teal-500/25 ' + (isDark ? 'bg-teal-500/10' : 'bg-teal-50/70')
+              : cardBg + ' hover:border-teal-600/40'
           }`}
         >
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300 flex items-center justify-center font-bold">
               <Globe className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300">
               routes/public.php
             </span>
           </div>
@@ -276,7 +276,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           <p className={`text-xs mt-1 leading-relaxed ${textSecondary}`}>
             Vitrine sans compte, tunnel Livewire multi-étapes et widget React de sélection tactile de créneaux.
           </p>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+          <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
             <span>Voir les fichiers</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </div>
@@ -287,15 +287,15 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           onClick={() => { setSelectedSpace('client'); setSelectedFileIndex(0); }}
           className={`p-5 rounded-2xl border transition cursor-pointer hover:shadow-lg ${
             selectedSpace === 'client'
-              ? 'border-sky-500 ring-2 ring-sky-500/30 ' + (isDark ? 'bg-sky-950/30' : 'bg-sky-50/70')
-              : cardBg + ' hover:border-sky-400/40'
+              ? 'border-teal-600/40 ring-2 ring-teal-500/25 ' + (isDark ? 'bg-teal-500/10' : 'bg-teal-50/70')
+              : cardBg + ' hover:border-teal-600/40'
           }`}
         >
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-950/80 dark:text-sky-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300 flex items-center justify-center font-bold">
               <UserCheck className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300">
               routes/client.php
             </span>
           </div>
@@ -303,7 +303,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           <p className={`text-xs mt-1 leading-relaxed ${textSecondary}`}>
             Connexion par OTP SMS Sénégal (+221), historique, ticket LiveQueueTicket React avec compte à rebours et QR code.
           </p>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-sky-600 dark:text-sky-400">
+          <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
             <span>Voir les fichiers</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </div>
@@ -314,15 +314,15 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           onClick={() => { setSelectedSpace('admin'); setSelectedFileIndex(0); }}
           className={`p-5 rounded-2xl border transition cursor-pointer hover:shadow-lg ${
             selectedSpace === 'admin'
-              ? 'border-purple-500 ring-2 ring-purple-500/30 ' + (isDark ? 'bg-purple-950/30' : 'bg-purple-50/70')
-              : cardBg + ' hover:border-purple-400/40'
+              ? 'border-teal-600/40 ring-2 ring-teal-500/25 ' + (isDark ? 'bg-teal-500/10' : 'bg-teal-50/70')
+              : cardBg + ' hover:border-teal-600/40'
           }`}
         >
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950/80 dark:text-purple-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300 flex items-center justify-center font-bold">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300">
               routes/admin.php
             </span>
           </div>
@@ -330,7 +330,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           <p className={`text-xs mt-1 leading-relaxed ${textSecondary}`}>
             Agenda clinique avec Toast notification en temps réel, caisse en FCFA, et SuperAdmin multi-cliniques.
           </p>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-purple-600 dark:text-purple-400">
+          <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
             <span>Voir les fichiers</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </div>
@@ -343,7 +343,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
         <div className={`lg:col-span-4 min-w-0 rounded-3xl p-4 sm:p-5 border space-y-4 shadow-sm ${cardBg}`}>
           <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <FolderTree className="w-4 h-4 text-emerald-500" />
+              <FolderTree className="w-4 h-4 text-teal-600" />
               <h2 className={`font-bold text-sm ${textPrimary}`}>Explorateur de Code</h2>
             </div>
             <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${subBg} ${textSecondary}`}>
@@ -369,7 +369,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
                     }}
                     className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition text-left cursor-pointer ${
                       isCurrent
-                        ? 'bg-emerald-600 text-white shadow-sm'
+                        ? 'bg-teal-700 text-white shadow-sm'
                         : `${subBg} ${textSecondary} hover:${textPrimary}`
                     }`}
                   >
@@ -414,7 +414,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition cursor-pointer shrink-0 ${
                   selectedCategory === cat
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-teal-700 text-white'
                     : `${subBg} ${textSecondary} hover:${textPrimary}`
                 }`}
               >
@@ -433,14 +433,14 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
                   onClick={() => setSelectedFileIndex(idx)}
                   className={`p-3 rounded-xl border cursor-pointer transition flex items-center justify-between ${
                     isSelected
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-950 dark:text-white shadow-sm ring-1 ring-emerald-500/30'
+                      ? 'bg-teal-50 dark:bg-teal-500/10 border-teal-600/40 text-emerald-950 dark:text-white shadow-sm ring-1 ring-teal-500/25'
                       : `${subBg} hover:border-slate-400 dark:hover:border-slate-700`
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <FileCode className={`w-4 h-4 shrink-0 ${isSelected ? 'text-emerald-500' : 'text-slate-400'}`} />
+                    <FileCode className={`w-4 h-4 shrink-0 ${isSelected ? 'text-teal-600' : 'text-slate-400'}`} />
                     <div className="min-w-0">
-                      <div className={`text-xs font-mono font-bold truncate ${isSelected ? 'text-emerald-600 dark:text-emerald-400' : textPrimary}`}>
+                      <div className={`text-xs font-mono font-bold truncate ${isSelected ? 'text-teal-700 dark:text-teal-300' : textPrimary}`}>
                         {file.path}
                       </div>
                       <span className={`text-[10px] block truncate ${textSecondary}`}>
@@ -450,8 +450,8 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
                   </div>
 
                   <span className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded shrink-0 ${
-                    file.language === 'php' ? 'bg-indigo-500/20 text-indigo-500 dark:text-indigo-400' :
-                    file.language === 'tsx' || file.language === 'javascript' ? 'bg-sky-500/20 text-sky-500 dark:text-sky-400' :
+                    file.language === 'php' ? 'bg-teal-500/10 text-teal-600 dark:text-teal-300' :
+                    file.language === 'tsx' || file.language === 'javascript' ? 'bg-teal-500/10 text-teal-600 dark:text-teal-300' :
                     file.language === 'json' ? 'bg-amber-500/20 text-amber-500 dark:text-amber-400' :
                     file.language === 'html' ? 'bg-orange-500/20 text-orange-500 dark:text-orange-400' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
                   }`}>
@@ -469,10 +469,10 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           <div className={`p-4 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${subBg}`}>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-sm font-bold text-teal-700 dark:text-teal-300">
                   {activeFile.path}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-slate-800 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 dark:bg-slate-800 dark:text-teal-300 border border-teal-200 dark:border-slate-700">
                   {activeFile.spaceLabel}
                 </span>
               </div>
@@ -484,7 +484,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => handleCopyCode(activeFile.code)}
-                className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
               >
                 {copiedFile ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedFile ? 'Copié !' : 'Copier'}</span>
@@ -513,7 +513,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
               Total : {activeFile.code.split('\n').length} lignes • Encodage : UTF-8 (Compatible Laravel 12 & Sail/Docker)
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold font-mono flex items-center gap-1">
+              <span className="text-teal-700 dark:text-teal-300 font-semibold font-mono flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Livewire 3 + React + Tailwind
               </span>

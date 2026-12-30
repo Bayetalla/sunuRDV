@@ -147,8 +147,8 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
       {/* Top Banner Context */}
       <div className={`fluid-card border ${cardBg} flex flex-col md:flex-row md:items-center justify-between gap-4`}>
         <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-          <div className="h-[clamp(3rem,2.6rem+1.5vw,4rem)] w-[clamp(3rem,2.6rem+1.5vw,4rem)] rounded-xl sm:rounded-2xl bg-purple-500/10 text-purple-500 border border-purple-500/30 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-[clamp(1.5rem,1.25rem+0.8vw,2rem)] h-[clamp(1.5rem,1.25rem+0.8vw,2rem)] text-purple-500" />
+          <div className="h-[clamp(3rem,2.6rem+1.5vw,4rem)] w-[clamp(3rem,2.6rem+1.5vw,4rem)] rounded-xl sm:rounded-2xl bg-teal-500/10 text-teal-600 border border-teal-600/40 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-[clamp(1.5rem,1.25rem+0.8vw,2rem)] h-[clamp(1.5rem,1.25rem+0.8vw,2rem)] text-teal-600" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -172,7 +172,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('tenants')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'tenants' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
+              activeTab === 'tenants' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
             }`}
           >
             Cliniques ({tenants.length})
@@ -181,7 +181,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('subscriptions')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'subscriptions' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
+              activeTab === 'subscriptions' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
             }`}
           >
             Abonnements SaaS FCFA
@@ -190,7 +190,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
             type="button"
             onClick={() => setActiveTab('infrastructure')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'infrastructure' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
+              activeTab === 'infrastructure' ? 'bg-teal-700 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
             }`}
           >
             Infra & Queues
@@ -208,7 +208,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
 
         <div className={`p-4 sm:p-5 rounded-xl border ${cardBg}`}>
           <span className={`text-xs lg:text-sm font-semibold ${textSecondary}`}>MRR SaaS (Revenu Mensuel)</span>
-          <div className="text-xl lg:text-2xl font-black font-mono tracking-tight mt-1.5 text-purple-600 dark:text-purple-400">
+          <div className="text-xl lg:text-2xl font-black font-mono tracking-tight mt-1.5 text-teal-700 dark:text-teal-300">
             {totalMRR.toLocaleString('fr-FR')} FCFA
           </div>
           <span className={`text-[11px] lg:text-xs mt-1 inline-block ${textSecondary}`}>
@@ -237,7 +237,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
             <button
               type="button"
               onClick={() => setIsOnboardModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition shadow-xs self-start sm:self-auto flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold transition shadow-xs self-start sm:self-auto flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Onboarder nouvelle clinique</span>
@@ -255,7 +255,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                       src={t.logo}
                       alt={t.name}
                       className={`w-12 h-12 rounded-xl object-cover border shrink-0 ${theme.borderSubtle}`}
-                      fallbackClassName="bg-purple-600/20 text-purple-500 text-xs font-bold"
+                      fallbackClassName="bg-teal-500/10 text-teal-600 text-xs font-bold"
                     />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -269,7 +269,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 justify-between sm:justify-end w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-700/30">
-                    <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400">
+                    <span className="text-xs font-mono font-bold text-teal-700 dark:text-teal-300">
                       {planPrice.toLocaleString('fr-FR')} FCFA/m
                     </span>
                     <span className={`text-[10px] px-2 py-0.5 rounded font-bold border ${theme.badgeSuccess}`}>
@@ -286,7 +286,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                           message: `Administration ouverte pour ${t.name}.`,
                         });
                       }}
-                      className={`text-xs px-2.5 py-1 rounded border transition ${subBg} ${textPrimary} hover:border-purple-500 hover:bg-purple-600/10 font-semibold`}
+                      className={`text-xs px-2.5 py-1 rounded border transition ${subBg} ${textPrimary} hover:border-teal-600/40 hover:bg-teal-500/10 font-semibold`}
                     >
                       Gérer
                     </button>
@@ -312,11 +312,11 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
               </ul>
             </div>
 
-            <div className={`p-4 rounded-xl border border-purple-500/50 space-y-2 relative ${
-              isDark ? 'bg-purple-950/20' : 'bg-purple-50/60'
+            <div className={`p-4 rounded-xl border border-teal-600/40 space-y-2 relative ${
+              isDark ? 'bg-teal-500/10' : 'bg-teal-50/60'
             }`}>
-              <span className="absolute top-2 right-2 text-[10px] bg-purple-600 text-white font-bold px-2 py-0.5 rounded">Recommandé</span>
-              <span className="text-xs font-bold text-purple-700 dark:text-purple-300 uppercase">Clinique Pro</span>
+              <span className="absolute top-2 right-2 text-[10px] bg-teal-700 text-white font-bold px-2 py-0.5 rounded">Recommandé</span>
+              <span className="text-xs font-bold text-teal-700 dark:text-teal-300 uppercase">Clinique Pro</span>
               <div className={`text-xl font-black font-mono ${textPrimary}`}>50 000 FCFA <span className={`text-xs ${textSecondary}`}>/mois</span></div>
               <ul className={`text-xs ${textSecondary} space-y-1 pt-2 border-t ${theme.borderSubtle}`}>
                 <li>• Jusqu'à 5 praticiens</li>
@@ -343,7 +343,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className={`text-base font-bold ${textPrimary} flex items-center gap-2`}>
-                <Server className="w-4 h-4 text-purple-500" />
+                <Server className="w-4 h-4 text-teal-600" />
                 <span>Supervision Infrastructure & Queues Laravel 12</span>
               </h2>
               <p className={`text-xs ${textSecondary}`}>
@@ -360,18 +360,18 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                   message: 'Aperçu de 2 jobs WhatsApp traités (aucun worker backend connecté dans la démo).',
                 });
               }}
-              className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
+              className="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Tester exécution Queue Worker</span>
             </button>
           </div>
 
-          <div className="bg-slate-950 p-4 rounded-xl font-mono text-xs text-emerald-300 border border-slate-800 space-y-2 overflow-x-auto">
+          <div className="bg-slate-950 p-4 rounded-xl font-mono text-xs text-teal-300 border border-slate-800 space-y-2 overflow-x-auto">
             <div># Traitement asynchrone des messages WhatsApp et SMS</div>
             <div>php artisan queue:work --queue=whatsapp,sms,default --tries=3</div>
             <div className="text-slate-400">[2026-09-30 09:30:12] Processing: App\Jobs\SendAppointmentReminderJob</div>
-            <div className="text-emerald-400">[2026-09-30 09:30:13] Processed:  App\Jobs\SendAppointmentReminderJob (124ms)</div>
+            <div className="text-teal-600">[2026-09-30 09:30:13] Processed:  App\Jobs\SendAppointmentReminderJob (124ms)</div>
           </div>
         </div>
       )}
@@ -393,8 +393,8 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                 <SafeAvatar
                   src={newClinicLogo}
                   alt={newClinicName || 'Nouvel établissement'}
-                  className="w-11 h-11 rounded-xl object-cover border border-purple-500/30 shrink-0"
-                  fallbackClassName="bg-purple-500/15 text-purple-500 text-xs font-bold"
+                  className="w-11 h-11 rounded-xl object-cover border border-teal-600/40 shrink-0"
+                  fallbackClassName="bg-teal-500/10 text-teal-600 text-xs font-bold"
                 />
                 <div className="min-w-0">
                   <h3 id="onboard-modal-title" className={`text-base font-bold ${textPrimary}`}>
@@ -431,7 +431,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                   placeholder="Ex: Polyclinique Cheikh Anta Diop"
                   value={newClinicName}
                   onChange={(e) => setNewClinicName(e.target.value)}
-                  className={`w-full rounded-xl px-3.5 py-2.5 border focus:outline-none focus:ring-2 focus:ring-purple-500 transition ${theme.inputBg}`}
+                  className={`w-full rounded-xl px-3.5 py-2.5 border focus:outline-none focus:ring-2 focus:ring-teal-500/25 transition ${theme.inputBg}`}
                 />
               </div>
 
@@ -507,7 +507,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                         aria-pressed={newClinicLogo === photoUrl}
                         onClick={() => setNewClinicLogo(photoUrl)}
                         className={`w-9 h-9 rounded-lg overflow-hidden border-2 transition ${
-                          newClinicLogo === photoUrl ? 'border-purple-500 ring-2 ring-purple-500/40 scale-105' : 'border-slate-700/50 opacity-70 hover:opacity-100'
+                          newClinicLogo === photoUrl ? 'border-teal-600/40 ring-2 ring-teal-500/25 scale-105' : 'border-slate-700/50 opacity-70 hover:opacity-100'
                         }`}
                       >
                         <SafeAvatar src={photoUrl} alt={`Établissement ${idx + 1}`} className="w-full h-full object-cover" />
@@ -543,7 +543,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-950/40 transition flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white font-bold text-xs shadow-lg shadow-slate-900/10 transition flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Créer et Activer la Clinique</span>

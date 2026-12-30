@@ -123,27 +123,27 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             role={toast.type === 'warning' ? 'alert' : 'status'}
             className={`pointer-events-auto rounded-2xl p-4 shadow-2xl backdrop-blur-md border text-xs flex items-start gap-3.5 transition-all duration-300 animate-slideUp ${
               toast.type === 'appointment'
-                ? 'bg-slate-900/95 text-white border-emerald-500/80 shadow-emerald-950/40 ring-1 ring-emerald-500/50'
+                ? 'bg-slate-900/95 text-white border-teal-600/40 shadow-slate-900/10 ring-1 ring-teal-500/25'
                 : toast.type === 'whatsapp'
-                ? 'bg-slate-900/95 text-white border-emerald-500/50 shadow-emerald-950/40'
+                ? 'bg-slate-900/95 text-white border-teal-600/40 shadow-slate-900/10'
                 : toast.type === 'success'
-                ? 'bg-slate-900/95 text-white border-emerald-500/50 shadow-emerald-950/30'
+                ? 'bg-slate-900/95 text-white border-teal-600/40 shadow-slate-900/10'
                 : toast.type === 'warning'
-                ? 'bg-slate-900/95 text-white border-amber-500/50 shadow-amber-950/30'
-                : 'bg-slate-900/95 text-white border-sky-500/50 shadow-sky-950/30'
+                ? 'bg-slate-900/95 text-white border-amber-500/50 shadow-slate-900/10'
+                : 'bg-slate-900/95 text-white border-teal-600/40 shadow-slate-900/10'
             }`}
           >
             <div className="mt-0.5 shrink-0">
               {toast.type === 'appointment' ? (
-                <div className="p-2 rounded-xl bg-emerald-500 text-white shadow-md">
+                <div className="p-2 rounded-xl bg-teal-700 text-white shadow-md">
                   <CalendarCheck2 className="w-5 h-5" />
                 </div>
               ) : toast.type === 'whatsapp' ? (
-                <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+                <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600">
                   <MessageSquare className="w-4 h-4" />
                 </div>
               ) : toast.type === 'success' ? (
-                <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+                <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
               ) : toast.type === 'warning' ? (
@@ -151,7 +151,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   <AlertCircle className="w-4 h-4" />
                 </div>
               ) : (
-                <div className="p-2 rounded-xl bg-sky-500/20 text-sky-400">
+                <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600">
                   <Info className="w-4 h-4" />
                 </div>
               )}
@@ -161,7 +161,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-extrabold text-sm tracking-tight text-white">{toast.title}</span>
                 {toast.type === 'appointment' && (
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 uppercase">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/30 text-teal-300 border border-teal-600/40 uppercase">
                     Temps Réel
                   </span>
                 )}
@@ -177,7 +177,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                       toast.action?.onClick();
                       removeToast(toast.id);
                     }}
-                    className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition shadow-xs"
+                    className="px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-[11px] font-bold transition shadow-xs"
                   >
                     {toast.action.label}
                   </button>

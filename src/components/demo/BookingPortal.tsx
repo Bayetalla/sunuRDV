@@ -446,9 +446,9 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
       {/* Route URL Simulator Badge */}
       <div className={`rounded-xl px-4 py-2.5 flex items-center justify-between text-xs transition border ${subBg}`}>
         <div className="flex items-center gap-2 min-w-0">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <span className="h-2 w-2 rounded-full bg-teal-700 animate-pulse shrink-0" />
           <span className={`font-mono hidden sm:inline ${textSecondary}`}>URL publique :</span>
-          <span className="bg-emerald-500/10 text-emerald-500 font-mono px-2 py-0.5 rounded border border-emerald-500/20 font-semibold truncate">
+          <span className="bg-teal-500/10 text-teal-600 font-mono px-2 py-0.5 rounded border border-teal-600/40 font-semibold truncate">
             https://sunurdv.sn/e/{tenant.slug}
           </span>
         </div>
@@ -461,23 +461,23 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
           <SafeAvatar
             src={tenant.logo}
             alt={tenant.name}
-            className="h-[clamp(3.5rem,3rem+2vw,5rem)] w-[clamp(3.5rem,3rem+2vw,5rem)] rounded-2xl object-cover border border-emerald-500/30 shadow-md shrink-0"
-            fallbackClassName="bg-emerald-500/15 text-emerald-500 text-lg font-bold"
+            className="h-[clamp(3.5rem,3rem+2vw,5rem)] w-[clamp(3.5rem,3rem+2vw,5rem)] rounded-2xl object-cover border border-teal-600/40 shadow-md shrink-0"
+            fallbackClassName="bg-teal-500/10 text-teal-600 text-lg font-bold"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className={`fluid-title font-black tracking-tight ${textPrimary}`}>{tenant.name}</h1>
-              <span className="text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+              <span className="text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-700 dark:text-teal-600 border border-teal-600/40 whitespace-nowrap">
                 Établissement Agréé Sénégal
               </span>
             </div>
             <p className={`text-xs sm:text-sm lg:text-base mt-1 max-w-xl ${textSecondary}`}>{tenant.tagline}</p>
             <div className="flex flex-wrap items-center gap-3 mt-2 text-xs lg:text-sm">
               <span className={`flex items-center gap-1.5 ${textSecondary}`}>
-                <MapPin className="w-3.5 h-3.5 text-emerald-500" /> {tenant.address}, {tenant.city}
+                <MapPin className="w-3.5 h-3.5 text-teal-600" /> {tenant.address}, {tenant.city}
               </span>
               <span className={`flex items-center gap-1.5 font-mono ${textSecondary}`}>
-                <Phone className="w-3.5 h-3.5 text-emerald-500" /> {tenant.phone}
+                <Phone className="w-3.5 h-3.5 text-teal-600" /> {tenant.phone}
               </span>
             </div>
           </div>
@@ -515,7 +515,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
             <div className={`rounded-xl p-3 sm:p-4 border shadow-sm transition ${subBg}`}>
               <div className="flex sm:hidden items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="h-6 w-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">
+                  <span className="h-6 w-6 rounded-full bg-teal-700 text-white font-bold text-xs flex items-center justify-center">
                     {step}
                   </span>
                   <span className={`text-xs font-bold ${textPrimary}`}>
@@ -531,7 +531,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                       key={s}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         s === step
-                          ? 'w-6 bg-emerald-500'
+                          ? 'w-6 bg-teal-700'
                           : s < step
                           ? 'w-2 bg-emerald-600/60'
                           : isDark
@@ -565,7 +565,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                       <span
                         className={`h-6 w-6 rounded-full flex items-center justify-center font-bold text-xs transition ${
                           step >= s.num
-                            ? 'bg-emerald-600 text-white shadow-sm'
+                            ? 'bg-teal-700 text-white shadow-sm'
                             : isDark
                             ? 'bg-slate-800 text-slate-500'
                             : 'bg-slate-200 text-slate-500'
@@ -589,7 +589,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   <h2 className={`text-lg font-bold ${textPrimary}`}>1. Choisissez un motif de consultation ou acte</h2>
                   <p className={`text-xs ${textSecondary}`}>Tarifs officiels en Francs CFA (XOF) et praticiens disponibles</p>
                 </div>
-                <span className="text-xs font-mono font-bold text-emerald-500">
+                <span className="text-xs font-mono font-bold text-teal-600">
                   {filteredServices.length} prestation(s) trouvée(s)
                 </span>
               </div>
@@ -603,7 +603,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                     placeholder="Rechercher un acte (ex: Médecine Générale, Échographie, Cardiologie...)"
                     value={serviceSearch}
                     onChange={(e) => setServiceSearch(e.target.value)}
-                    className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${inputBg}`}
+                    className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-teal-500/25 ${inputBg}`}
                   />
                 </div>
 
@@ -613,7 +613,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                     onClick={() => setServiceCategory('all')}
                     className={`px-3 py-1.5 rounded-xl font-semibold transition shrink-0 border ${
                       serviceCategory === 'all'
-                        ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                        ? 'bg-teal-700 text-white border-teal-600/40 shadow-sm'
                         : `${subBg} ${textSecondary} ${inactiveHover}`
                     }`}
                   >
@@ -626,7 +626,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                       onClick={() => setServiceCategory(cat)}
                       className={`px-3 py-1.5 rounded-xl font-semibold transition shrink-0 border ${
                         serviceCategory === cat
-                          ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                          ? 'bg-teal-700 text-white border-teal-600/40 shadow-sm'
                           : `${subBg} ${textSecondary} ${inactiveHover}`
                       }`}
                     >
@@ -655,15 +655,15 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                         }}
                         className={`p-4 rounded-xl border text-left cursor-pointer transition flex flex-col justify-between ${
                           isSelected
-                            ? 'bg-emerald-500/15 border-emerald-500 shadow-md ring-1 ring-emerald-500/50'
+                            ? 'bg-teal-500/10 border-teal-600/40 shadow-md ring-1 ring-teal-500/25'
                             : `${subBg} hover:border-slate-500/50`
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-semibold text-emerald-500">{svc.category}</span>
+                            <span className="text-xs font-semibold text-teal-600">{svc.category}</span>
                             <span className={`text-xs flex items-center gap-1 font-mono ${textSecondary}`}>
-                              <Clock className="w-3 h-3 text-sky-400" /> {svc.durationMinutes} min
+                              <Clock className="w-3 h-3 text-teal-600" /> {svc.durationMinutes} min
                             </span>
                           </div>
                           <h3 className={`font-bold text-sm mt-1 ${textPrimary}`}>{svc.name}</h3>
@@ -711,7 +711,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                         onClick={() => setSelectedPractitionerId(doc.id)}
                         className={`p-3.5 rounded-xl border text-left cursor-pointer flex items-center gap-3 transition ${
                           isDocActive
-                            ? 'bg-emerald-500/15 border-emerald-500 shadow-sm ring-1 ring-emerald-500/50'
+                            ? 'bg-teal-500/10 border-teal-600/40 shadow-sm ring-1 ring-teal-500/25'
                             : `${subBg} hover:border-slate-500/50`
                         }`}
                       >
@@ -725,8 +725,8 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                             {doc.title} {doc.name}
                           </h4>
                           <p className={`text-[11px] ${textSecondary} truncate`}>{doc.specialty}</p>
-                          <span className="text-[10px] text-emerald-500 font-medium flex items-center gap-1 mt-0.5">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> {doc.room}
+                          <span className="text-[10px] text-teal-600 font-medium flex items-center gap-1 mt-0.5">
+                            <span className="h-1.5 w-1.5 rounded-full bg-teal-700" /> {doc.room}
                           </span>
                         </div>
                       </button>
@@ -740,7 +740,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   type="button"
                   disabled={!canProceedToStep2}
                   onClick={() => setStep(2)}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-900/30 transition"
+                  className="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-slate-900/10 transition"
                 >
                   <span>Continuer : Date & Heure</span>
                   <ArrowRight className="w-4 h-4" />
@@ -771,7 +771,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                     min={todayISO}
                     max={maxDateISO}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition border ${inputBg}`}
+                    className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/25 transition border ${inputBg}`}
                   />
 
                   {closedHoliday && (
@@ -813,7 +813,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   )}
 
                   <div className={`p-3.5 rounded-xl border text-xs space-y-1 ${subBg}`}>
-                    <span className="font-semibold text-emerald-500">Contrôle anti-doublon actif :</span>
+                    <span className="font-semibold text-teal-600">Contrôle anti-doublon actif :</span>
                     <p className={textSecondary}>
                       Les dates passées, jours fériés du Sénégal, horaires fermés et créneaux déjà réservés (avec calcul de chevauchement de durée) sont désactivés en temps réel.
                     </p>
@@ -822,7 +822,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
 
                 <div className="md:col-span-7 space-y-4">
                   <div>
-                    <span className="text-xs font-bold mb-2 text-sky-500 flex items-center gap-1.5">
+                    <span className="text-xs font-bold mb-2 text-teal-600 flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" /> Matinée (08h30 - 12h00) :
                     </span>
                     <div className="fluid-grid-slots">
@@ -842,8 +842,8 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                                   ? 'bg-slate-900/40 border-slate-800/60 text-slate-600 line-through cursor-not-allowed'
                                   : 'bg-slate-100 border-slate-200 text-slate-400 line-through cursor-not-allowed'
                                 : isTimeSelected
-                                ? 'bg-emerald-600 text-white border-emerald-500 shadow-md font-bold ring-2 ring-emerald-500/30'
-                                : `${subBg} hover:border-emerald-500/60 ${textSecondary} ${inactiveHover}`
+                                ? 'bg-teal-700 text-white border-teal-600/40 shadow-md font-bold ring-2 ring-teal-500/25'
+                                : `${subBg} hover:border-teal-600/40 ${textSecondary} ${inactiveHover}`
                             }`}
                           >
                             {time}
@@ -874,8 +874,8 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                                   ? 'bg-slate-900/40 border-slate-800/60 text-slate-600 line-through cursor-not-allowed'
                                   : 'bg-slate-100 border-slate-200 text-slate-400 line-through cursor-not-allowed'
                                 : isTimeSelected
-                                ? 'bg-emerald-600 text-white border-emerald-500 shadow-md font-bold ring-2 ring-emerald-500/30'
-                                : `${subBg} hover:border-emerald-500/60 ${textSecondary} ${inactiveHover}`
+                                ? 'bg-teal-700 text-white border-teal-600/40 shadow-md font-bold ring-2 ring-teal-500/25'
+                                : `${subBg} hover:border-teal-600/40 ${textSecondary} ${inactiveHover}`
                             }`}
                           >
                             {time}
@@ -895,7 +895,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                           baseDate.setUTCDate(baseDate.getUTCDate() + 1);
                           setSelectedDate(getNextAvailableDateISO(tenant, activePractitioner, holidays, baseDate));
                         }}
-                        className="text-emerald-500 font-bold hover:underline shrink-0"
+                        className="text-teal-600 font-bold hover:underline shrink-0"
                       >
                         Prochaine date disponible
                       </button>
@@ -916,7 +916,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   type="button"
                   disabled={!canProceedToStep3}
                   onClick={() => setStep(3)}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-900/30 transition"
+                  className="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-slate-900/10 transition"
                 >
                   <span>Continuer : Coordonnées</span>
                   <ArrowRight className="w-4 h-4" />
@@ -947,7 +947,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                     placeholder="Ex: Moussa Diop, Mariama Sow"
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
-                    className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition border ${inputBg}`}
+                    className={`w-full rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/25 transition border ${inputBg}`}
                   />
                 </div>
 
@@ -964,7 +964,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <div className={`border rounded-xl px-3 py-2.5 flex items-center text-xs font-mono font-bold text-emerald-500 shrink-0 ${subBg}`}>
+                      <div className={`border rounded-xl px-3 py-2.5 flex items-center text-xs font-mono font-bold text-teal-600 shrink-0 ${subBg}`}>
                         +221
                       </div>
                       <input
@@ -974,14 +974,14 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                         value={patientPhone}
                         aria-invalid={!phoneIsValid && patientPhone.length > 0}
                         onChange={(e) => handlePhoneChange(e.target.value)}
-                        className={`flex-1 min-w-0 rounded-xl px-3 sm:px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500 transition border ${inputBg}`}
+                        className={`flex-1 min-w-0 rounded-xl px-3 sm:px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500/25 transition border ${inputBg}`}
                       />
                       {!otpVerified && (
                         <button
                           type="button"
                           onClick={handleSendOtp}
                           disabled={!phoneIsValid}
-                          className="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold text-xs transition whitespace-nowrap shadow-sm"
+                          className="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs transition whitespace-nowrap shadow-sm"
                         >
                           Envoyer OTP (démo)
                         </button>
@@ -992,7 +992,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                         type="button"
                         onClick={handleSendOtp}
                         disabled={!phoneIsValid}
-                        className="sm:hidden w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold text-xs transition shadow-sm"
+                        className="sm:hidden w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs transition shadow-sm"
                       >
                         Envoyer code OTP (démo)
                       </button>
@@ -1004,13 +1004,13 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                 </div>
 
                 {otpSent && !otpVerified && (
-                  <div className={`p-4 rounded-xl border space-y-3 animate-fadeIn ${subBg} border-blue-500/50`}>
+                  <div className={`p-4 rounded-xl border space-y-3 animate-fadeIn ${subBg} border-teal-600/40`}>
                     <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-1 text-xs">
-                      <span className="text-blue-500 dark:text-blue-400 font-semibold flex items-center gap-1.5 truncate">
-                        <Smartphone className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span className="text-teal-600 dark:text-teal-600 font-semibold flex items-center gap-1.5 truncate">
+                        <Smartphone className="w-4 h-4 text-teal-600 shrink-0" />
                         Simulation OTP pour +221 {cleanPhoneDigits} :
                       </span>
-                      <span className="bg-blue-500/15 text-blue-600 dark:text-blue-300 px-2 py-0.5 rounded font-mono text-[11px] font-bold self-start xs:self-auto">
+                      <span className="bg-teal-500/10 text-teal-700 dark:text-teal-300 px-2 py-0.5 rounded font-mono text-[11px] font-bold self-start xs:self-auto">
                         Code démo : {simulatedOtpCode}
                       </span>
                     </div>
@@ -1029,7 +1029,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                       <button
                         type="button"
                         onClick={handleVerifyOtp}
-                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm"
+                        className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold transition shadow-sm"
                       >
                         Valider le code
                       </button>
@@ -1038,7 +1038,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                 )}
 
                 {otpVerified && (
-                  <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                  <div className="p-3.5 rounded-xl bg-teal-500/10 border border-teal-600/40 flex items-center gap-2 text-xs text-teal-700 dark:text-teal-600 font-medium">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>Numéro {formatSenegalPhone(patientPhone)} vérifié (simulation locale).</span>
                   </div>
@@ -1090,7 +1090,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                     setStep(4);
                   }}
                   disabled={!patientName.trim() || !phoneIsValid}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-900/30 transition"
+                  className="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-slate-900/10 transition"
                 >
                   <span>Continuer : Mode de Paiement</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1120,7 +1120,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                 </div>
                 <div className={`flex justify-between gap-2 ${textSecondary}`}>
                   <span>Créneau :</span>
-                  <span className="font-bold text-emerald-500 font-mono text-right">
+                  <span className="font-bold text-teal-600 font-mono text-right">
                     {selectedDate} à {selectedTime} (Dakar)
                   </span>
                 </div>
@@ -1142,13 +1142,13 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   onClick={() => setPaymentMethod('on_site')}
                   className={`w-full p-4 rounded-xl border text-left cursor-pointer flex items-center justify-between gap-3 transition ${
                     paymentMethod === 'on_site'
-                      ? 'bg-emerald-500/15 border-emerald-500 shadow-sm ring-1 ring-emerald-500/40'
+                      ? 'bg-teal-500/10 border-teal-600/40 shadow-sm ring-1 ring-teal-500/25'
                       : `${subBg} hover:border-slate-500/50`
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${isDark ? 'bg-slate-800' : 'bg-slate-200'}`}>
-                      <Banknote className="w-5 h-5 text-emerald-500" />
+                      <Banknote className="w-5 h-5 text-teal-600" />
                     </div>
                     <div className="min-w-0">
                       <h4 className={`text-xs font-bold ${textPrimary}`}>Règlement au comptoir (Sur place)</h4>
@@ -1281,7 +1281,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   type="button"
                   disabled={isSubmitting}
                   onClick={handleTriggerBookingConfirmation}
-                  className="px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-xl shadow-emerald-900/40 transition"
+                  className="px-8 py-3 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-xl shadow-slate-900/10 transition"
                 >
                   <Check className="w-4 h-4" />
                   <span>
@@ -1297,12 +1297,12 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
           {/* STEP 5: CONFIRMATION TICKET */}
           {step === 5 && createdAppointment && currentService && (
             <div className={`rounded-2xl p-6 sm:p-8 space-y-6 text-center animate-fadeIn border shadow-xl ${cardBg}`}>
-              <div className="h-16 w-16 bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 rounded-2xl mx-auto flex items-center justify-center">
+              <div className="h-16 w-16 bg-teal-500/10 text-teal-600 border border-teal-600/40 rounded-2xl mx-auto flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-600 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-600/40">
                   Rendez-vous Confirmé avec Succès
                 </span>
                 <h2 className={`text-2xl font-black ${textPrimary}`}>Dalal ak Jàmm, votre rendez-vous est réservé !</h2>
@@ -1311,13 +1311,13 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyReference}
-                    className="inline-flex items-center gap-1 font-mono font-bold text-sm bg-emerald-500/10 text-emerald-500 px-2.5 py-0.5 rounded border border-emerald-500/30 hover:bg-emerald-500/20 transition"
+                    className="inline-flex items-center gap-1 font-mono font-bold text-sm bg-teal-500/10 text-teal-600 px-2.5 py-0.5 rounded border border-teal-600/40 hover:bg-teal-500/10 transition"
                     title="Copier la référence"
                   >
                     <span>{createdAppointment.reference}</span>
                     <Copy className="w-3.5 h-3.5" />
                   </button>
-                  {copiedRef && <span className="text-[10px] text-emerald-500 font-bold">Copié !</span>}
+                  {copiedRef && <span className="text-[10px] text-teal-600 font-bold">Copié !</span>}
                 </div>
               </div>
 
@@ -1332,10 +1332,10 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                     <SafeAvatar
                       src={tenant.logo}
                       alt={tenant.name}
-                      className="w-10 h-10 rounded-xl object-cover border border-emerald-500/30"
-                      fallbackClassName="bg-emerald-500/15 text-emerald-500 text-xs font-bold"
+                      className="w-10 h-10 rounded-xl object-cover border border-teal-600/40"
+                      fallbackClassName="bg-teal-500/10 text-teal-600 text-xs font-bold"
                     />
-                    <span className="text-[9px] font-mono text-emerald-500 font-bold">BILLET DÉMO</span>
+                    <span className="text-[9px] font-mono text-teal-600 font-bold">BILLET DÉMO</span>
                   </div>
                 </div>
 
@@ -1343,7 +1343,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   <div>
                     <span className={`block text-[10px] font-semibold ${textSecondary}`}>Patient</span>
                     <span className={`font-bold ${textPrimary}`}>{createdAppointment.patientName}</span>
-                    <div className="text-[11px] font-mono text-emerald-500 font-bold">{createdAppointment.patientPhone}</div>
+                    <div className="text-[11px] font-mono text-teal-600 font-bold">{createdAppointment.patientPhone}</div>
                   </div>
 
                   <div>
@@ -1360,7 +1360,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
 
                   <div>
                     <span className={`block text-[10px] font-semibold ${textSecondary}`}>Date & Heure</span>
-                    <span className="font-bold text-emerald-500 font-mono text-xs">
+                    <span className="font-bold text-teal-600 font-mono text-xs">
                       {createdAppointment.date} à {createdAppointment.timeSlot}
                     </span>
                   </div>
@@ -1369,7 +1369,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                 <div className={`pt-3 border-t flex justify-between items-center text-xs ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
                   <div>
                     <span className={`text-[10px] block ${textSecondary}`}>Statut Paiement :</span>
-                    <span className="font-bold text-emerald-500 font-mono">
+                    <span className="font-bold text-teal-600 font-mono">
                       {createdAppointment.paymentStatus === 'deposit_paid'
                         ? `Acompte simulé (${createdAppointment.depositPaidXOF.toLocaleString('fr-FR')} FCFA)`
                         : 'À régler sur place'}
@@ -1385,9 +1385,9 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
               </div>
 
               <div className={`max-w-md mx-auto border rounded-xl p-4 text-left space-y-2 ${
-                isDark ? 'bg-emerald-950/40 border-emerald-800/40' : 'bg-emerald-50 border-emerald-200'
+                isDark ? 'bg-teal-500/10 border-emerald-800/40' : 'bg-teal-50 border-teal-200'
               }`}>
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="flex items-center gap-2 text-xs font-bold text-teal-700 dark:text-teal-600">
                   <MessageSquare className="w-4 h-4" />
                   <span>Aperçu de la notification WhatsApp (Bilingue FR / Wolof) :</span>
                 </div>
@@ -1411,7 +1411,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   }}
                   className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow"
                 >
-                  <Printer className="w-3.5 h-3.5 text-emerald-400" />
+                  <Printer className="w-3.5 h-3.5 text-teal-600" />
                   <span>Imprimer le Billet</span>
                 </button>
 
@@ -1424,7 +1424,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                       message: `Récépissé prêt pour ${createdAppointment.patientPhone} (aucun envoi réel en démo).`,
                     });
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Partager sur WhatsApp</span>
@@ -1441,7 +1441,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                   }}
                   className={`px-4 py-2.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 ${subBg} ${textPrimary}`}
                 >
-                  <CalendarPlus className="w-3.5 h-3.5 text-emerald-500" />
+                  <CalendarPlus className="w-3.5 h-3.5 text-teal-600" />
                   <span>Ajouter à mon agenda</span>
                 </button>
 
@@ -1512,7 +1512,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
 
             <div className="text-center space-y-2">
               <span className={`text-xs ${textSecondary}`}>Montant de l'acompte de réservation :</span>
-              <p className="text-2xl font-black font-mono text-emerald-500">
+              <p className="text-2xl font-black font-mono text-teal-600">
                 {effectiveDepositAmount.toLocaleString('fr-FR')} FCFA
               </p>
               <p className={`text-[11px] ${textSecondary}`}>
@@ -1547,7 +1547,7 @@ export const BookingPortal: React.FC<BookingPortalProps> = ({
                 type="button"
                 disabled={simulatedPaymentPending}
                 onClick={handleSimulatePaymentSuccess}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs shadow-lg transition flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs shadow-lg transition flex items-center gap-2"
               >
                 {simulatedPaymentPending ? (
                   <>
