@@ -69,7 +69,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
   const textSecondary = theme.textSecondary;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-fadeIn">
+    <div className="fluid-page animate-fadeIn">
       {/* Top Main Navigation Tabs: Roadmap vs Separation Matrix */}
       <div className={`p-1.5 rounded-2xl border flex items-center gap-1.5 w-full sm:w-auto self-start shadow-sm transition ${subBg}`}>
         <button
@@ -150,7 +150,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
           </div>
 
           {/* Grid of 17 Steps */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="fluid-grid-cards">
             {filteredSteps.map((item) => {
               const isActive = item.step === 1;
               return (
@@ -247,7 +247,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({ onGoToStep1, isDark = 
           role="dialog"
           aria-modal="true"
         >
-          <div className={`max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:p-7 border shadow-2xl space-y-6 animate-scaleIn ${cardBg}`}>
+          <div className={`max-w-2xl w-full fluid-modal-shell rounded-2xl p-[var(--space-card)] border shadow-2xl space-y-6 animate-scaleIn ${cardBg}`}>
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b pb-4 border-slate-700/20">
               <div className="space-y-1">

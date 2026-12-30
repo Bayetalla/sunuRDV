@@ -114,7 +114,7 @@ export const architectureDomains: ArchitectureDomain[] = [
       }
     ],
     codeSnippet: `// routes/public.php
-Route::middleware(['web', 'tenant.identify'])->group(function () {
+Route::middleware(['web', 'identify.tenant'])->group(function () {
     Route::get('/clinique/{slug}', [ClinicPortalController::class, 'showClinic'])->name('public.clinic');
     Route::get('/clinique/{slug}/reserver', BookingWizard::class)->name('public.booking');
     Route::get('/confirmation/{reference}', [AppointmentConfirmationController::class, 'show'])->name('public.confirmed');
@@ -170,7 +170,7 @@ Route::middleware(['web', 'tenant.identify'])->group(function () {
       }
     ],
     codeSnippet: `// routes/client.php
-Route::prefix('patient')->middleware(['web', 'tenant.identify', 'role:client'])->group(function () {
+Route::prefix('patient')->middleware(['web', 'identify.tenant', 'role:client'])->group(function () {
     Route::get('/dashboard', PatientDashboard::class)->name('client.dashboard');
     Route::get('/ticket/{reference}', [QueueTicketController::class, 'showLiveTicket'])->name('client.ticket');
     Route::get('/ordonnance/{id}/telecharger', [MedicalRecordsController::class, 'downloadPrescription'])->name('client.prescription');
@@ -226,7 +226,7 @@ Route::prefix('patient')->middleware(['web', 'tenant.identify', 'role:client'])-
       }
     ],
     codeSnippet: `// routes/reception.php
-Route::prefix('guichet')->middleware(['web', 'auth', 'tenant.identify', 'role:receptionist,admin'])->group(function () {
+Route::prefix('guichet')->middleware(['web', 'auth', 'identify.tenant', 'role:receptionist,admin'])->group(function () {
     Route::get('/', [ReceptionistController::class, 'index'])->name('reception.index');
     Route::post('/pointage/{appointment}', [ReceptionistController::class, 'markArrived'])->name('reception.arrive');
     Route::post('/appel-physique', [ReceptionistController::class, 'storeWalkin'])->name('reception.walkin');
@@ -289,7 +289,7 @@ Route::prefix('guichet')->middleware(['web', 'auth', 'tenant.identify', 'role:re
       }
     ],
     codeSnippet: `// routes/doctor.php
-Route::prefix('medecin')->middleware(['web', 'auth', 'tenant.identify', 'role:doctor'])->group(function () {
+Route::prefix('medecin')->middleware(['web', 'auth', 'identify.tenant', 'role:doctor'])->group(function () {
     Route::get('/agenda', [DoctorConsultationController::class, 'agenda'])->name('doctor.agenda');
     Route::get('/consultation/{appointment}', [DoctorConsultationController::class, 'openFile'])->name('doctor.consult');
     Route::post('/consultation/{appointment}/ordonnance', [PrescriptionController::class, 'store'])->name('doctor.prescribe');
@@ -363,7 +363,7 @@ Route::prefix('medecin')->middleware(['web', 'auth', 'tenant.identify', 'role:do
       }
     ],
     codeSnippet: `// routes/admin.php
-Route::prefix('admin')->middleware(['web', 'auth', 'tenant.identify', 'role:clinic_admin', 'tenant.subscribed'])->group(function () {
+Route::prefix('admin')->middleware(['web', 'auth', 'identify.tenant', 'role:clinic_admin', 'tenant.subscribed'])->group(function () {
     Route::get('/dashboard', [ClinicAdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::resource('services', ServiceController::class);
     Route::resource('practitioners', PractitionerController::class);
@@ -407,10 +407,10 @@ Route::prefix('admin')->middleware(['web', 'auth', 'tenant.identify', 'role:clin
         symptom: "SuperAdmin redirigé vers une erreur 'Tenant introuvable'",
         suspectMiddleware: "IdentifyTenant (présence erronée)",
         diagnosticSteps: [
-          "Vérifier `routes/superadmin.php` : le fichier ne doit JAMAIS être wrappé dans le groupe middleware `tenant.identify` !",
+          "Vérifier `routes/superadmin.php` : le fichier ne doit JAMAIS être wrappé dans le groupe middleware `identify.tenant` !",
           "Les routes superadmin vivent sur le domaine racine central (sunurdv.sn), pas sur un tenant."
         ],
-        quickFix: "Retirer 'tenant.identify' de la définition des routes superadmin dans web.php."
+        quickFix: "Retirer 'identify.tenant' de la définition des routes superadmin dans web.php."
       }
     ],
     codeSnippet: `// routes/superadmin.php (SUR LE DOMAINE CENTRAL)
@@ -523,7 +523,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
             activeViewMode === 'matrix'
               ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
-              : `${textSecondary} hover:${textPrimary}`
+              : `${textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'}`
           }`}
         >
           <ShieldCheck className="w-4 h-4 text-emerald-300" />
@@ -535,7 +535,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
             activeViewMode === 'logger'
               ? 'bg-purple-600 text-white shadow-md shadow-purple-950/40'
-              : `${textSecondary} hover:${textPrimary}`
+              : `${textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'}`
           }`}
         >
           <Activity className="w-4 h-4 text-emerald-400" />
@@ -605,7 +605,7 @@ export const ArchitectureMatrixView: React.FC<{ isDark?: boolean }> = ({ isDark 
               className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 border ${
                 isSelected
                   ? 'bg-purple-600 text-white border-purple-500 shadow-md shadow-purple-950/40'
-                  : `${subBg} ${textSecondary} hover:${textPrimary} border-transparent`
+                  : `${subBg} ${textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'} border-transparent`
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />

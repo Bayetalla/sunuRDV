@@ -34,6 +34,7 @@ export interface Tenant {
   requireDeposit: boolean;
   defaultDepositAmount: number;
   paymentMethods: ('on_site' | 'wave' | 'orange_money' | 'free_money')[];
+  plan?: 'starter' | 'pro' | 'hospital';
   openingHours: {
     days: string[];
     start: string;

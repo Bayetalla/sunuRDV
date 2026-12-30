@@ -176,7 +176,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
   const borderCol = theme.borderCol;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-fadeIn">
+    <div className="fluid-page animate-fadeIn">
       {/* Top View Mode Switcher: Code Explorer vs Architecture Matrix */}
       <div className={`p-1.5 rounded-2xl border flex items-center gap-1.5 w-full sm:w-auto self-start shadow-sm transition ${subBg}`}>
         <button
@@ -254,7 +254,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           </div>
 
       {/* Cartographie Visuelle des 3 Espaces Utilisateurs */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="fluid-grid-cards">
         {/* Espace 1: Public */}
         <div 
           onClick={() => { setSelectedSpace('public'); setSelectedFileIndex(0); }}
@@ -424,7 +424,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           </div>
 
           {/* Files List */}
-          <div className="space-y-1.5 max-h-[560px] overflow-y-auto pr-1">
+          <div className="space-y-1.5 max-h-[min(65dvh,38rem)] overflow-y-auto overscroll-contain pr-1">
             {filteredFiles.map((file, idx) => {
               const isSelected = activeFile.path === file.path;
               return (
@@ -501,7 +501,7 @@ export const LaravelFilesView: React.FC<LaravelFilesViewProps> = ({ isDark = tru
           </div>
 
           {/* Syntax Highlighted Code Box */}
-          <div className="p-4 overflow-x-auto bg-slate-950 text-slate-100 font-mono text-xs leading-relaxed max-h-[640px] overflow-y-auto">
+          <div className="p-[var(--space-card-sm)] overflow-x-auto bg-slate-950 text-slate-100 font-mono text-[clamp(0.7rem,0.68rem+0.12vw,0.8125rem)] leading-relaxed max-h-[min(70dvh,42rem)] overflow-y-auto overscroll-contain">
             <pre className="text-slate-200">
               <code>{activeFile.code}</code>
             </pre>

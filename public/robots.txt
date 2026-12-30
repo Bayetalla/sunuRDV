@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /reception
+Disallow: /praticien
+Disallow: /medecin
+Disallow: /superadmin
+Disallow: /client
+Disallow: /api/

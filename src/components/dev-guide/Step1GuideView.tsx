@@ -60,7 +60,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
   const totalCount = Object.keys(checklist).length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 animate-fadeIn">
+    <div className="fluid-page animate-fadeIn">
       {/* Banner / Title Header */}
       <div className={`border rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden transition-colors ${
         isDark 
@@ -118,7 +118,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="fluid-grid-cards">
           {step1Data.whyThisChoice.map((reason, idx) => (
             <div 
               key={idx} 
@@ -144,7 +144,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           </div>
           <div>
             <h2 className={`text-lg font-bold ${theme.textPrimary}`}>2. Arborescence cible du projet Laravel</h2>
-            <p className={`text-xs ${theme.textSecondary}`}>Structure propre inspirée de Laravel 11 pour le SaaS</p>
+            <p className={`text-xs ${theme.textSecondary}`}>Structure propre inspirée de Laravel 12 pour le SaaS</p>
           </div>
         </div>
 
@@ -195,7 +195,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono transition shrink-0 ${
                   activeFileIndex === idx
                     ? 'bg-blue-600 text-white font-bold shadow-xs'
-                    : `${theme.textSecondary} hover:${theme.textPrimary}`
+                    : `${theme.textSecondary} ${isDark ? 'hover:text-white' : 'hover:text-slate-900'}`
                 }`}
               >
                 <span>{file.path}</span>
@@ -210,7 +210,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           </div>
 
           {/* Syntax code area */}
-          <div className="p-4 bg-slate-950 font-mono text-xs text-slate-100 overflow-x-auto max-h-[480px]">
+          <div className="p-[var(--space-card-sm)] bg-slate-950 font-mono text-[clamp(0.7rem,0.68rem+0.12vw,0.8125rem)] text-slate-100 overflow-x-auto max-h-[min(60dvh,32rem)] overscroll-contain">
             <pre>
               <code>{activeFile.code}</code>
             </pre>
@@ -285,7 +285,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="fluid-grid-cards-lg">
           {step1Data.testingInstructions.map((instruction: string, idx: number) => (
             <div 
               key={idx} 
@@ -314,7 +314,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="fluid-grid-cards-lg">
           {step1Data.commonErrors.map((err, idx) => (
             <div 
               key={idx} 
@@ -355,7 +355,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div className="fluid-grid-cards text-xs sm:text-sm">
           <label 
             onClick={() => toggleCheck('xampp_started')}
             className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${
@@ -404,7 +404,7 @@ export const Step1GuideView: React.FC<Step1GuideViewProps> = ({ isDark = true })
               onChange={() => {}} 
               className="h-4 w-4 rounded accent-emerald-500" 
             />
-            <span>Projet Laravel 11 installé avec Composer</span>
+            <span>Projet Laravel 12 installé avec Composer</span>
           </label>
 
           <label 

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Tenant, 
   MessageTemplate, 
@@ -35,6 +35,8 @@ import {
 } from 'lucide-react';
 import { getThemeTokens } from '../../utils/themeTokens';
 import { useToast } from '../ui/Toast';
+import { SafeAvatar } from '../ui/SafeAvatar';
+import { formatSenegalPhone, isValidSenegalPhone, slugify } from '../../utils/bookingUtils';
 
 interface MessageTemplateConfigProps {
   tenant: Tenant;
@@ -70,6 +72,15 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
   const { showToast } = useToast();
   const theme = getThemeTokens(isDark);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const timersRef = useRef<number[]>([]);
+  const smsSenderId = slugify(tenant.name, 'SUNURDV').replace(/-/g, '').slice(0, 11).toUpperCase();
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
 
   // Templates state
   const [templates, setTemplates] = useState<MessageTemplate[]>(() => {
@@ -166,32 +177,36 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
     setSaveSuccess(true);
     showToast({
       type: 'success',
-      title: 'Modèles de rappel sauvegardés !',
-      message: `La configuration des rappels automatiques pour ${tenant.name} est active en base.`
+      title: 'Modèles de rappel sauvegardés',
+      message: `La configuration des rappels automatiques pour ${tenant.name} est enregistrée (mode démo local).`
     });
-    setTimeout(() => setSaveSuccess(false), 2500);
+    const t = window.setTimeout(() => setSaveSuccess(false), 2500);
+    timersRef.current.push(t);
   };
 
   const handleTestSend = () => {
-    if (!testPhoneNumber) {
+    if (!testPhoneNumber || !isValidSenegalPhone(testPhoneNumber, false)) {
       showToast({
         type: 'warning',
-        title: 'Numéro requis',
-        message: 'Veuillez saisir un numéro de téléphone sénégalais (+221).'
+        title: 'Numéro mobile invalide',
+        message: 'Veuillez saisir un numéro mobile sénégalais valide (+221 70/75/76/77/78).'
       });
       return;
     }
 
+    const formattedPhone = formatSenegalPhone(testPhoneNumber);
+    setTestPhoneNumber(formattedPhone);
     setIsSendingTest(true);
-    setTimeout(() => {
+    const t = window.setTimeout(() => {
       setIsSendingTest(false);
       setLastTestedAt(new Date().toLocaleTimeString('fr-FR'));
       showToast({
         type: 'success',
-        title: `Message test ${activeChannel.toUpperCase()} envoyé !`,
-        message: `Envoyé avec succès vers ${testPhoneNumber} via la passerelle ${activeChannel === 'whatsapp' ? 'WhatsApp Cloud API' : 'Orange SMS Sénégal'}.`
+        title: `Simulation ${activeChannel.toUpperCase()} réussie`,
+        message: `Aperçu validé pour ${formattedPhone} (${activeChannel === 'whatsapp' ? 'WhatsApp Cloud API' : 'Orange SMS Sénégal'} — aucun envoi réel en mode démo).`
       });
-    }, 1200);
+    }, 900);
+    timersRef.current.push(t);
   };
 
   // Triggers meta
@@ -269,7 +284,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
             </span>
             <span className="hidden sm:inline text-slate-500">•</span>
             <span className="text-slate-400 hidden sm:inline">
-              Expéditeur SMS agréé : <strong className="font-mono text-indigo-400 uppercase">KEUR-MADIOR</strong>
+              Expéditeur SMS agréé : <strong className="font-mono text-indigo-400 uppercase">{smsSenderId}</strong>
             </span>
           </div>
 
@@ -632,13 +647,12 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                 <div className="bg-[#1f2c34] px-3.5 py-2.5 border-b border-[#2a3942] flex items-center justify-between text-white shadow-sm z-10">
                   <div className="flex items-center gap-2.5">
                     <div className="relative">
-                      <div className="h-9 w-9 rounded-full overflow-hidden bg-slate-800 border border-slate-700 flex items-center justify-center text-sm font-bold text-white shadow shrink-0">
-                        {tenant.logo && tenant.logo.startsWith('http') ? (
-                          <img src={tenant.logo} alt={tenant.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <Building2 className="w-4 h-4 text-emerald-400" />
-                        )}
-                      </div>
+                      <SafeAvatar
+                        src={tenant.logo}
+                        alt={tenant.name}
+                        className="h-9 w-9 rounded-full object-cover border border-slate-700 shrink-0"
+                        fallbackClassName="bg-emerald-600/20 text-emerald-300 text-xs font-bold"
+                      />
                       <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 bg-emerald-400 rounded-full border-2 border-[#1f2c34]" />
                     </div>
                     <div>
@@ -666,7 +680,7 @@ export const MessageTemplateConfig: React.FC<MessageTemplateConfigProps> = ({
                       {tenant.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-white block">KEUR-MADIOR</span>
+                      <span className="text-xs font-bold text-white block">{smsSenderId}</span>
                       <span className="text-[9px] text-slate-400">SMS Officiel Certifié</span>
                     </div>
                   </div>

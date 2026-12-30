@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Practitioner } from '../../types';
 import { X, UserPlus, Phone, Building2, Calendar, Check, Stethoscope } from 'lucide-react';
 import { getThemeTokens } from '../../utils/themeTokens';
+import { formatSenegalPhone, isValidEmail, isValidSenegalPhone, slugify } from '../../utils/bookingUtils';
+import { SafeAvatar } from '../ui/SafeAvatar';
 
 interface PractitionerModalProps {
   isOpen: boolean;
@@ -85,6 +87,15 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
     setErrors({});
   }, [practitionerToEdit, isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const toggleDay = (dayId: number) => {
@@ -100,6 +111,12 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
     if (!name.trim()) {
       newErrors.name = 'Le nom du praticien est requis.';
     }
+    if (phone.trim() && !isValidSenegalPhone(phone, true)) {
+      newErrors.phone = 'Numéro sénégalais invalide (+221 77/78/76/70/75 ou 33).';
+    }
+    if (email.trim() && !isValidEmail(email)) {
+      newErrors.email = 'Adresse email invalide.';
+    }
     if (!room.trim()) {
       newErrors.room = 'Le bureau ou salle de consultation est requis.';
     }
@@ -112,14 +129,16 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
       return;
     }
 
+    const emailFallback = `${slugify(name, 'praticien')}@sunurdv.sn`;
+
     onSave({
       id: practitionerToEdit ? practitionerToEdit.id : undefined,
       tenantId,
       title,
       name: name.trim(),
       specialty,
-      phone: phone.trim(),
-      email: email.trim() || `${name.toLowerCase().replace(/\s+/g, '.')}@sunurdv.sn`,
+      phone: phone.trim() ? formatSenegalPhone(phone) : '',
+      email: email.trim() || emailFallback,
       room: room.trim(),
       avatar,
       availableDays,
@@ -131,6 +150,10 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
       role="dialog"
       aria-modal="true"
+      aria-label={practitionerToEdit ? 'Modifier la fiche praticien' : 'Ajouter un praticien'}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div
         className={`relative w-full max-w-xl rounded-2xl border shadow-2xl overflow-hidden my-auto ${
@@ -168,7 +191,7 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
         </div>
 
         {/* Body */}
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-[clamp(1rem,0.8rem+0.8vw,1.5rem)] space-y-4 fluid-modal-scroll">
           {/* Title & Name */}
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div className="sm:col-span-1">
@@ -225,18 +248,23 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
           </div>
 
           {/* Phone & Room */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="fluid-grid-form">
             <div>
-              <label className="block text-xs font-semibold mb-1">Téléphone direct (+221)</label>
+              <label htmlFor="prat-phone" className="block text-xs font-semibold mb-1">Téléphone direct (+221)</label>
               <input
-                type="text"
+                id="prat-phone"
+                type="tel"
                 placeholder="+221 77 123 45 67"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
+                aria-invalid={Boolean(errors.phone)}
                 className={`w-full px-3 py-2 rounded-xl text-xs sm:text-sm border font-mono transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                  isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  errors.phone
+                    ? 'border-rose-500'
+                    : isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
                 }`}
               />
+              {errors.phone && <p className="text-[11px] text-rose-500 mt-1">{errors.phone}</p>}
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">
@@ -288,17 +316,24 @@ export const PractitionerModal: React.FC<PractitionerModalProps> = ({
           {/* Avatar choice */}
           <div>
             <label className="block text-xs font-semibold mb-1.5">Photo de profil / Avatar</label>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               {DEFAULT_AVATARS.map((imgUrl, idx) => (
-                <img
+                <button
                   key={idx}
-                  src={imgUrl}
-                  alt={`Avatar option ${idx + 1}`}
+                  type="button"
+                  aria-label={`Choisir l'avatar ${idx + 1}`}
+                  aria-pressed={avatar === imgUrl}
                   onClick={() => setAvatar(imgUrl)}
-                  className={`w-11 h-11 rounded-xl object-cover cursor-pointer border-2 transition ${
+                  className={`rounded-xl border-2 transition overflow-hidden ${
                     avatar === imgUrl ? 'border-indigo-500 ring-2 ring-indigo-500/40 scale-105' : 'border-slate-700 opacity-60 hover:opacity-100'
                   }`}
-                />
+                >
+                  <SafeAvatar
+                    src={imgUrl}
+                    alt={`Avatar option ${idx + 1}`}
+                    className="w-11 h-11 object-cover"
+                  />
+                </button>
               ))}
             </div>
           </div>

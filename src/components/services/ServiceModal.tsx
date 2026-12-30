@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { MedicalService, Practitioner } from '../../types';
 import { X, Clock, Banknote, ShieldAlert, Check, Plus, Trash2, Users, FileText, Tag } from 'lucide-react';
 import { getThemeTokens } from '../../utils/themeTokens';
+import { SafeAvatar } from '../ui/SafeAvatar';
 
 interface ServiceModalProps {
   isOpen: boolean;
@@ -75,6 +76,15 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
     setErrors({});
   }, [serviceToEdit, isOpen, preselectedPractitionerId, practitioners]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const togglePractitioner = (pId: string) => {
@@ -95,19 +105,25 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
     e.preventDefault();
     const newErrors: Record<string, string> = {};
 
+    const parsedDuration = Number(durationMinutes);
+    const parsedPrice = Number(priceXOF);
+    const parsedDeposit = Number(depositAmountXOF);
+
     if (!name.trim()) {
       newErrors.name = 'Le nom du service est requis.';
     }
-    if (durationMinutes < 5) {
-      newErrors.durationMinutes = 'La durée minimale est de 5 minutes.';
+    if (!Number.isFinite(parsedDuration) || parsedDuration < 5 || parsedDuration > 480) {
+      newErrors.durationMinutes = 'La durée doit être comprise entre 5 et 480 minutes.';
     }
-    if (priceXOF < 0) {
+    if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
       newErrors.priceXOF = 'Le prix ne peut pas être négatif.';
     }
-    if (depositRequired && depositAmountXOF > priceXOF) {
+    if (depositRequired && (!Number.isFinite(parsedDeposit) || parsedDeposit < 0)) {
+      newErrors.depositAmountXOF = "L'acompte ne peut pas être négatif.";
+    } else if (depositRequired && parsedDeposit > parsedPrice) {
       newErrors.depositAmountXOF = "L'acompte ne peut pas excéder le tarif total.";
     }
-    if (selectedPractitionerIds.length === 0) {
+    if (practitioners.length > 0 && selectedPractitionerIds.length === 0) {
       newErrors.practitioners = 'Veuillez assigner au moins un praticien à cet acte.';
     }
 
@@ -136,6 +152,9 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div 
         className={`relative w-full max-w-2xl rounded-2xl border shadow-2xl overflow-hidden my-auto ${
@@ -173,16 +192,18 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-[clamp(1rem,0.8rem+0.8vw,1.5rem)] space-y-5 fluid-modal-scroll">
           {/* Service Name */}
           <div>
-            <label className="block text-xs font-semibold mb-1.5">
+            <label htmlFor="service-name" className="block text-xs font-semibold mb-1.5">
               Intitulé de la consultation ou de l'acte <span className="text-rose-500">*</span>
             </label>
             <input
+              id="service-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              aria-invalid={Boolean(errors.name)}
               placeholder="ex: Consultation Pédiatrique & Suivi Nourrisson"
               className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                 errors.name 
@@ -194,7 +215,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
           </div>
 
           {/* Category & Duration */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="fluid-grid-form">
             <div>
               <label className="block text-xs font-semibold mb-1.5">
                 Spécialité / Catégorie
@@ -266,7 +287,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="fluid-grid-form">
               <div>
                 <label className="block text-xs font-semibold mb-1">
                   Honoraires / Tarif Total (FCFA) <span className="text-rose-500">*</span>
@@ -349,49 +370,54 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-48 overflow-y-auto p-1">
-              {practitioners.map((prat) => {
-                const isSelected = selectedPractitionerIds.includes(prat.id);
-                return (
-                  <div
-                    key={prat.id}
-                    onClick={() => togglePractitioner(prat.id)}
-                    className={`p-2.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-3 ${
-                      isSelected
-                        ? isDark
-                          ? 'bg-sky-950/50 border-sky-500 ring-1 ring-sky-500/30'
-                          : 'bg-sky-50 border-sky-400 ring-1 ring-sky-400/30'
-                        : isDark
-                          ? 'bg-slate-950/40 border-slate-800 hover:border-slate-700'
-                          : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <img
-                        src={prat.avatar}
-                        alt={prat.name}
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=400&q=80';
-                        }}
-                        className="w-8 h-8 rounded-lg object-cover border border-slate-700 shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold truncate">{prat.title} {prat.name}</p>
-                        <p className={`text-[10px] truncate ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                          {prat.specialty}
-                        </p>
+            <div className="fluid-grid-cards-sm max-h-48 overflow-y-auto overscroll-contain p-1">
+              {practitioners.length === 0 ? (
+                <p className={`col-span-full text-xs italic p-3 rounded-xl border ${isDark ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500'}`}>
+                  Aucun praticien n'est encore enregistré dans cet établissement.
+                </p>
+              ) : (
+                practitioners.map((prat) => {
+                  const isSelected = selectedPractitionerIds.includes(prat.id);
+                  return (
+                    <button
+                      type="button"
+                      key={prat.id}
+                      aria-pressed={isSelected}
+                      onClick={() => togglePractitioner(prat.id)}
+                      className={`p-2.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-3 text-left ${
+                        isSelected
+                          ? isDark
+                            ? 'bg-sky-950/50 border-sky-500 ring-1 ring-sky-500/30'
+                            : 'bg-sky-50 border-sky-400 ring-1 ring-sky-400/30'
+                          : isDark
+                            ? 'bg-slate-950/40 border-slate-800 hover:border-slate-700'
+                            : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <SafeAvatar
+                          src={prat.avatar}
+                          alt={prat.name}
+                          className="w-8 h-8 rounded-lg object-cover border border-slate-700/50 shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold truncate">{prat.title} {prat.name}</p>
+                          <p className={`text-[10px] truncate ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            {prat.specialty}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition ${
-                      isSelected
-                        ? 'bg-sky-600 border-sky-500 text-white'
-                        : isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-300 bg-white'
-                    }`}>
-                      {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                    </div>
-                  </div>
-                );
-              })}
+                      <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition ${
+                        isSelected
+                          ? 'bg-sky-600 border-sky-500 text-white'
+                          : isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-300 bg-white'
+                      }`}>
+                        {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                      </div>
+                    </button>
+                  );
+                })
+              )}
             </div>
             {errors.practitioners && (
               <p className="text-[11px] text-rose-500 mt-1 font-medium">{errors.practitioners}</p>

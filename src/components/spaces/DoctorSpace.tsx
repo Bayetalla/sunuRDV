@@ -30,6 +30,7 @@ import {
 import { useToast } from '../ui/Toast';
 import { getThemeTokens } from '../../utils/themeTokens';
 import { ServiceModal } from '../services/ServiceModal';
+import { SafeAvatar } from '../ui/SafeAvatar';
 
 interface DoctorSpaceProps {
   doctor: Practitioner;
@@ -63,6 +64,17 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
   React.useEffect(() => {
     setSelectedDoctorId(doctor.id);
   }, [doctor.id]);
+
+  React.useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowPrescriptionModal(false);
+        setServiceToDelete(null);
+      }
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, []);
 
   // Sub-tab: 'consultations' or 'services'
   const [activeTab, setActiveTab] = useState<'consultations' | 'services'>('consultations');
@@ -158,11 +170,11 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
     setTimeout(() => setNoteSaved(false), 2500);
   };
 
-  // Filtered services
-  const myServicesCount = services.filter((s) => s.practitionerIds.includes(doctor.id)).length;
+  // Filtered services scoped to activeDoctor
+  const myServicesCount = services.filter((s) => s.practitionerIds.includes(activeDoctor.id)).length;
 
   const filteredServices = services.filter((s) => {
-    const matchesDoctor = serviceFilter === 'all' || s.practitionerIds.includes(doctor.id);
+    const matchesDoctor = serviceFilter === 'all' || s.practitionerIds.includes(activeDoctor.id);
     const matchesSearch = s.name.toLowerCase().includes(serviceSearch.toLowerCase()) ||
       s.description.toLowerCase().includes(serviceSearch.toLowerCase()) ||
       s.category.toLowerCase().includes(serviceSearch.toLowerCase());
@@ -176,6 +188,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
   const subBg = theme.subBg;
   const textPrimary = theme.textPrimary;
   const textSecondary = theme.textSecondary;
+  const inactiveHover = isDark ? 'hover:text-white' : 'hover:text-slate-900';
 
   const handleOpenCreateModal = () => {
     setServiceToEdit(null);
@@ -214,30 +227,27 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
 
   const handleToggleMyService = (service: MedicalService) => {
     if (onTogglePractitionerService) {
-      onTogglePractitionerService(service.id, doctor.id);
-      const isCurrentlyAssigned = service.practitionerIds.includes(doctor.id);
+      onTogglePractitionerService(service.id, activeDoctor.id);
+      const isCurrentlyAssigned = service.practitionerIds.includes(activeDoctor.id);
       showToast({
         type: isCurrentlyAssigned ? 'info' : 'success',
         title: isCurrentlyAssigned ? 'Acte retiré de vos prestations' : 'Acte ajouté à vos prestations',
         message: isCurrentlyAssigned
-          ? `Vous n'êtes plus assigné(e) à : ${service.name}`
-          : `Les patients peuvent désormais réserver "${service.name}" avec vous.`
+          ? `${activeDoctor.name} n'est plus assigné(e) à : ${service.name}`
+          : `Les patients peuvent désormais réserver "${service.name}" avec ${activeDoctor.name}.`
       });
     }
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-fadeIn pb-12 sm:pb-6">
+    <div className="fluid-page animate-fadeIn">
       {/* Doctor Header Banner with Sub-Tab Switcher */}
-      <div className={`rounded-2xl p-4 sm:p-6 border ${cardBg} flex flex-col md:flex-row md:items-center justify-between gap-4`}>
+      <div className={`fluid-card border ${cardBg} flex flex-col md:flex-row md:items-center justify-between gap-4`}>
         <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-          <img 
-            src={activeDoctor.avatar} 
-            alt={activeDoctor.name} 
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80';
-            }}
-            className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover border-2 border-sky-500/40 shadow-lg shrink-0" 
+          <SafeAvatar
+            src={activeDoctor.avatar}
+            alt={activeDoctor.name}
+            className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover border-2 border-sky-500/40 shadow-lg shrink-0"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -278,22 +288,24 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
         {/* View Switcher Buttons */}
         <div className={`flex items-center p-1.5 rounded-xl border ${subBg} text-xs lg:text-sm shrink-0 self-start md:self-auto gap-1`}>
           <button
+            type="button"
             onClick={() => setActiveTab('consultations')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-bold transition flex items-center gap-2 ${
               activeTab === 'consultations'
                 ? 'bg-sky-600 text-white shadow-xs'
-                : `${textSecondary} hover:${textPrimary}`
+                : `${textSecondary} ${inactiveHover}`
             }`}
           >
             <Stethoscope className="w-4 h-4 lg:w-4.5 lg:h-4.5" />
             <span>Consultations ({myAppointments.length})</span>
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('services')}
             className={`px-3.5 py-2 rounded-lg font-bold transition flex items-center gap-1.5 ${
               activeTab === 'services'
                 ? 'bg-emerald-600 text-white shadow'
-                : `${textSecondary} hover:${textPrimary}`
+                : `${textSecondary} ${inactiveHover}`
             }`}
           >
             <Tag className="w-4 h-4" />
@@ -317,7 +329,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
               <span className={`text-xs font-medium ${theme.accentSky}`}>{myAppointments.length} prévus</span>
             </div>
 
-            <div className="space-y-2.5 max-h-[550px] overflow-y-auto">
+            <div className="space-y-2.5 max-h-[min(65dvh,36rem)] overflow-y-auto overscroll-contain">
               {myAppointments.length > 0 ? (
                 myAppointments.map((apt) => {
                   const svc = services.find((s) => s.id === apt.serviceId);
@@ -618,10 +630,10 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
           </div>
 
           {/* Services List / Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="fluid-grid-cards-lg">
             {filteredServices.length > 0 ? (
               filteredServices.map((service) => {
-                const isOfferedByMe = service.practitionerIds.includes(doctor.id);
+                const isOfferedByMe = service.practitionerIds.includes(activeDoctor.id);
                 const assignedPractitioners = effectivePractitioners.filter((p) =>
                   service.practitionerIds.includes(p.id)
                 );
@@ -703,18 +715,16 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                             <div
                               key={prat.id}
                               className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] border ${
-                                prat.id === doctor.id
+                                prat.id === activeDoctor.id
                                   ? isDark ? 'bg-sky-950/80 border-sky-500 text-sky-200' : 'bg-sky-100 border-sky-400 text-sky-800'
                                   : isDark ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-200 border-slate-300 text-slate-700'
                               }`}
                             >
-                              <img 
-                                src={prat.avatar} 
-                                alt={prat.name} 
-                                onError={(e) => {
-                                  (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80';
-                                }}
-                                className="w-3.5 h-3.5 rounded-full object-cover" 
+                              <SafeAvatar
+                                src={prat.avatar}
+                                alt={prat.name}
+                                className="w-3.5 h-3.5 rounded-full object-cover"
+                                fallbackClassName="bg-sky-500/20 text-sky-500 text-[8px] font-bold"
                               />
                               <span className="font-semibold truncate max-w-[110px]">{prat.title} {prat.name.split(' ').slice(-1)}</span>
                             </div>
@@ -811,9 +821,9 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
         onSave={handleSaveServiceSubmit}
         serviceToEdit={serviceToEdit}
         practitioners={effectivePractitioners}
-        tenantId={doctor.tenantId}
+        tenantId={activeDoctor.tenantId}
         isDark={isDark}
-        preselectedPractitionerId={doctor.id}
+        preselectedPractitionerId={activeDoctor.id}
       />
 
       {/* Delete Confirmation Dialog */}
@@ -823,7 +833,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className={`max-w-md w-full rounded-2xl p-6 border shadow-2xl space-y-4 ${
+          <div className={`max-w-md w-full fluid-modal-shell rounded-2xl p-[var(--space-card)] border shadow-2xl space-y-4 ${
             isDark ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex items-center gap-3">
@@ -869,7 +879,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 border border-slate-200 my-auto">
+          <div className="bg-white text-slate-900 fluid-modal-shell rounded-2xl max-w-xl w-full p-[var(--space-card)] shadow-2xl space-y-6 border border-slate-200 my-auto">
             {/* Header with clinic & doctor credentials */}
             <div className="border-b-2 border-emerald-600 pb-4 flex items-start justify-between">
               <div>
@@ -877,11 +887,11 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
                   RÉPUBLIQUE DU SÉNÉGAL • ORDRE NATIONAL DES MÉDECINS
                 </span>
                 <h2 className="text-lg sm:text-xl font-black text-slate-900 mt-1">
-                  {doctor.title} {doctor.name}
+                  {activeDoctor.title} {activeDoctor.name}
                 </h2>
-                <p className="text-xs font-semibold text-emerald-800">{doctor.specialty}</p>
+                <p className="text-xs font-semibold text-emerald-800">{activeDoctor.specialty}</p>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  Cabinet médical • Salle : {doctor.room} • Tél : {doctor.phone}
+                  Cabinet médical • Salle : {activeDoctor.room} • Tél : {activeDoctor.phone}
                 </p>
               </div>
               <button
@@ -930,7 +940,7 @@ export const DoctorSpace: React.FC<DoctorSpaceProps> = ({
               <div className="text-center">
                 <div className="w-32 h-16 border border-dashed border-emerald-600/40 rounded-xl flex flex-col items-center justify-center p-1 bg-emerald-50/50">
                   <span className="text-[9px] font-bold text-emerald-800 uppercase">Cachet & Signature</span>
-                  <span className="text-[10px] font-serif italic text-emerald-900 mt-1">{doctor.name}</span>
+                  <span className="text-[10px] font-serif italic text-emerald-900 mt-1">{activeDoctor.name}</span>
                 </div>
               </div>
             </div>

@@ -1,29 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Tenant, SpaceType, TenantType } from '../../types';
-import { 
-  ShieldAlert, 
-  Layers, 
-  Building2, 
-  CreditCard, 
-  TrendingUp, 
-  Server, 
-  Key, 
-  Database,
-  CheckCircle2,
-  AlertTriangle,
-  FileCode,
+import {
+  Server,
   RefreshCw,
-  Cpu,
-  Radio,
   Plus,
   X,
-  MapPin,
-  Phone,
   ShieldCheck,
-  Check
+  Check,
 } from 'lucide-react';
 import { useToast } from '../ui/Toast';
 import { getThemeTokens } from '../../utils/themeTokens';
+import { SafeAvatar } from '../ui/SafeAvatar';
+import { formatSenegalPhone, isValidSenegalPhone, slugify } from '../../utils/bookingUtils';
 
 const DEFAULT_CLINIC_PHOTOS = [
   'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=200&q=80',
@@ -32,6 +20,18 @@ const DEFAULT_CLINIC_PHOTOS = [
   'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=200&q=80',
   'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=200&q=80',
 ];
+
+const PLAN_PRICES_XOF: Record<'starter' | 'pro' | 'hospital', number> = {
+  starter: 25000,
+  pro: 50000,
+  hospital: 120000,
+};
+
+const PLAN_LABELS: Record<'starter' | 'pro' | 'hospital', string> = {
+  starter: 'Starter',
+  pro: 'Clinique Pro',
+  hospital: 'Hôpital',
+};
 
 interface SuperAdminSpaceProps {
   tenants: Tenant[];
@@ -52,7 +52,6 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
   const theme = getThemeTokens(isDark);
   const [activeTab, setActiveTab] = useState<'tenants' | 'subscriptions' | 'infrastructure'>('tenants');
 
-  // Modal State for Onboarding new clinic
   const [isOnboardModalOpen, setIsOnboardModalOpen] = useState(false);
   const [newClinicName, setNewClinicName] = useState('');
   const [newClinicCity, setNewClinicCity] = useState('Dakar');
@@ -61,21 +60,53 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
   const [newClinicType, setNewClinicType] = useState<TenantType>('medical');
   const [newClinicLogo, setNewClinicLogo] = useState(DEFAULT_CLINIC_PHOTOS[0]);
   const [newClinicPlan, setNewClinicPlan] = useState<'starter' | 'pro' | 'hospital'>('pro');
+  const [formError, setFormError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOnboardModalOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOnboardModalOpen(false);
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [isOnboardModalOpen]);
+
+  const totalMRR = tenants.reduce(
+    (sum, t) => sum + PLAN_PRICES_XOF[t.plan || 'pro'],
+    0
+  );
 
   const handleOnboardSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newClinicName.trim()) return;
-    const slug = newClinicName.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+    setFormError(null);
+    const trimmedName = newClinicName.trim();
+    if (!trimmedName) {
+      setFormError("Le nom de l'établissement est requis.");
+      return;
+    }
+    if (!isValidSenegalPhone(newClinicPhone, true)) {
+      setFormError('Numéro sénégalais invalide (ex: 33 824 00 12 ou 77 500 88 99).');
+      return;
+    }
+
+    const baseSlug = slugify(trimmedName, `clinique-${Date.now()}`);
+    let uniqueSlug = baseSlug;
+    let counter = 2;
+    while (tenants.some((t) => t.slug === uniqueSlug)) {
+      uniqueSlug = `${baseSlug}-${counter}`;
+      counter += 1;
+    }
+
     const newTenant: Tenant = {
       id: `t-${Date.now()}`,
-      slug: slug || `clinique-${Date.now()}`,
-      name: newClinicName.trim(),
+      slug: uniqueSlug,
+      name: trimmedName,
       type: newClinicType,
       tagline: 'Centre Médical & Spécialités • SunuRDV',
-      address: newClinicAddress,
+      address: newClinicAddress.trim() || newClinicCity,
       city: newClinicCity,
-      phone: `+221 ${newClinicPhone}`,
-      email: `contact@${slug}.sn`,
+      phone: formatSenegalPhone(newClinicPhone),
+      email: `contact@${uniqueSlug}.sn`,
       logo: newClinicLogo,
       accentColor: '#10b981',
       currency: 'FCFA',
@@ -83,6 +114,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
       requireDeposit: true,
       defaultDepositAmount: 5000,
       paymentMethods: ['on_site', 'wave', 'orange_money'],
+      plan: newClinicPlan,
       openingHours: {
         days: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
         start: '08:00',
@@ -95,65 +127,70 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
       onOnboardTenant(newTenant);
       showToast({
         type: 'success',
-        title: 'Clinique onboardée avec succès',
-        message: `${newTenant.name} (${newTenant.city}) a été créée et activée.`
+        title: 'Établissement onboardé',
+        message: `${newTenant.name} (${PLAN_LABELS[newClinicPlan]}) a été créé et activé.`,
       });
     }
     setIsOnboardModalOpen(false);
     setNewClinicName('');
+    setFormError(null);
   };
 
   const cardBg = theme.cardBg;
   const subBg = theme.subBg;
   const textPrimary = theme.textPrimary;
   const textSecondary = theme.textSecondary;
+  const inactiveTabHover = isDark ? 'hover:text-white' : 'hover:text-slate-900';
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-fadeIn pb-12 sm:pb-6">
+    <div className="fluid-page animate-fadeIn">
       {/* Top Banner Context */}
-      <div className={`rounded-2xl p-4 sm:p-6 border ${cardBg} flex flex-col md:flex-row md:items-center justify-between gap-4`}>
+      <div className={`fluid-card border ${cardBg} flex flex-col md:flex-row md:items-center justify-between gap-4`}>
         <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-          <div className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl bg-purple-500/10 text-purple-500 border border-purple-500/30 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8 text-purple-500" />
+          <div className="h-[clamp(3rem,2.6rem+1.5vw,4rem)] w-[clamp(3rem,2.6rem+1.5vw,4rem)] rounded-xl sm:rounded-2xl bg-purple-500/10 text-purple-500 border border-purple-500/30 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-[clamp(1.5rem,1.25rem+0.8vw,2rem)] h-[clamp(1.5rem,1.25rem+0.8vw,2rem)] text-purple-500" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className={`text-[10px] sm:text-xs lg:text-xs font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-md border whitespace-nowrap shrink-0 ${theme.badgePurple}`}>
+              <span className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-md border whitespace-nowrap shrink-0 ${theme.badgePurple}`}>
                 SuperAdmin SaaS
               </span>
               <span className={`text-xs lg:text-sm font-mono whitespace-nowrap ${theme.accentGreen}`}>Master Level (Multi-tenant)</span>
             </div>
-            <h1 className={`text-xl sm:text-2xl lg:text-3xl font-black tracking-tight ${textPrimary} mt-1 truncate`}>
+            <h1 className={`fluid-title font-black tracking-tight ${textPrimary} mt-1 truncate`}>
               Supervision des Établissements
             </h1>
             <p className={`text-xs sm:text-sm lg:text-base ${textSecondary} line-clamp-2 mt-0.5`}>
-              Monitoring des cliniques, abonnements SaaS mensuels/annuels en FCFA, queues WhatsApp/SMS et quotas de serveurs.
+              Monitoring des cliniques, abonnements SaaS mensuels en FCFA, queues WhatsApp/SMS et quotas de serveurs.
             </p>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className={`flex items-center p-1.5 rounded-xl border ${subBg} text-xs lg:text-sm overflow-x-auto no-scrollbar w-full md:w-auto -mx-1 px-1 sm:mx-0 sm:px-0 gap-1`}>
+        <div className={`flex items-center p-1.5 rounded-xl border ${subBg} text-xs lg:text-sm overflow-x-auto no-scrollbar w-full md:w-auto gap-1`}>
           <button
+            type="button"
             onClick={() => setActiveTab('tenants')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'tenants' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'tenants' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
             }`}
           >
             Cliniques ({tenants.length})
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('subscriptions')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'subscriptions' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'subscriptions' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
             }`}
           >
             Abonnements SaaS FCFA
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('infrastructure')}
             className={`px-3.5 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'infrastructure' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'infrastructure' ? 'bg-purple-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveTabHover}`
             }`}
           >
             Infra & Queues
@@ -162,7 +199,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
       </div>
 
       {/* KPI Global SaaS */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div className="fluid-grid-kpi">
         <div className={`p-4 sm:p-5 rounded-xl border ${cardBg}`}>
           <span className={`text-xs lg:text-sm font-semibold ${textSecondary}`}>Cliniques Actives au Sénégal</span>
           <div className={`text-2xl lg:text-3xl font-black font-mono tracking-tight mt-1.5 ${textPrimary}`}>{tenants.length}</div>
@@ -171,20 +208,24 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
 
         <div className={`p-4 sm:p-5 rounded-xl border ${cardBg}`}>
           <span className={`text-xs lg:text-sm font-semibold ${textSecondary}`}>MRR SaaS (Revenu Mensuel)</span>
-          <div className="text-xl lg:text-2xl font-black font-mono tracking-tight mt-1.5 text-purple-600 dark:text-purple-400">150 000 FCFA</div>
-          <span className={`text-[11px] lg:text-xs mt-1 inline-block ${textSecondary}`}>3 x 50 000 FCFA/mois</span>
+          <div className="text-xl lg:text-2xl font-black font-mono tracking-tight mt-1.5 text-purple-600 dark:text-purple-400">
+            {totalMRR.toLocaleString('fr-FR')} FCFA
+          </div>
+          <span className={`text-[11px] lg:text-xs mt-1 inline-block ${textSecondary}`}>
+            {tenants.length} abonnement{tenants.length > 1 ? 's' : ''} actif{tenants.length > 1 ? 's' : ''}
+          </span>
         </div>
 
         <div className={`p-4 sm:p-5 rounded-xl border ${cardBg}`}>
-          <span className={`text-xs lg:text-sm font-semibold ${textSecondary}`}>Messages WhatsApp envoyés</span>
+          <span className={`text-xs lg:text-sm font-semibold ${textSecondary}`}>Messages WhatsApp (démo)</span>
           <div className={`text-2xl lg:text-3xl font-black font-mono tracking-tight mt-1.5 ${theme.accentGreen}`}>1 428</div>
-          <span className={`text-[11px] lg:text-xs mt-1 inline-block ${textSecondary}`}>Ce mois-ci (Cloud API)</span>
+          <span className={`text-[11px] lg:text-xs mt-1 inline-block ${textSecondary}`}>Simulation mensuelle</span>
         </div>
 
         <div className={`p-4 sm:p-5 rounded-xl border ${cardBg}`}>
-          <span className={`text-xs lg:text-sm font-semibold ${textSecondary}`}>Volume Wave / OM transité</span>
+          <span className={`text-xs lg:text-sm font-semibold ${textSecondary}`}>Volume Wave / OM (démo)</span>
           <div className={`text-xl lg:text-2xl font-black font-mono tracking-tight mt-1.5 ${theme.accentSky}`}>2 850 000 FCFA</div>
-          <span className={`text-[11px] lg:text-xs mt-1 inline-block ${theme.accentSky}`}>Acomptes de consultation</span>
+          <span className={`text-[11px] lg:text-xs mt-1 inline-block ${theme.accentSky}`}>Acomptes simulés</span>
         </div>
       </div>
 
@@ -193,7 +234,8 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
         <div className={`p-6 rounded-2xl border ${cardBg} space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h2 className={`text-base font-bold ${textPrimary}`}>Tous les locataires multi-tenants actifs</h2>
-            <button 
+            <button
+              type="button"
               onClick={() => setIsOnboardModalOpen(true)}
               className="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition shadow-xs self-start sm:self-auto flex items-center gap-1.5"
             >
@@ -203,49 +245,55 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
           </div>
 
           <div className={`divide-y ${theme.tableDivider}`}>
-            {tenants.map((t) => (
-              <div key={t.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className={`w-12 h-12 rounded-xl overflow-hidden border shrink-0 bg-slate-800 flex items-center justify-center ${theme.borderSubtle}`}>
-                    {t.logo && t.logo.startsWith('http') ? (
-                      <img src={t.logo} alt={t.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <Building2 className="w-6 h-6 text-purple-400" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                      <h4 className={`text-sm font-bold truncate ${textPrimary}`}>{t.name}</h4>
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded border shrink-0 ${theme.badgeSuccess}`}>
-                        /e/{t.slug}
-                      </span>
+            {tenants.map((t) => {
+              const planKey = t.plan || 'pro';
+              const planPrice = PLAN_PRICES_XOF[planKey];
+              return (
+                <div key={t.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <SafeAvatar
+                      src={t.logo}
+                      alt={t.name}
+                      className={`w-12 h-12 rounded-xl object-cover border shrink-0 ${theme.borderSubtle}`}
+                      fallbackClassName="bg-purple-600/20 text-purple-500 text-xs font-bold"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <h4 className={`text-sm font-bold truncate ${textPrimary}`}>{t.name}</h4>
+                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded border shrink-0 ${theme.badgeSuccess}`}>
+                          /e/{t.slug}
+                        </span>
+                      </div>
+                      <p className={`text-xs truncate ${textSecondary}`}>{t.address}, {t.city} • {t.phone}</p>
                     </div>
-                    <p className={`text-xs truncate ${textSecondary}`}>{t.address}, {t.city} • {t.phone}</p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 justify-between sm:justify-end w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-700/30">
+                    <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400">
+                      {planPrice.toLocaleString('fr-FR')} FCFA/m
+                    </span>
+                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold border ${theme.badgeSuccess}`}>
+                      {PLAN_LABELS[planKey]}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (onSelectTenant) onSelectTenant(t);
+                        if (onSwitchToSpace) onSwitchToSpace('clinic_admin');
+                        showToast({
+                          type: 'info',
+                          title: 'Établissement sélectionné',
+                          message: `Administration ouverte pour ${t.name}.`,
+                        });
+                      }}
+                      className={`text-xs px-2.5 py-1 rounded border transition ${subBg} ${textPrimary} hover:border-purple-500 hover:bg-purple-600/10 font-semibold`}
+                    >
+                      Gérer
+                    </button>
                   </div>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 justify-between sm:justify-end w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-700/30">
-                  <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400">50 000 FCFA/m</span>
-                  <span className={`text-[10px] px-2 py-0.5 rounded font-bold border ${theme.badgeSuccess}`}>
-                    À jour
-                  </span>
-                  <button 
-                    onClick={() => {
-                      if (onSelectTenant) onSelectTenant(t);
-                      if (onSwitchToSpace) onSwitchToSpace('clinic_admin');
-                      showToast({
-                        type: 'info',
-                        title: 'Établissement sélectionné',
-                        message: `Administration ouverte pour ${t.name}.`
-                      });
-                    }}
-                    className={`text-xs px-2.5 py-1 rounded border transition ${subBg} ${textPrimary} hover:border-purple-500 hover:bg-purple-600/10 font-semibold`}
-                  >
-                    Gérer
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
@@ -253,7 +301,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
       {activeTab === 'subscriptions' && (
         <div className={`p-6 rounded-2xl border ${cardBg} space-y-4`}>
           <h2 className={`text-base font-bold ${textPrimary}`}>Grille Tarifaire des Abonnements SaaS (Adaptée Sénégal)</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div className="fluid-grid-cards pt-2">
             <div className={`p-4 rounded-xl border ${subBg} space-y-2`}>
               <span className={`text-xs font-bold uppercase ${textSecondary}`}>Starter (Indépendant)</span>
               <div className={`text-xl font-black font-mono ${textPrimary}`}>25 000 FCFA <span className={`text-xs ${textSecondary}`}>/mois</span></div>
@@ -296,19 +344,20 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
             <div>
               <h2 className={`text-base font-bold ${textPrimary} flex items-center gap-2`}>
                 <Server className="w-4 h-4 text-purple-500" />
-                <span>Supervision Infrastructure & Queues Laravel 11</span>
+                <span>Supervision Infrastructure & Queues Laravel 12</span>
               </h2>
               <p className={`text-xs ${textSecondary}`}>
-                Workers asynchrones traitant les webhooks Wave et les messages WhatsApp/SMS.
+                Workers asynchrones traitant les webhooks Wave et les messages WhatsApp/SMS (aperçu simulé).
               </p>
             </div>
 
             <button
+              type="button"
               onClick={() => {
                 showToast({
                   type: 'info',
-                  title: 'Queue Worker actif',
-                  message: '2 jobs WhatsApp traités avec succès.'
+                  title: 'Simulation Queue Worker',
+                  message: 'Aperçu de 2 jobs WhatsApp traités (aucun worker backend connecté dans la démo).',
                 });
               }}
               className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
@@ -318,7 +367,7 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
             </button>
           </div>
 
-          <div className="bg-slate-950 p-4 rounded-xl font-mono text-xs text-emerald-300 border border-slate-800 space-y-2">
+          <div className="bg-slate-950 p-4 rounded-xl font-mono text-xs text-emerald-300 border border-slate-800 space-y-2 overflow-x-auto">
             <div># Traitement asynchrone des messages WhatsApp et SMS</div>
             <div>php artisan queue:work --queue=whatsapp,sms,default --tries=3</div>
             <div className="text-slate-400">[2026-09-30 09:30:12] Processing: App\Jobs\SendAppointmentReminderJob</div>
@@ -333,20 +382,31 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="onboard-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsOnboardModalOpen(false);
+          }}
         >
           <div className={`max-w-lg w-full rounded-2xl p-6 border shadow-2xl space-y-5 animate-scaleIn ${cardBg}`}>
             <div className="flex items-center justify-between border-b pb-3 border-slate-700/20">
-              <div className="flex items-center gap-2.5">
-                <span className="text-2xl p-2 rounded-xl bg-purple-500/10 border border-purple-500/20">{newClinicLogo}</span>
-                <div>
-                  <h3 className={`text-base font-bold ${textPrimary}`}>Onboarder un Établissement de Santé</h3>
-                  <p className={`text-xs ${textSecondary}`}>Déploiement multi-tenant Laravel 12 avec base dédiée</p>
+              <div className="flex items-center gap-3 min-w-0">
+                <SafeAvatar
+                  src={newClinicLogo}
+                  alt={newClinicName || 'Nouvel établissement'}
+                  className="w-11 h-11 rounded-xl object-cover border border-purple-500/30 shrink-0"
+                  fallbackClassName="bg-purple-500/15 text-purple-500 text-xs font-bold"
+                />
+                <div className="min-w-0">
+                  <h3 id="onboard-modal-title" className={`text-base font-bold ${textPrimary}`}>
+                    Onboarder un Établissement de Santé
+                  </h3>
+                  <p className={`text-xs ${textSecondary}`}>Déploiement multi-tenant Laravel 12</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOnboardModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                className={`p-1.5 rounded-lg transition ${isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'}`}
                 aria-label="Fermer"
               >
                 <X className="w-5 h-5" />
@@ -354,11 +414,18 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
             </div>
 
             <form onSubmit={handleOnboardSubmit} className="space-y-4 text-xs">
+              {formError && (
+                <div role="alert" className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/40 text-rose-500 text-xs font-medium">
+                  {formError}
+                </div>
+              )}
+
               <div>
-                <label className={`font-semibold block mb-1 ${textPrimary}`}>
+                <label htmlFor="onboard-name" className={`font-semibold block mb-1 ${textPrimary}`}>
                   Nom de la Clinique / Cabinet <span className="text-rose-500">*</span> :
                 </label>
                 <input
+                  id="onboard-name"
                   type="text"
                   required
                   placeholder="Ex: Polyclinique Cheikh Anta Diop"
@@ -368,10 +435,11 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="fluid-grid-form">
                 <div>
-                  <label className={`font-semibold block mb-1 ${textPrimary}`}>Ville (Sénégal) :</label>
+                  <label htmlFor="onboard-city" className={`font-semibold block mb-1 ${textPrimary}`}>Ville (Sénégal) :</label>
                   <select
+                    id="onboard-city"
                     value={newClinicCity}
                     onChange={(e) => setNewClinicCity(e.target.value)}
                     className={`w-full rounded-xl px-3.5 py-2.5 border focus:outline-none transition ${theme.inputBg}`}
@@ -386,9 +454,10 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                 </div>
 
                 <div>
-                  <label className={`font-semibold block mb-1 ${textPrimary}`}>Téléphone direct (+221) :</label>
+                  <label htmlFor="onboard-phone" className={`font-semibold block mb-1 ${textPrimary}`}>Téléphone direct (+221) :</label>
                   <input
-                    type="text"
+                    id="onboard-phone"
+                    type="tel"
                     required
                     placeholder="33 824 00 12"
                     value={newClinicPhone}
@@ -399,8 +468,25 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
               </div>
 
               <div>
-                <label className={`font-semibold block mb-1 ${textPrimary}`}>Adresse géographique :</label>
+                <label htmlFor="onboard-type" className={`font-semibold block mb-1 ${textPrimary}`}>Type d'établissement :</label>
+                <select
+                  id="onboard-type"
+                  value={newClinicType}
+                  onChange={(e) => setNewClinicType(e.target.value as TenantType)}
+                  className={`w-full rounded-xl px-3.5 py-2.5 border focus:outline-none transition ${theme.inputBg}`}
+                >
+                  <option value="medical">Clinique / Cabinet Médical</option>
+                  <option value="dental">Cabinet Dentaire</option>
+                  <option value="salon">Institut / Salon Beauté</option>
+                  <option value="fitness">Studio / Bien-être</option>
+                  <option value="auto">Centre Technique / Auto</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="onboard-address" className={`font-semibold block mb-1 ${textPrimary}`}>Adresse géographique :</label>
                 <input
+                  id="onboard-address"
                   type="text"
                   placeholder="Ex: Route des Almadies, en face Pharmacie..."
                   value={newClinicAddress}
@@ -409,30 +495,33 @@ export const SuperAdminSpace: React.FC<SuperAdminSpaceProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="fluid-grid-form">
                 <div>
-                  <label className={`font-semibold block mb-1 ${textPrimary}`}>Photo établissement :</label>
-                  <div className="flex items-center gap-1.5">
+                  <span className={`font-semibold block mb-1 ${textPrimary}`}>Photo établissement :</span>
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     {DEFAULT_CLINIC_PHOTOS.map((photoUrl, idx) => (
                       <button
                         key={idx}
                         type="button"
+                        aria-label={`Choisir la photo ${idx + 1}`}
+                        aria-pressed={newClinicLogo === photoUrl}
                         onClick={() => setNewClinicLogo(photoUrl)}
                         className={`w-9 h-9 rounded-lg overflow-hidden border-2 transition ${
                           newClinicLogo === photoUrl ? 'border-purple-500 ring-2 ring-purple-500/40 scale-105' : 'border-slate-700/50 opacity-70 hover:opacity-100'
                         }`}
                       >
-                        <img src={photoUrl} alt="Aperçu" className="w-full h-full object-cover" />
+                        <SafeAvatar src={photoUrl} alt={`Établissement ${idx + 1}`} className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className={`font-semibold block mb-1 ${textPrimary}`}>Abonnement SaaS :</label>
+                  <label htmlFor="onboard-plan" className={`font-semibold block mb-1 ${textPrimary}`}>Abonnement SaaS :</label>
                   <select
+                    id="onboard-plan"
                     value={newClinicPlan}
-                    onChange={(e) => setNewClinicPlan(e.target.value as any)}
+                    onChange={(e) => setNewClinicPlan(e.target.value as 'starter' | 'pro' | 'hospital')}
                     className={`w-full rounded-xl px-3 py-2 border focus:outline-none transition ${theme.inputBg}`}
                   >
                     <option value="starter">Starter (25 000 FCFA)</option>

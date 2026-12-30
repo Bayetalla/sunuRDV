@@ -32,6 +32,8 @@ import { getThemeTokens } from '../../utils/themeTokens';
 import { ServiceModal } from '../services/ServiceModal';
 import { PractitionerModal } from '../admin/PractitionerModal';
 import { MessageTemplateConfig } from '../admin/MessageTemplateConfig';
+import { SafeAvatar } from '../ui/SafeAvatar';
+import { escapeCsvCell, getTodayDakarISO } from '../../utils/bookingUtils';
 
 interface ClinicAdminSpaceProps {
   tenant: Tenant;
@@ -76,33 +78,33 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
   const [serviceSearch, setServiceSearch] = useState('');
   const [serviceCategoryFilter, setServiceCategoryFilter] = useState('all');
 
-  // Export CSV handler
+  // Export CSV sécurisé (neutralisation des formules Excel/LibreOffice)
   const handleExportCSV = () => {
     const headers = ['Reference', 'Date', 'Heure', 'Patient', 'Telephone', 'Praticien', 'Service', 'Statut', 'Tarif_FCFA', 'Acompte_FCFA', 'Moyen_Paiement'];
     const rows = appointments.map((a) => {
       const doc = practitioners.find((p) => p.id === a.practitionerId)?.name || 'N/A';
       const svc = services.find((s) => s.id === a.serviceId)?.name || 'N/A';
       return [
-        a.reference,
-        a.date,
-        a.timeSlot,
-        `"${a.patientName.replace(/"/g, '""')}"`,
-        `"${a.patientPhone}"`,
-        `"${doc.replace(/"/g, '""')}"`,
-        `"${svc.replace(/"/g, '""')}"`,
-        a.status,
-        a.amountXOF,
-        a.depositPaidXOF,
-        a.paymentMethod
+        escapeCsvCell(a.reference),
+        escapeCsvCell(a.date),
+        escapeCsvCell(a.timeSlot),
+        escapeCsvCell(a.patientName),
+        escapeCsvCell(a.patientPhone),
+        escapeCsvCell(doc),
+        escapeCsvCell(svc),
+        escapeCsvCell(a.status),
+        escapeCsvCell(a.amountXOF),
+        escapeCsvCell(a.depositPaidXOF),
+        escapeCsvCell(a.paymentMethod),
       ].join(';');
     });
 
-    const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+    const csvContent = '\uFEFF' + [headers.map(escapeCsvCell).join(';'), ...rows].join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `sunurdv_${tenant.slug}_registre_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `sunurdv_${tenant.slug}_registre_${getTodayDakarISO()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -110,17 +112,38 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
 
     showToast({
       type: 'success',
-      title: 'Export CSV réussi',
+      title: 'Export CSV sécurisé réussi',
       message: `${appointments.length} rendez-vous exportés pour votre comptabilité.`
     });
   };
 
-  // Local settings form state
+  // Local settings form state synchronized with active tenant
   const [requireDeposit, setRequireDeposit] = useState(tenant.requireDeposit);
   const [defaultDeposit, setDefaultDeposit] = useState(tenant.defaultDepositAmount);
   const [waveEnabled, setWaveEnabled] = useState(tenant.paymentMethods.includes('wave'));
   const [omEnabled, setOmEnabled] = useState(tenant.paymentMethods.includes('orange_money'));
+  const [freeMoneyEnabled, setFreeMoneyEnabled] = useState(tenant.paymentMethods.includes('free_money'));
   const [savedSuccess, setSavedSuccess] = useState(false);
+
+  React.useEffect(() => {
+    setRequireDeposit(tenant.requireDeposit);
+    setDefaultDeposit(tenant.defaultDepositAmount);
+    setWaveEnabled(tenant.paymentMethods.includes('wave'));
+    setOmEnabled(tenant.paymentMethods.includes('orange_money'));
+    setFreeMoneyEnabled(tenant.paymentMethods.includes('free_money'));
+    setSavedSuccess(false);
+  }, [tenant.id, tenant.requireDeposit, tenant.defaultDepositAmount, tenant.paymentMethods]);
+
+  React.useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setServiceToDelete(null);
+        setPractitionerToDelete(null);
+      }
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, []);
 
   // Financial statistics
   const totalRevenue = appointments.reduce((sum, a) => sum + a.amountXOF, 0);
@@ -129,13 +152,27 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
 
   const handleSaveSettings = (e: React.FormEvent) => {
     e.preventDefault();
+    const safeDeposit = Math.max(0, Number.isFinite(Number(defaultDeposit)) ? Math.round(Number(defaultDeposit)) : 0);
+    const updatedMethods: Tenant['paymentMethods'] = ['on_site'];
+    if (waveEnabled) updatedMethods.push('wave');
+    if (omEnabled) updatedMethods.push('orange_money');
+    if (freeMoneyEnabled) updatedMethods.push('free_money');
+
+    if (onUpdateTenantSettings) {
+      onUpdateTenantSettings({
+        requireDeposit,
+        defaultDepositAmount: requireDeposit ? safeDeposit : 0,
+        paymentMethods: updatedMethods,
+      });
+    }
+
     setSavedSuccess(true);
     showToast({
       type: 'success',
       title: 'Paramètres du cabinet mis à jour',
-      message: 'Configuration Wave, Orange Money et acomptes sauvegardée en base.'
+      message: 'Acomptes et moyens de paiement appliqués immédiatement au portail patient.'
     });
-    setTimeout(() => setSavedSuccess(false), 3000);
+    window.setTimeout(() => setSavedSuccess(false), 3000);
   };
 
   const cardBg = theme.cardBg;
@@ -143,19 +180,19 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
   const textPrimary = theme.textPrimary;
   const textSecondary = theme.textSecondary;
   const inputBg = theme.inputBg;
+  const inactiveHover = isDark ? 'hover:text-white' : 'hover:text-slate-900';
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-fadeIn pb-12 sm:pb-6">
+    <div className="fluid-page animate-fadeIn">
       {/* Top Banner Context */}
-      <div className={`rounded-2xl p-4 sm:p-6 border ${cardBg} flex flex-col md:flex-row md:items-center justify-between gap-4`}>
+      <div className={`fluid-card border ${cardBg} flex flex-col md:flex-row md:items-center justify-between gap-4`}>
         <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-          <div className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl overflow-hidden border border-indigo-500/30 shadow-md shrink-0 bg-slate-800 flex items-center justify-center">
-            {tenant.logo && tenant.logo.startsWith('http') ? (
-              <img src={tenant.logo} alt={tenant.name} className="w-full h-full object-cover" />
-            ) : (
-              <Building2 className="w-6 h-6 sm:w-8 sm:h-8 text-indigo-400" />
-            )}
-          </div>
+          <SafeAvatar
+            src={tenant.logo}
+            alt={tenant.name}
+            className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl object-cover border border-indigo-500/30 shadow-md shrink-0"
+            fallbackClassName="bg-indigo-500/15 text-indigo-500 text-sm font-bold"
+          />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className={`text-[10px] sm:text-xs lg:text-xs font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-md border whitespace-nowrap shrink-0 ${theme.badgeInfo}`}>
@@ -175,41 +212,46 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
         {/* Navigation tabs within Admin */}
         <div className={`flex items-center p-1.5 rounded-xl border ${subBg} text-xs lg:text-sm overflow-x-auto no-scrollbar w-full md:w-auto -mx-1 px-1 sm:mx-0 sm:px-0 gap-1`}>
           <button
+            type="button"
             onClick={() => setActiveTab('overview')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'overview' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'overview' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Vue d'ensemble
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('practitioners')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'practitioners' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'practitioners' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Médecins ({practitioners.length})
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('services')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'services' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'services' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Actes & Tarifs ({services.length})
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('payments')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'payments' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'payments' ? 'bg-indigo-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Acomptes & Wave
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('messages')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'messages' ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-900/30' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'messages' ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-900/30' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             <span>Rappels SMS/WhatsApp</span>
@@ -218,9 +260,10 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             </span>
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('laravel_code')}
             className={`px-3 lg:px-4 py-2 rounded-lg font-semibold transition shrink-0 ${
-              activeTab === 'laravel_code' ? 'bg-emerald-600 text-white font-bold shadow-xs' : `${textSecondary} hover:${textPrimary}`
+              activeTab === 'laravel_code' ? 'bg-emerald-600 text-white font-bold shadow-xs' : `${textSecondary} ${inactiveHover}`
             }`}
           >
             Code Laravel 12
@@ -253,7 +296,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
           </div>
 
           {/* Key Metrics */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="fluid-grid-kpi">
             <div className={`p-4 rounded-xl border ${cardBg}`}>
               <span className={`text-[11px] font-medium ${textSecondary}`}>Chiffre d'Affaires Prévu</span>
               <div className={`text-2xl font-black font-mono mt-1 ${textPrimary}`}>
@@ -284,7 +327,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
           </div>
 
           {/* Quick Info Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="fluid-grid-split">
             <div className={`p-6 rounded-2xl border ${cardBg} space-y-4`}>
               <h3 className={`font-bold text-sm ${textPrimary} flex items-center gap-2`}>
                 <Building2 className="w-4 h-4 text-indigo-500" />
@@ -364,7 +407,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="fluid-grid-cards-lg">
             {practitioners.map((doc) => {
               const dayNames = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
               const activeDaysText = doc.availableDays && doc.availableDays.length > 0
@@ -373,13 +416,11 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
 
               return (
                 <div key={doc.id} className={`p-4 rounded-xl border ${subBg} flex items-start gap-4 transition hover:border-slate-500/50`}>
-                  <img 
-                    src={doc.avatar} 
-                    alt={doc.name} 
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=400&q=80';
-                    }}
-                    className="h-14 w-14 rounded-xl object-cover border border-slate-700 shrink-0" 
+                  <SafeAvatar
+                    src={doc.avatar}
+                    alt={doc.name}
+                    className="h-14 w-14 rounded-xl object-cover border border-slate-700 shrink-0"
+                    fallbackClassName="bg-indigo-500/20 text-indigo-400 text-sm font-bold"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
@@ -564,13 +605,11 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                                       isDark ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-100 border-slate-200 text-slate-800'
                                     }`}
                                   >
-                                    <img 
-                                      src={doc.avatar} 
-                                      alt={doc.name} 
-                                      onError={(e) => {
-                                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=400&q=80';
-                                      }}
-                                      className="w-3.5 h-3.5 rounded-full object-cover" 
+                                    <SafeAvatar
+                                      src={doc.avatar}
+                                      alt={doc.name}
+                                      className="w-3.5 h-3.5 rounded-full object-cover"
+                                      fallbackClassName="bg-indigo-500/20 text-indigo-300 text-[8px] font-bold"
                                     />
                                     <span className="truncate max-w-[80px]">{doc.name.split(' ').slice(-1)}</span>
                                   </span>
@@ -628,7 +667,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="fluid-grid-split">
             <div className={`p-4 rounded-xl border ${subBg} space-y-4`}>
               <div className="flex items-center justify-between">
                 <div>
@@ -647,13 +686,15 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
 
               {requireDeposit && (
                 <div>
-                  <label className={`text-xs font-semibold ${textPrimary} block mb-1`}>
+                  <label htmlFor="default-deposit" className={`text-xs font-semibold ${textPrimary} block mb-1`}>
                     Montant de l'acompte par défaut (FCFA) :
                   </label>
                   <input
+                    id="default-deposit"
                     type="number"
+                    min={0}
                     value={defaultDeposit}
-                    onChange={(e) => setDefaultDeposit(Number(e.target.value))}
+                    onChange={(e) => setDefaultDeposit(Math.max(0, Number(e.target.value)))}
                     step={1000}
                     className={`w-full rounded-xl px-4 py-2 text-sm font-mono border focus:outline-none focus:border-emerald-500 transition ${inputBg}`}
                   />
@@ -693,6 +734,19 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                 />
               </div>
 
+              <div className={`flex items-center justify-between p-2 rounded-lg border ${theme.borderSubtle}`}>
+                <span className={`text-xs font-semibold ${textPrimary} flex items-center gap-2`}>
+                  <Smartphone className="w-4 h-4 text-rose-500" />
+                  <span>Free Money Sénégal</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={freeMoneyEnabled}
+                  onChange={(e) => setFreeMoneyEnabled(e.target.checked)}
+                  className="h-4 w-4 accent-rose-500 cursor-pointer"
+                />
+              </div>
+
               <div className={`flex items-center justify-between p-2 rounded-lg border ${theme.borderSubtle} opacity-70`}>
                 <span className={`text-xs ${textSecondary} flex items-center gap-2`}>
                   <Banknote className="w-4 h-4 text-emerald-500" />
@@ -709,7 +763,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
                 <Check className="w-4 h-4" /> Paramètres sauvegardés avec succès !
               </span>
             ) : (
-              <span className={`text-xs ${textSecondary}`}>Enregistre les préférences de l'établissement dans la base MySQL.</span>
+              <span className={`text-xs ${textSecondary}`}>Sauvegarde locale immédiate (appliquée au portail de réservation).</span>
             )}
             <button
               type="submit"
@@ -742,7 +796,7 @@ export const ClinicAdminSpace: React.FC<ClinicAdminSpaceProps> = ({
           <div className="bg-slate-950 p-4 rounded-xl font-mono text-xs text-emerald-300 overflow-x-auto border border-slate-800">
             <pre>{`// routes/web.php
 Route::prefix('e/{tenant:slug}/admin')
-    ->middleware(['tenant', 'auth', 'role:admin,manager'])
+    ->middleware(['identify.tenant', 'auth', 'role:clinic_admin,manager'])
     ->name('tenant.admin.')
     ->group(function () {
         Route::get('/dashboard', [ClinicAdminController::class, 'index'])->name('dashboard');
@@ -805,7 +859,7 @@ class ClinicAdminController extends Controller
           role="dialog"
           aria-modal="true"
         >
-          <div className={`max-w-md w-full rounded-2xl p-6 border shadow-2xl space-y-4 ${
+          <div className={`max-w-md w-full fluid-modal-shell rounded-2xl p-[var(--space-card)] border shadow-2xl space-y-4 ${
             isDark ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex items-center gap-3">
@@ -886,7 +940,7 @@ class ClinicAdminController extends Controller
           role="dialog"
           aria-modal="true"
         >
-          <div className={`max-w-md w-full rounded-2xl p-6 border shadow-2xl space-y-4 ${
+          <div className={`max-w-md w-full fluid-modal-shell rounded-2xl p-[var(--space-card)] border shadow-2xl space-y-4 ${
             isDark ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex items-center gap-3">

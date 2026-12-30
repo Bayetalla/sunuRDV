@@ -34,7 +34,7 @@ export const laravelProjectFiles: LaravelFileItem[] = [
     category: "Architecture & Config (Laravel 12, Livewire, React, Tailwind)",
     space: "shared",
     spaceLabel: "Architecture Globale",
-    description: "Fichier de dépendances PHP Laravel 12 officiel avec Livewire 3.5, Stancl Multi-Tenancy, Spatie Permissions et Guzzle pour les APIs Wave & Orange Money.",
+    description: "Fichier de dépendances PHP Laravel 12 officiel avec Livewire 3.5, Spatie Permissions et Guzzle pour les APIs Wave & Orange Money (multi-tenancy single-DB par tenant_id).",
     language: "json",
     code: `{
   "name": "sunurdv/saas-senegal-laravel12",
@@ -363,11 +363,9 @@ use App\\Http\\Controllers\\Public\\LandingController;
 // Page d'accueil portail national SunuRDV Sénégal
 Route::get('/', [LandingController::class, 'index'])->name('portal.home');
 
-// Chargement modulaire des 3 espaces utilisateurs
-require __DIR__ . '/public.php';
-require __DIR__ . '/client.php';
-require __DIR__ . '/admin.php';
-require __DIR__ . '/superadmin.php';`
+// Chargement modulaire assuré dans bootstrap/app.php (then:) afin d'éviter
+// tout double enregistrement des routes et de garder les webhooks hors tenant.
+// Fichiers concernés : routes/public.php, routes/client.php, routes/admin.php, routes/superadmin.php.`
   },
 
   {
@@ -394,7 +392,7 @@ use App\\Http\\Controllers\\Webhooks\\OrangeMoneyWebhookController;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['web', 'tenant.identify'])->group(function () {
+Route::middleware(['web', 'identify.tenant'])->group(function () {
     // Vitrine de la clinique (présentation, praticiens, services)
     Route::get('/clinique/{slug}', [ClinicPortalController::class, 'showClinic'])
         ->name('public.clinic.show');
@@ -412,11 +410,8 @@ Route::middleware(['web', 'tenant.identify'])->group(function () {
         ->name('public.api.slots');
 });
 
-// Webhooks de paiement asynchrones (exempts de protection CSRF)
-Route::post('/webhooks/wave', [WaveWebhookController::class, 'handle'])
-    ->name('webhooks.wave');
-Route::post('/webhooks/orange-money', [OrangeMoneyWebhookController::class, 'handle'])
-    ->name('webhooks.orange_money');`
+// Remarque : les webhooks de paiement (Wave / Orange Money) sont déclarés dans routes/api.php
+// hors du middleware identify.tenant et protégés par vérification de signature HMAC.`
   },
 
   {
@@ -498,7 +493,7 @@ use App\\Http\\Controllers\\Admin\\ClinicDashboardController;
 */
 
 Route::prefix('admin')
-    ->middleware(['web', 'auth', 'tenant.identify', 'ensure.space:admin'])
+    ->middleware(['web', 'auth', 'identify.tenant', 'ensure.space:admin'])
     ->group(function () {
 
         // Vue d'ensemble clinique & statistiques du jour
@@ -721,99 +716,115 @@ class LoggingMiddleware
         // Injecter un identifiant de traçabilité unique dans les en-têtes de requête
         $request->headers->set('X-Request-Id', $requestId);
 
-        // Passer au middleware ou contrôleur suivant
-        $response = $next($request);
+        $response = null;
+        $thrownException = null;
 
-        // Calcul de la durée d'exécution en millisecondes
-        $durationMs = round((microtime(true) - $startTime) * 1000, 2);
+        try {
+            // Passer au middleware ou contrôleur suivant
+            $response = $next($request);
+            return $response;
+        } catch (\\Throwable $e) {
+            $thrownException = $e;
+            throw $e;
+        } finally {
+            // Calcul de la durée d'exécution en millisecondes (exécuté même en cas d'exception 500)
+            $durationMs = round((microtime(true) - $startTime) * 1000, 2);
 
-        // Résolution précise de l'ID du Tenant (multi-source)
-        $tenantId = null;
-        $tenantSlug = null;
-        if (app()->bound('currentTenant')) {
-            $tenant = app('currentTenant');
-            $tenantId = $tenant->id ?? null;
-            $tenantSlug = $tenant->slug ?? null;
-        } elseif ($request->attributes->has('tenant')) {
-            $tenant = $request->attributes->get('tenant');
-            $tenantId = is_object($tenant) ? ($tenant->id ?? null) : $tenant;
-        } elseif ($request->route('slug')) {
-            $tenantSlug = $request->route('slug');
-            $tenantId = $tenantSlug;
-        } elseif ($request->user() && $request->user()->tenant_id) {
-            $tenantId = $request->user()->tenant_id;
-        }
+            // Résolution précise de l'ID du Tenant (multi-source)
+            $tenantId = null;
+            $tenantSlug = null;
+            if (app()->bound('currentTenant')) {
+                $tenant = app('currentTenant');
+                $tenantId = $tenant->id ?? null;
+                $tenantSlug = $tenant->slug ?? null;
+            } elseif ($request->attributes->has('tenant')) {
+                $tenant = $request->attributes->get('tenant');
+                $tenantId = is_object($tenant) ? ($tenant->id ?? null) : $tenant;
+            } elseif ($request->route('slug')) {
+                $tenantSlug = $request->route('slug');
+                $tenantId = $tenantSlug;
+            } elseif ($request->user() && $request->user()->tenant_id) {
+                $tenantId = $request->user()->tenant_id;
+            }
 
-        // Résolution du rôle utilisateur
-        $user = $request->user();
-        $userId = $user ? $user->id : null;
-        $userRole = 'guest';
+            // Résolution du rôle utilisateur
+            $user = $request->user();
+            $userId = $user ? $user->id : null;
+            $userRole = 'guest';
 
-        if ($user) {
-            if ($user->is_super_admin) {
-                $userRole = 'superadmin';
-            } elseif (method_exists($user, 'getRoleNames') && $user->getRoleNames()->isNotEmpty()) {
-                $userRole = $user->getRoleNames()->first();
-            } elseif (!empty($user->role)) {
-                $userRole = $user->role;
-            } elseif (!empty($user->is_patient)) {
-                $userRole = 'patient';
+            if ($user) {
+                if ($user->is_super_admin) {
+                    $userRole = 'superadmin';
+                } elseif (method_exists($user, 'getRoleNames') && $user->getRoleNames()->isNotEmpty()) {
+                    $userRole = $user->getRoleNames()->first();
+                } elseif (!empty($user->role)) {
+                    $userRole = $user->role;
+                } elseif (!empty($user->is_patient)) {
+                    $userRole = 'patient';
+                } else {
+                    $userRole = 'authenticated';
+                }
+            }
+
+            // Nettoyage des paramètres sensibles, données personnelles et médicales (conformité CDP Sénégal)
+            $redactedKeys = [
+                'password', 'password_confirmation', 'otp', 'token', 'secret', 'card_number',
+                'authorization', 'cookie', 'phone', 'patient_phone', 'email', 'patient_email',
+                'notes', 'motif', 'diagnostic', 'prescription',
+            ];
+            $cleanInputs = collect($request->except($redactedKeys))
+                ->map(fn($v) => is_string($v) && strlen($v) > 100 ? substr($v, 0, 100) . '...' : $v)
+                ->toArray();
+
+            $statusCode = $response ? $response->getStatusCode() : 500;
+
+            // Construction du payload structuré pour les logs JSON
+            $logPayload = [
+                'request_id'   => $requestId,
+                'timestamp'    => now('Africa/Dakar')->toIso8601String(),
+                'method'       => $request->method(),
+                'url'          => $request->fullUrl(),
+                'path'         => $request->path(),
+                'ip'           => $request->ip(),
+                'tenant_id'    => $tenantId ?? 'global',
+                'tenant_slug'  => $tenantSlug,
+                'user_id'      => $userId,
+                'user_role'    => $userRole,
+                'status_code'  => $statusCode,
+                'duration_ms'  => $durationMs,
+                'memory_mb'    => round(memory_get_peak_usage(true) / 1024 / 1024, 2),
+                'exception'    => $thrownException ? $thrownException::class : null,
+                'inputs'       => $cleanInputs,
+            ];
+
+            // Formatage du message de journalisation
+            $message = sprintf(
+                '[%s] %s /%s - Status: %d (%s ms) | Tenant: %s | Role: %s',
+                $requestId,
+                $request->method(),
+                ltrim($request->path(), '/'),
+                $statusCode,
+                $durationMs,
+                $tenantId ?? 'none',
+                $userRole
+            );
+
+            // Échelonnage des alertes selon le code de retour HTTP
+            if ($statusCode >= 500 || $thrownException !== null) {
+                Log::channel('daily')->error($message, $logPayload);
+            } elseif ($statusCode >= 400) {
+                Log::channel('daily')->warning($message, $logPayload);
             } else {
-                $userRole = 'authenticated';
+                Log::channel('daily')->info($message, $logPayload);
+            }
+
+            // Ajout d'en-têtes HTTP de traçabilité dans la réponse si disponible
+            if ($response !== null) {
+                $response->headers->set('X-Request-Id', $requestId);
+                $response->headers->set('X-Response-Time-Ms', (string) $durationMs);
+                $response->headers->set('X-SunuRDV-Tenant', (string) ($tenantId ?? 'none'));
             }
         }
-
-        // Nettoyage des paramètres sensibles (mots de passe, tokens, OTP)
-        $cleanInputs = collect($request->except(['password', 'password_confirmation', 'otp', 'token', 'secret', 'card_number']))
-            ->map(fn($v) => is_string($v) && strlen($v) > 100 ? substr($v, 0, 100) . '...' : $v)
-            ->toArray();
-
-        // Construction du payload structuré pour les logs JSON
-        $logPayload = [
-            'request_id'   => $requestId,
-            'timestamp'    => now('Africa/Dakar')->toIso8601String(),
-            'method'       => $request->method(),
-            'url'          => $request->fullUrl(),
-            'path'         => $request->path(),
-            'ip'           => $request->ip(),
-            'tenant_id'    => $tenantId ?? 'global',
-            'tenant_slug'  => $tenantSlug,
-            'user_id'      => $userId,
-            'user_role'    => $userRole,
-            'status_code'  => $response->getStatusCode(),
-            'duration_ms'  => $durationMs,
-            'memory_mb'    => round(memory_get_peak_usage(true) / 1024 / 1024, 2),
-            'inputs'       => $cleanInputs,
-        ];
-
-        // Formatage du message de journalisation
-        $statusCode = $response->getStatusCode();
-        $message = sprintf(
-            '[%s] %s /%s - Status: %d (%s ms) | Tenant: %s | Role: %s',
-            $requestId,
-            $request->method(),
-            ltrim($request->path(), '/'),
-            $statusCode,
-            $durationMs,
-            $tenantId ?? 'none',
-            $userRole
-        );
-
-        // Échelonnage des alertes selon le code de retour HTTP
-        if ($statusCode >= 500) {
-            Log::channel('daily')->error($message, $logPayload);
-        } elseif ($statusCode >= 400) {
-            Log::channel('daily')->warning($message, $logPayload);
-        } else {
-            Log::channel('daily')->info($message, $logPayload);
-        }
-
-        // Ajout d'en-têtes HTTP de traçabilité dans la réponse
-        $response->headers->set('X-Request-Id', $requestId);
-        $response->headers->set('X-Response-Time-Ms', (string) $durationMs);
-        $response->headers->set('X-SunuRDV-Tenant', (string) ($tenantId ?? 'none'));
-
-        return $response;
     }
 }`
   },
@@ -1976,19 +1987,19 @@ class ManageMessageTemplates extends Component
     category: "Modèles Eloquent & Migrations Multi-Tenant",
     space: "admin",
     spaceLabel: "Modèle Eloquent",
-    description: "Modèle Eloquent avec isolation multi-tenant (Stancl Tenancy), casting booléen et méthode d'interpolation des variables pour SMS et WhatsApp.",
+    description: "Modèle Eloquent avec isolation multi-tenant (relation tenant_id + BelongsTo), casting booléen et méthode d'interpolation des variables pour SMS et WhatsApp.",
     language: "php",
     code: `<?php
 
 namespace App\\Models;
 
+use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
 use Illuminate\\Database\\Eloquent\\Model;
 use Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;
-use Stancl\\Tenancy\\Database\\Concerns\\BelongsToTenant;
 
 class MessageTemplate extends Model
 {
-    use BelongsToTenant;
+    use HasFactory;
 
     protected $fillable = [
         'tenant_id',
@@ -2644,15 +2655,15 @@ return new class extends Migration
 
 namespace App\\Models;
 
+use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
 use Illuminate\\Database\\Eloquent\\Model;
 use Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;
 use Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany;
 use Illuminate\\Database\\Eloquent\\Relations\\HasMany;
-use Stancl\\Tenancy\\Database\\Concerns\\BelongsToTenant;
 
 class Service extends Model
 {
-    use BelongsToTenant;
+    use HasFactory;
 
     protected $table = 'services';
 
@@ -2753,15 +2764,15 @@ class Service extends Model
 
 namespace App\\Models;
 
+use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
 use Illuminate\\Database\\Eloquent\\Model;
 use Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;
 use Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany;
 use Illuminate\\Database\\Eloquent\\Relations\\HasMany;
-use Stancl\\Tenancy\\Database\\Concerns\\BelongsToTenant;
 
 class Practitioner extends Model
 {
-    use BelongsToTenant;
+    use HasFactory;
 
     protected $fillable = [
         'tenant_id',

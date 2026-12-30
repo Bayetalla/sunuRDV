@@ -24,6 +24,7 @@ import {
   Minimize2,
   Zap
 } from 'lucide-react';
+import { SafeAvatar } from './ui/SafeAvatar';
 
 interface HeaderProps {
   currentTab: 'demo' | 'dev-guide' | 'roadmap' | 'laravel-files';
@@ -80,8 +81,18 @@ export const Header: React.FC<HeaderProps> = ({
         setIsSearchOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsSearchOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleSelectTenant = (tenant: Tenant) => {
@@ -105,11 +116,12 @@ export const Header: React.FC<HeaderProps> = ({
         : 'bg-white/95 border-slate-200 text-slate-900 shadow-sm'
     }`}>
       {/* Top Micro-Bar: Senegal Context, GMT, DarkMode Toggle */}
-      <div className={`px-4 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2 border-b ${
+      <div className={`py-1.5 text-[clamp(0.6875rem,0.65rem+0.12vw,0.78rem)] border-b ${
         isDark 
           ? 'bg-emerald-950/80 border-emerald-800/50 text-emerald-300' 
           : 'bg-emerald-50 border-emerald-200 text-emerald-900'
       }`}>
+        <div className="fluid-container flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -193,10 +205,11 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="font-semibold">1 / 17 (Architecture Multi-tenant)</span>
           </div>
         </div>
+        </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="fluid-container py-[clamp(0.5rem,0.4rem+0.35vw,0.75rem)] flex items-center justify-between gap-[clamp(0.5rem,0.4rem+0.4vw,0.9rem)]">
         {/* Brand & Mobile Hamburger */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
@@ -214,14 +227,14 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className={`text-base sm:text-lg lg:text-xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <span className={`text-[clamp(1rem,0.9rem+0.45vw,1.35rem)] font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 SunuRDV
               </span>
-              <span className="text-[9px] lg:text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 shrink-0">
+              <span className="text-[clamp(0.58rem,0.55rem+0.1vw,0.65rem)] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 shrink-0">
                 Sénégal
               </span>
             </div>
-            <p className={`text-[10px] sm:text-xs lg:text-sm truncate max-w-[120px] xs:max-w-[170px] sm:max-w-none ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            <p className={`text-[clamp(0.65rem,0.62rem+0.12vw,0.8rem)] truncate max-w-[clamp(7.5rem,28vw,18rem)] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
               Cliniques, cabinets & SaaS multi-tenant
             </p>
           </div>
@@ -295,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setIsSearchOpen(true);
                   }}
                   onFocus={() => setIsSearchOpen(true)}
-                  className={`rounded-lg pl-8 pr-7 py-1 text-xs focus:outline-none w-28 xs:w-36 sm:w-48 md:w-56 transition border shadow-inner ${
+                  className={`rounded-lg pl-8 pr-7 py-1.5 text-xs focus:outline-none w-[clamp(6.75rem,24vw,14rem)] transition border shadow-inner ${
                     isDark 
                       ? 'bg-slate-800/90 border-slate-700 text-white placeholder-slate-400 focus:border-emerald-500' 
                       : 'bg-slate-100 border-slate-300 text-slate-900 placeholder-slate-500 focus:border-emerald-600'
@@ -303,48 +316,55 @@ export const Header: React.FC<HeaderProps> = ({
                 />
                 {searchQuery ? (
                   <button
+                    type="button"
+                    aria-label="Effacer la recherche"
                     onClick={() => {
                       setSearchQuery('');
                       setIsSearchOpen(false);
                     }}
-                    className="absolute right-2 text-slate-400 hover:text-slate-200"
+                    className={`absolute right-2 ${isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-800'}`}
                   >
                     <X className="w-3 h-3" />
                   </button>
                 ) : (
                   <button
+                    type="button"
+                    aria-label={isSearchOpen ? 'Fermer la liste des établissements' : 'Ouvrir la liste des établissements'}
+                    aria-expanded={isSearchOpen}
                     onClick={() => setIsSearchOpen(!isSearchOpen)}
-                    className="absolute right-2 text-slate-400 hover:text-slate-200"
+                    className={`absolute right-2 ${isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-800'}`}
                   >
                     <ChevronDown className={`w-3 h-3 transition-transform ${isSearchOpen ? 'rotate-180' : ''}`} />
                   </button>
                 )}
               </div>
 
-              {/* Active Clinic quick badge */}
-              <div 
+              {/* Active Clinic quick switcher button */}
+              <button
+                type="button"
+                aria-expanded={isSearchOpen}
+                aria-label={`Établissement actif : ${activeTenant.name}. Cliquer pour changer.`}
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
                 className={`hidden md:flex items-center gap-2 border rounded-lg px-2.5 py-1 text-xs cursor-pointer select-none transition ${
                   isDark ? 'bg-slate-800 border-slate-700 hover:border-slate-600 text-white' : 'bg-slate-100 border-slate-300 hover:border-slate-400 text-slate-900'
                 }`}
                 title={`${activeTenant.name} (${activeTenant.city})`}
               >
-                <div className="w-5 h-5 rounded overflow-hidden shrink-0 bg-slate-700 flex items-center justify-center">
-                  {activeTenant.logo && activeTenant.logo.startsWith('http') ? (
-                    <img src={activeTenant.logo} alt={activeTenant.name} className="w-full h-full object-cover" />
-                  ) : (
-                    <Building2 className="w-3.5 h-3.5 text-emerald-400" />
-                  )}
-                </div>
+                <SafeAvatar
+                  src={activeTenant.logo}
+                  alt={activeTenant.name}
+                  className="w-5 h-5 rounded object-cover shrink-0"
+                  fallbackClassName="bg-emerald-600/20 text-emerald-500 text-[9px] font-bold"
+                />
                 <span className="max-w-[120px] truncate font-medium">
                   {activeTenant.name}
                 </span>
-              </div>
+              </button>
             </div>
 
             {/* Filtered Dropdown Popover */}
             {isSearchOpen && (
-              <div className={`absolute right-0 mt-1.5 w-[calc(100vw-2rem)] max-w-xs sm:w-80 rounded-xl shadow-2xl z-50 overflow-hidden divide-y border animate-in fade-in duration-150 ${
+              <div className={`absolute right-0 mt-1.5 w-[min(21rem,calc(100vw-1.5rem))] rounded-xl shadow-2xl z-50 overflow-hidden divide-y border animate-in fade-in duration-150 ${
                 isDark ? 'bg-slate-900 border-slate-700 divide-slate-800 text-white' : 'bg-white border-slate-300 divide-slate-200 text-slate-900'
               }`}>
                 <div className={`p-2 flex items-center justify-between text-[11px] ${isDark ? 'bg-slate-950/80 text-slate-400' : 'bg-slate-50 text-slate-600'}`}>
@@ -370,13 +390,12 @@ export const Header: React.FC<HeaderProps> = ({
                               : isDark ? 'hover:bg-slate-800 text-slate-300 hover:text-white' : 'hover:bg-slate-100 text-slate-700 hover:text-slate-900'
                           }`}
                         >
-                          <div className={`w-8 h-8 rounded-lg overflow-hidden border shrink-0 bg-slate-800 flex items-center justify-center ${isDark ? 'border-slate-700' : 'border-slate-300'}`}>
-                            {t.logo && t.logo.startsWith('http') ? (
-                              <img src={t.logo} alt={t.name} className="w-full h-full object-cover" />
-                            ) : (
-                              <Building2 className="w-4 h-4 text-emerald-400" />
-                            )}
-                          </div>
+                          <SafeAvatar
+                            src={t.logo}
+                            alt={t.name}
+                            className={`w-8 h-8 rounded-lg object-cover border shrink-0 ${isDark ? 'border-slate-700' : 'border-slate-300'}`}
+                            fallbackClassName="bg-emerald-600/20 text-emerald-500 text-[10px] font-bold"
+                          />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1">
                               <span className="font-bold truncate">{t.name}</span>
@@ -422,8 +441,8 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Sub-Bar: Distinct Role/Space Switcher (Patient, Reception, Doctor, Clinic Admin, Superadmin) */}
-      <div className={`border-t px-3 sm:px-6 py-2 overflow-x-auto no-scrollbar ${isDark ? 'bg-slate-950/90 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
-        <div className="max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center justify-between gap-3 text-xs lg:text-sm w-full">
+      <div className={`border-t py-2 overflow-x-auto no-scrollbar ${isDark ? 'bg-slate-950/90 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+        <div className="fluid-container flex flex-wrap md:flex-nowrap items-center justify-between gap-3 text-[clamp(0.75rem,0.7rem+0.15vw,0.875rem)] w-full">
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <span className={`text-[11px] lg:text-xs font-bold uppercase tracking-wider shrink-0 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
               Espace actif :

@@ -209,11 +209,12 @@ return new class extends Migration
       language: "php",
       code: `<?php
 
-namespace App\Models;
+namespace App\\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
+use Illuminate\\Database\\Eloquent\\Model;
+use Illuminate\\Database\\Eloquent\\Relations\\HasMany;
+use Illuminate\\Database\\Eloquent\\Builder;
 
 class Tenant extends Model
 {
@@ -250,9 +251,80 @@ class Tenant extends Model
         return 'slug';
     }
 
+    /**
+     * Utilisateurs rattachés au tenant (Admins, Réceptionnistes, Médecins).
+     */
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
+    }
+
+    /**
+     * Praticiens / Médecins exerçant dans ce cabinet ou clinique.
+     */
+    public function practitioners(): HasMany
+    {
+        return $this->hasMany(Practitioner::class);
+    }
+
+    /**
+     * Prestations médicales et actes proposés par le cabinet.
+     */
+    public function services(): HasMany
+    {
+        return $this->hasMany(Service::class);
+    }
+
+    /**
+     * Tous les rendez-vous enregistrés pour cet établissement.
+     */
+    public function appointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class);
+    }
+
+    /**
+     * Modèles de notifications WhatsApp & SMS personnalisés.
+     */
+    public function messageTemplates(): HasMany
+    {
+        return $this->hasMany(MessageTemplate::class);
+    }
+
+    /**
+     * Scope pour filtrer uniquement les cliniques actives.
+     */
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('is_active', true);
+    }
+
+    /**
+     * Accesseur pratique pour récupérer le logo ou une image par défaut.
+     */
+    public function getLogoUrlAttribute(): string
+    {
+        return $this->settings['logo'] ?? '/images/default-clinic-logo.png';
+    }
+
+    /**
+     * Accesseur pour les méthodes de paiement activées (ex: wave, orange_money).
+     */
+    public function getPaymentMethodsAttribute(): array
+    {
+        return $this->settings['payment_methods'] ?? ['wave', 'orange_money', 'cash'];
+    }
+
+    /**
+     * Accesseur pour les horaires de consultation à Dakar.
+     */
+    public function getOpeningHoursAttribute(): array
+    {
+        return $this->settings['opening_hours'] ?? [
+            'start' => '08:00',
+            'end' => '19:00',
+            'days' => ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'],
+        ];
     }
 }
 `
